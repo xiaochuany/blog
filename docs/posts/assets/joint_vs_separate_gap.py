@@ -97,7 +97,7 @@ plt.rcParams.update({
     "font.family": "DejaVu Sans",
 })
 
-MEANS = [50_000, 60_000, 70_000, 80_000, 100_000]
+MEANS = [30_000, 50_000, 70_000, 90_000, 110_000]
 # Full domain: at t = 1 one partner earns nothing and the other earns 2A.
 T_MAX = 1.00
 t = np.linspace(0.0, T_MAX, 1201)
@@ -116,11 +116,11 @@ ax.annotate("equal earners:\nidentical either way", xy=(0.6, 0.0),
             xytext=(6.0, 3.6), color=FG, fontsize=9, ha="left",
             arrowprops=dict(arrowstyle="->", color=FG, lw=0.9, alpha=0.7,
                             connectionstyle="arc3,rad=-0.15"))
-ax.annotate("at a 100% gap the curves bunch up:\none partner earns nothing, the other earns 2A",
-            xy=(99.0, 12.4), xytext=(57.0, 14.0), color=FG, fontsize=8.5,
+ax.annotate("at a 100% gap one partner earns nothing\nand the other earns 2A",
+            xy=(99.5, 13.4), xytext=(20.0, 8.4), color=FG, fontsize=8.5,
             alpha=0.9, ha="left",
             arrowprops=dict(arrowstyle="->", color=FG, lw=0.9, alpha=0.45,
-                            connectionstyle="arc3,rad=0.12"))
+                            connectionstyle="arc3,rad=-0.18"))
 
 ax.set_xlim(0.0, T_MAX * 100.0)
 ax.set_ylim(-0.5, 14.5)
@@ -140,7 +140,7 @@ ax.set_title("The tax advantage of joint assessment comes from an uneven split",
 assert abs(float(gap(50_000, 0.0))) < 1e-9, "gap must vanish at equality"
 assert np.all(gap(50_000, t) >= -1e-9), "separate must never be cheaper"
 # Convexity in t: an even split is never worse than a lopsided one.
-d2 = np.diff(np.diff(gap(80_000, t)))
+d2 = np.diff(np.diff(gap(90_000, t)))
 assert np.all(d2 >= -1e-6), "gap should grow convexly with the split"
 # The family is NOT ordered by mean: it is not "richer households lose more".
 # Near a flat part of the schedule a small relative gap can move nobody into a
@@ -150,7 +150,9 @@ for A in MEANS:
     assert abs(float(gap(A, 0.0))) < 1e-9, "gap must vanish at equality"
     vals = gap(A, t)
     assert np.all(np.diff(vals) >= -1e-9), "gap must grow with the split"
-assert np.any(gap(70_000, t) < gap(50_000, t) - 1e-9), \
+# The family is also not nested: at a small gap a higher mean can lose less,
+# so the pairs cross rather than one sitting above the other throughout.
+assert np.any(gap(90_000, t) < gap(70_000, t) - 1e-9), \
     "expected the curves to cross, not nest"
 # Convexity of T is the whole argument, so test it directly. This is the check
 # that would have caught the missing top bracket: clipping at 234,870 flattened
@@ -164,10 +166,11 @@ assert np.all(np.diff(_rates) >= -1e-9), "T must be convex (rate never falls)"
 # The claim in the post is T2(2A) <= T(2A), i.e. splitting an income of 2A into
 # two returns of A never costs less than joint assessment on 2A.
 assert np.all(joint_tax(_scan) <= 2.0 * tax_class1(_scan) + 1e-9)
-# At the far end (t = 1) the curves bunch up: one partner is untaxed, so the
-# curves land within about 1.2k of each other across 50k-100k means.
+# At the far end (t = 1) one partner is untaxed, so the curves compress: over
+# this wider 30k-110k spread of means they still land within about 7k of each
+# other, against roughly 40k of spread in the bills themselves.
 one = np.array([float(gap(A, 1.0)) for A in MEANS])
-assert (one.max() - one.min()) < 2000.0, "curves should bunch up at t = 1"
+assert (one.max() - one.min()) < 7000.0, "curves should compress at t = 1"
 assert np.all(one > 0.0), "joint must stay cheaper at t = 1 for these means"
 real = gap(np.array(MEANS)[:, None], t[None, :]) / 1000.0
 assert real.max() > 1.0, "curves collapsed"
