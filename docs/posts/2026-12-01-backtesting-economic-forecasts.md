@@ -9,9 +9,9 @@ tags: [economics, Luxembourg]
 
 # How accurate are EU and Luxembourg economic forecasts?
 
-The European Commission expects Luxembourg’s economy to grow a little faster in 2027. How much weight should we put on that forecast? In a backtest of the Commission’s autumn forecasts, Luxembourg’s GDP growth was harder to predict than the EU’s, even after excluding 2020 and 2021.
-
 <!-- more -->
+
+The European Commission expects Luxembourg’s economy to grow a little faster in 2027. How much weight should we put on that forecast? In a backtest of the Commission’s autumn forecasts, Luxembourg’s GDP growth was harder to predict than the EU’s, even after excluding 2020 and 2021.
 
 ## How far off were the forecasts?
 
