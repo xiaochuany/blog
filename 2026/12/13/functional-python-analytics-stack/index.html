@@ -821,7 +821,7 @@
                           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 20a8 8 0 0 0 8-8 8 8 0 0 0-8-8 8 8 0 0 0-8 8 8 8 0 0 0 8 8m0-18a10 10 0 0 1 10 10 10 10 0 0 1-10 10C6.47 22 2 17.5 2 12A10 10 0 0 1 12 2m.5 5v5.25l4.5 2.67-.75 1.23L11 13V7z"/></svg>
                           <span class="md-ellipsis">
                             
-                              2 min read
+                              3 min read
                             
                           </span>
                         </div>
@@ -847,6 +847,7 @@
 <!-- more -->
 
 <p>I work in a team with concrete needs for analytical work, and my stack used to be the classic Python trio: Jupyter, pandas, and NumPy. I still use NumPy a ton but have switched entirely from pandas to Polars and from Jupyter to marimo. Occasionally, I use JAX to replace NumPy when there is a compelling reason to do so, such as using autodiff to compute portfolio sensitivities.</p>
+<p>This does not mean other tools are useless. I use or extend scikit-learn, statsmodels, and other tools to solve well-defined problems. But most of the code I "write" sits at three interfaces: data transformations, numerical functions, and interactive analyses (visualization, widgets). That surface is the subject of this post.</p>
 <p>Let me explain why I think people should try this new functional trio (marimo, Polars, and JAX) for their day-to-day work.</p>
 <h2 id="functional-means-less-hidden-state-and-easier-reasoning">Functional means less hidden state and easier reasoning</h2>
 <p>A common complaint about Jupyter is its hidden state. Cells can be executed in any order, so a variable can be displayed as <code>1</code> in one cell and later be changed to <code>0</code> during execution of another cell, even one located earlier in the notebook.</p>
