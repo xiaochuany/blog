@@ -1,14 +1,25 @@
 ---
 date:
-    created: 2025-12-18
-draft: true
+    created: 2026-12-18
 authors: [xy]
 categories: [TIL]
 tags: [ALM, interest rates, curve construction]
 slug: from-market-quotes-to-interest-rate-curves
 ---
 
-# ALM learning notes — From market quotes to interest-rate curves
+# ALM notes — From market quotes to interest-rate curves
+
+<!-- more -->
+
+!!! abstract "Series"
+
+    | | Note | Main idea |
+    |---|---|---|
+    | 1 | [From contracts to market quotes](2026-12-18-alm-contracts-to-quotes.md) | Contract cash flows, valuation, rate conventions, quotation |
+    | 2 | [From market quotes to interest-rate curves](2026-12-18-alm-quotes-to-curves.md) | Curve construction as an inverse problem |
+    | 3 | [From market curves to short-rate models](2026-12-18-alm-short-rate-models.md) | Vasicek, Hull–White, CIR, HJM |
+    | 4 | [From short-rate models to model calibration](2026-12-18-alm-model-calibration.md) | Calibrating the model to option prices |
+
 
 **Curve construction is an inverse problem:** identify the market observations and target curves, parametrize the observable quantities, then calibrate. The framework has four decisions.
 
@@ -109,7 +120,7 @@ With independently identifiable blocks and a unique exact solution, sequential a
 
 ## References
 
-- [ALM learning notes — From contracts to market quotes](2025-12-18-alm-contracts-to-quotes.md)
+- [ALM notes — From contracts to market quotes](2026-12-18-alm-contracts-to-quotes.md)
 - [QuantLib Guide — Curve bootstrapping](https://www.quantlibguide.com/Curve%20bootstrapping.html)
 - [OpenGamma Strata — RatesCurveCalibrator](https://strata.opengamma.io/apidocs/com/opengamma/strata/pricer/curve/RatesCurveCalibrator.html)
 - [Federal Reserve — Nominal yield curve (Svensson fitting)](https://www.federalreserve.gov/data/nominal-yield-curve.htm)
