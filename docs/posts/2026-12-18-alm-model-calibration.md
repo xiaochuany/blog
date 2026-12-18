@@ -85,7 +85,5 @@ Once the curve is fixed, the remaining calibration is usually low-dimensional: a
 
 ## References
 
-- [ALM notes — From market quotes to interest-rate curves](2026-12-18-alm-quotes-to-curves.md)
-- [ALM notes — From market curves to short-rate models](2026-12-18-alm-short-rate-models.md)
 - [QuantLib Guide — Curve bootstrapping](https://www.quantlibguide.com/Curve%20bootstrapping.html)
 - [Brigo & Mercurio, Interest Rate Models — Theory and Practice](https://doi.org/10.1007/978-3-540-34604-3)

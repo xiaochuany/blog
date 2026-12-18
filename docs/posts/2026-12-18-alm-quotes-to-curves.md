@@ -120,7 +120,6 @@ With independently identifiable blocks and a unique exact solution, sequential a
 
 ## References
 
-- [ALM notes — From contracts to market quotes](2026-12-18-alm-contracts-to-quotes.md)
 - [QuantLib Guide — Curve bootstrapping](https://www.quantlibguide.com/Curve%20bootstrapping.html)
 - [OpenGamma Strata — RatesCurveCalibrator](https://strata.opengamma.io/apidocs/com/opengamma/strata/pricer/curve/RatesCurveCalibrator.html)
 - [Federal Reserve — Nominal yield curve (Svensson fitting)](https://www.federalreserve.gov/data/nominal-yield-curve.htm)
