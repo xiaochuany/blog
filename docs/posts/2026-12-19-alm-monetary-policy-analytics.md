@@ -15,14 +15,14 @@ slug: the-interest-rate-ecosystem
 
     | | Note | Main idea |
     |---|---|---|
-    | 0 | [The interest rate ecosystem](2026-12-19-alm-monetary-policy-analytics.md) | Where rates come from and how they enter Treasury analytics |
+    | 0 | [The interest rate ecosystem](2026-12-19-alm-monetary-policy-analytics.md) | Where rates come from and how they enter valuation and risk |
     | 1 | [From contracts to market quotes](2026-12-18-alm-contracts-to-quotes.md) | Contract cash flows, valuation, rate conventions, quotation |
     | 2 | [From market quotes to interest-rate curves](2026-12-18-alm-quotes-to-curves.md) | Curve construction as an inverse problem |
     | 3 | [From market curves to short-rate models](2026-12-18-alm-short-rate-models.md) | Vasicek, Hull–White, CIR, HJM |
     | 4 | [From short-rate models to model calibration](2026-12-18-alm-model-calibration.md) | Calibrating the model to option prices |
     | 5 | [From historical curves to real-world interest rate dynamics](2026-12-19-alm-real-world-rate-dynamics.md) | State variables, dynamics, estimation and validation under P |
 
-**Interest rates arise from different institutional arrangements, markets and mathematical transformations.** Before studying valuation or curve construction, it helps to understand where the rates come from and how they enter Treasury analytics.
+**Interest rates arise from different institutional arrangements, markets and mathematical transformations.** Before studying valuation or curve construction, it helps to understand where the rates come from and how they enter valuation and risk.
 
 ## The four layers
 
@@ -31,7 +31,7 @@ slug: the-interest-rate-ecosystem
 | **1. Monetary policy** | What anchors short-term funding costs? | Administered rates, central bank liquidity |
 | **2. Financial markets** | How do prices and rates emerge? | Overnight funding, government bonds, derivatives |
 | **3. Quantitative representation** | How do we represent market information? | Discount factors, zero rates, forward rates, spreads |
-| **4. Treasury analytics** | How do we use this representation? | Valuation, income, risk measurement, hedging |
+| **4. Valuation and risk** | How do we use this representation? | Valuation, income, risk measurement, hedging |
 
 ## 1. Monetary policy
 
@@ -67,7 +67,7 @@ Curve construction is an inverse problem: use observed bond prices, swap rates o
 
 A sovereign curve and an OIS curve have different economic identities and need not coincide. The choice of curve depends on the instrument, currency, reference index and collateral convention.
 
-## 4. Treasury analytics
+## 4. Valuation and risk
 
 - **Valuation:** map today's curves and contractual cash flows to present values.
 - **Risk measurement:** quantify sensitivities and the uncertainty of future economic value and interest income.
