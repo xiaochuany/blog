@@ -34,8 +34,8 @@ date:
   created: 2026-11-04
 slug: my-next-article
 authors: [xy]
-categories: [Quant methods]
-tags: [quant methods]
+categories: [TIL]
+tags: [python]
 ---
 ```
 
@@ -44,21 +44,6 @@ excerpt. Supported categories are listed in `mkdocs.yml`. Authors are defined in
 `docs/.authors.yml`. Set `draft: true` to preview a post without publishing it.
 The creation date and explicit slug determine the URL; filenames can have
 different dates. Choose a unique date-and-slug combination for each new post.
-
-Only `date.created` is required by the blog plugin; the other fields are
-optional. Keep the explicit `slug` for published posts so their URLs stay
-stable. Drafts can be as small as:
-
-```yaml
----
-date:
-  created: 2026-12-20
-draft: true
----
-```
-
-Drafts (posts with `draft: true`) live in `docs/posts/drafts/`; a draft without
-a slug gets a URL from its title when a local build generates it.
 
 ## Existing links
 
