@@ -6,6 +6,9 @@ use_directory_urls: true
 theme:
   variant: classic
   custom_dir: overrides
+  font:
+    text: Source Serif 4
+    code: JetBrains Mono
   features:
     # - navigation.tabs
     - navigation.indexes
