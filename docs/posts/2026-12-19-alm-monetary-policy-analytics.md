@@ -21,6 +21,7 @@ slug: the-big-picture
     | 3 | [From market curves to short-rate models](2026-12-18-alm-short-rate-models.md) | Vasicek, Hull–White, CIR, HJM |
     | 4 | [From short-rate models to model calibration](2026-12-18-alm-model-calibration.md) | Calibrating the model to option prices |
     | 5 | [From historical curves to real-world interest rate dynamics](2026-12-19-alm-real-world-rate-dynamics.md) | State variables, dynamics, estimation and validation under P |
+    | — | [Companion datasets and demos](2026-12-19-alm-companion-datasets.md) | Public data sources and demo ideas for each note |
 
 **Interest rates arise from different institutional arrangements, markets and mathematical transformations.** Before studying valuation or curve construction, it helps to understand where the rates come from and how they enter valuation and risk.
 

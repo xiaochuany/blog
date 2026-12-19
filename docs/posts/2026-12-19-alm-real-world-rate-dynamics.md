@@ -21,6 +21,7 @@ slug: from-historical-curves-to-real-world-interest-rate-dynamics
     | 3 | [From market curves to short-rate models](2026-12-18-alm-short-rate-models.md) | Vasicek, Hull–White, CIR, HJM |
     | 4 | [From short-rate models to model calibration](2026-12-18-alm-model-calibration.md) | Calibrating the model to option prices |
     | 5 | [From historical curves to real-world interest rate dynamics](2026-12-19-alm-real-world-rate-dynamics.md) | State variables, dynamics, estimation and validation under P |
+    | — | [Companion datasets and demos](2026-12-19-alm-companion-datasets.md) | Public data sources and demo ideas for each note |
 
 **Motivation:** [Note 0 — The big picture](https://xiaochuany.github.io/blog/2026/12/19/the-big-picture/) distinguishes two modelling branches. Notes 1–4 establish contracts, market quotes and today's curves and develop risk-neutral (Q) dynamics for pricing. This note takes the other branch: real-world (P) dynamics for risk management. Today's curve supports today's valuation but does not determine the distribution of future portfolio values and interest income.
 

@@ -21,6 +21,7 @@ slug: from-short-rate-models-to-model-calibration
     | 3 | [From market curves to short-rate models](2026-12-18-alm-short-rate-models.md) | Vasicek, Hull–White, CIR, HJM |
     | 4 | [From short-rate models to model calibration](2026-12-18-alm-model-calibration.md) | Calibrating the model to option prices |
     | 5 | [From historical curves to real-world interest rate dynamics](2026-12-19-alm-real-world-rate-dynamics.md) | State variables, dynamics, estimation and validation under P |
+    | — | [Companion datasets and demos](2026-12-19-alm-companion-datasets.md) | Public data sources and demo ideas for each note |
 
 
 **Model calibration is the same inverse problem, now in model space:** identify the market quotes and the model parameters we want, parametrize the model-implied quotes, choose a fit objective, then solve. The framework has four decisions — unchanged from the curve-construction note; only the unknown changes from a curve to a model.
