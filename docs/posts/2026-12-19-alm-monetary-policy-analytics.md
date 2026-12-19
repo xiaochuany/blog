@@ -4,10 +4,10 @@ date:
 authors: [xy]
 categories: [TIL]
 tags: [ALM, monetary policy, interest rates]
-slug: from-monetary-policy-to-treasury-analytics
+slug: the-interest-rate-ecosystem
 ---
 
-# ALM notes — From monetary policy to treasury analytics
+# ALM notes — The interest rate ecosystem
 
 <!-- more -->
 
@@ -15,7 +15,7 @@ slug: from-monetary-policy-to-treasury-analytics
 
     | | Note | Main idea |
     |---|---|---|
-    | 0 | [From monetary policy to treasury analytics](2026-12-19-alm-monetary-policy-analytics.md) | Where rates come from and how they enter Treasury analytics |
+    | 0 | [The interest rate ecosystem](2026-12-19-alm-monetary-policy-analytics.md) | Where rates come from and how they enter Treasury analytics |
     | 1 | [From contracts to market quotes](2026-12-18-alm-contracts-to-quotes.md) | Contract cash flows, valuation, rate conventions, quotation |
     | 2 | [From market quotes to interest-rate curves](2026-12-18-alm-quotes-to-curves.md) | Curve construction as an inverse problem |
     | 3 | [From market curves to short-rate models](2026-12-18-alm-short-rate-models.md) | Vasicek, Hull–White, CIR, HJM |

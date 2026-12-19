@@ -15,7 +15,7 @@ slug: from-short-rate-models-to-model-calibration
 
     | | Note | Main idea |
     |---|---|---|
-    | 0 | [From monetary policy to treasury analytics](2026-12-19-alm-monetary-policy-analytics.md) | Where rates come from and how they enter Treasury analytics |
+    | 0 | [The interest rate ecosystem](2026-12-19-alm-monetary-policy-analytics.md) | Where rates come from and how they enter Treasury analytics |
     | 1 | [From contracts to market quotes](2026-12-18-alm-contracts-to-quotes.md) | Contract cash flows, valuation, rate conventions, quotation |
     | 2 | [From market quotes to interest-rate curves](2026-12-18-alm-quotes-to-curves.md) | Curve construction as an inverse problem |
     | 3 | [From market curves to short-rate models](2026-12-18-alm-short-rate-models.md) | Vasicek, Hull–White, CIR, HJM |
@@ -46,7 +46,11 @@ The unknown parameters are mapped to observable quotes through the model pricing
 Concretely, the pricing map $\mathcal{P}(\theta)$ collects the model-implied bond prices and option prices,
 
 $$
-\mathcal{P}(\theta)=\bigl(P^{\mathrm{model}}(0,T;\theta),\;V^{\mathrm{model}}_j(0;\theta)\bigr),\qquad P^{\mathrm{model}}(0,T;\theta)=\mathbb{E}^{\mathbb{Q}}\left[\exp\left(-\int_0^T r_s\,ds\right)\right],\qquad V^{\mathrm{model}}_j(0;\theta)=\mathbb{E}^{\mathbb{Q}}\left[\exp\left(-\int_0^{T_j} r_s\,ds\right)\,\Phi_j(r)\right],
+\begin{aligned}
+\mathcal{P}(\theta)&=\bigl(P^{\mathrm{model}}(0,T;\theta),\;V^{\mathrm{model}}_j(0;\theta)\bigr),\\
+P^{\mathrm{model}}(0,T;\theta)&=\mathbb{E}^{\mathbb{Q}}\left[\exp\left(-\int_0^T r_s\,ds\right)\right],\\
+V^{\mathrm{model}}_j(0;\theta)&=\mathbb{E}^{\mathbb{Q}}\left[\exp\left(-\int_0^{T_j} r_s\,ds\right)\,\Phi_j(r)\right],
+\end{aligned}
 $$
 
 where $\Phi_j$ is the option payoff. For Hull–White (with $\theta(t)$ in the SDE notation, distinct from the parameter vector), the time-dependent drift is fixed by today's curve through the forward-rate condition
