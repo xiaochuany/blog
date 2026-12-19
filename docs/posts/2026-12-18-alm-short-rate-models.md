@@ -20,11 +20,12 @@ slug: short-rate-models
     | 2 | [From market quotes to interest-rate curves](2026-12-18-alm-quotes-to-curves.md) | Curve construction as an inverse problem |
     | 3 | [From market curves to short-rate models](2026-12-18-alm-short-rate-models.md) | Vasicek, Hull–White, CIR, HJM |
     | 4 | [From short-rate models to model calibration](2026-12-18-alm-model-calibration.md) | Calibrating the model to option prices |
+    | 5 | [From historical curves to real-world interest rate dynamics](2026-12-19-alm-real-world-rate-dynamics.md) | State variables, dynamics, estimation and validation under P |
 
 
 **A short-rate model is a choice of two functions:** a drift $\mu(t, r_t)$ and a volatility $\sigma(t, r_t)$, from which the curve follows by no-arbitrage. The family of models is the set of choices, and the differences between models are the differences between the choices.
 
-The two previous notes ([ALM notes — From contracts to market quotes](2026-12-18-alm-contracts-to-quotes.md) and [ALM notes — From market quotes to interest-rate curves](2026-12-18-alm-quotes-to-curves.md)) treated the curve as a static object: quotes in, discount factors out. This note is the next step in the ALM notes series — what happens when the short rate itself is a stochastic process.
+The two previous notes treated the curve as a static object: quotes in, discount factors out. This note is the next step in the ALM notes series — what happens when the short rate itself is a stochastic process.
 
 The common starting point is the short rate $r_t$, the instantaneous rate for borrowing over an infinitesimal period $[t, t+dt]$:
 
@@ -45,15 +46,15 @@ For the model to be usable it must be arbitrage-free, and in practice it must al
 
 ## The family at a glance
 
-Every model below is one choice of $(\mu, \sigma)$ in the template above; the parameter vector is written $\theta$ in the [calibration note](2026-12-18-alm-model-calibration.md).
+Every model below is one choice of $(\mu, \sigma)$ in the template above; the parameter vector is written $\theta$ in the calibration note.
 
 | Model | Drift $\mu(t, r_t)$ | Volatility $\sigma(t, r_t)$ | Fits initial curve | Key property |
 |---|---|---|---|---|
 | Vasicek | $a(b - r_t)$ | $\sigma$ | No | Gaussian; closed form; can go negative |
-| Hull–White | $\theta(t) - a(t)\,r_t$ | $\sigma(t)$ | Yes | Gaussian; closed form; can go negative |
+| Hull–White | $\theta(t) - a\,r_t$ | $\sigma$ | Yes | Gaussian; closed form; can go negative |
 | CIR | $a(b - r_t)$ | $\sigma\sqrt{r_t}$ | No | Non-negative under Feller condition; affine; closed form |
 | HJM | determined by no-arbitrage | $\sigma(t,T)$ | Input | Curve-wide; drift fixed by volatility |
-| Jump–diffusion OU | $a(b - r_t) + $ jump term | $\sigma$ + jump | No | Adds jumps to Vasicek |
+| Jump–diffusion OU | $a(b - r_t) + J_t\,dN_t$ | $\sigma$ + jump | No | Adds jumps to Vasicek |
 
 ## 1. Vasicek one factor
 

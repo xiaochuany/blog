@@ -20,6 +20,7 @@ slug: from-market-quotes-to-interest-rate-curves
     | 2 | [From market quotes to interest-rate curves](2026-12-18-alm-quotes-to-curves.md) | Curve construction as an inverse problem |
     | 3 | [From market curves to short-rate models](2026-12-18-alm-short-rate-models.md) | Vasicek, Hull–White, CIR, HJM |
     | 4 | [From short-rate models to model calibration](2026-12-18-alm-model-calibration.md) | Calibrating the model to option prices |
+    | 5 | [From historical curves to real-world interest rate dynamics](2026-12-19-alm-real-world-rate-dynamics.md) | State variables, dynamics, estimation and validation under P |
 
 
 **Curve construction is an inverse problem:** identify the market observations and target curves, parametrize the observable quantities, then calibrate. The framework has four decisions.

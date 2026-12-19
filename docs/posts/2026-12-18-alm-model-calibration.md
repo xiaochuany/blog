@@ -20,9 +20,10 @@ slug: from-short-rate-models-to-model-calibration
     | 2 | [From market quotes to interest-rate curves](2026-12-18-alm-quotes-to-curves.md) | Curve construction as an inverse problem |
     | 3 | [From market curves to short-rate models](2026-12-18-alm-short-rate-models.md) | Vasicek, Hull–White, CIR, HJM |
     | 4 | [From short-rate models to model calibration](2026-12-18-alm-model-calibration.md) | Calibrating the model to option prices |
+    | 5 | [From historical curves to real-world interest rate dynamics](2026-12-19-alm-real-world-rate-dynamics.md) | State variables, dynamics, estimation and validation under P |
 
 
-**Model calibration is the same inverse problem, now in model space:** identify the market quotes and the model parameters we want, parametrize the model-implied quotes, choose a fit objective, then solve. The framework has four decisions — unchanged from [ALM notes — From market quotes to interest-rate curves](2026-12-18-alm-quotes-to-curves.md); only the unknown changes from a curve to a model.
+**Model calibration is the same inverse problem, now in model space:** identify the market quotes and the model parameters we want, parametrize the model-implied quotes, choose a fit objective, then solve. The framework has four decisions — unchanged from the curve-construction note; only the unknown changes from a curve to a model.
 
 ## The four decisions
 
@@ -35,13 +36,13 @@ slug: from-short-rate-models-to-model-calibration
 
 ## 1. Identification
 
-Calibration is layered. Today's curve is an input, fixed by the procedure in [ALM notes — From market quotes to interest-rate curves](2026-12-18-alm-quotes-to-curves.md): it pins the drift parameters, in particular $\theta(t)$ in Hull–White. What remains are the volatility parameters, pinned by instruments whose prices depend on volatility: caps and floors, swaptions, and to a lesser extent bond options.
+Calibration is layered. Today's curve is an input, fixed by the curve-construction procedure: it pins the drift parameters, in particular $\theta(t)$ in Hull–White. What remains are the volatility parameters, pinned by instruments whose prices depend on volatility: caps and floors, swaptions, and to a lesser extent bond options.
 
 The same model therefore answers two different questions: "what does today's curve imply about the drift?" (a curve-fitting problem) and "what do option prices imply about volatility?" (a model-calibration problem). They are not the same inverse problem. Formally, the observable quotes are the market vector $q^{\mathrm{mkt}}$ (bond prices and option prices), and the model parameters are the vector $\theta$ once the drift parameters are fixed.
 
 ## 2. Parametrization
 
-The unknown parameters are mapped to observable quotes through the model pricing formulas of [ALM notes — From market curves to short-rate models](2026-12-18-alm-short-rate-models.md): for Hull–White, caps and floors are closed-form functions of $\theta(t)$ and $\sigma$; for CIR, of $a$, $b$ and $\sigma$; for HJM, of the volatility surface $\sigma(t,T)$.
+The unknown parameters are mapped to observable quotes through the model pricing formulas of the short-rate-models note: for Hull–White, caps and floors are closed-form functions of $\theta(t)$ and $\sigma$; for CIR, of $a$, $b$ and $\sigma$; for HJM, of the volatility surface $\sigma(t,T)$.
 
 Concretely, the pricing map $\mathcal{P}(\theta)$ collects the model-implied bond prices and option prices,
 

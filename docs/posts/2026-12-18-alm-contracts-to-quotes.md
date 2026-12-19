@@ -20,9 +20,10 @@ slug: from-contracts-to-market-quotes
     | 2 | [From market quotes to interest-rate curves](2026-12-18-alm-quotes-to-curves.md) | Curve construction as an inverse problem |
     | 3 | [From market curves to short-rate models](2026-12-18-alm-short-rate-models.md) | Vasicek, Hull–White, CIR, HJM |
     | 4 | [From short-rate models to model calibration](2026-12-18-alm-model-calibration.md) | Calibrating the model to option prices |
+    | 5 | [From historical curves to real-world interest rate dynamics](2026-12-19-alm-real-world-rate-dynamics.md) | State variables, dynamics, estimation and validation under P |
 
 
-A financial instrument can be understood through four layers: contract, valuation, rate convention and market quotation. US Treasuries are the running example.
+**A financial instrument can be understood through four layers:** contract, valuation, rate convention and market quotation. US Treasuries are the running example.
 
 ## The four buckets
 
@@ -125,11 +126,17 @@ A quote of **98-16** means $98 + 16/32 = 98.50$ per 100 of face value. The fract
 
 The clean price is convenient for negotiating a specific security: a difference of 0.10 price points on $10 million face value is $10,000. Yield is often more useful for comparing investments, but neither representation changes the underlying economics. Before a new coupon-bearing Treasury is issued, when-issued trading is quoted in yield.
 
+## Quality checks
+
+- Check that the quotation convention is stated alongside the price or yield.
+- Check that the contract terms used match the security: original vs remaining maturity, coupon frequency, day-count convention.
+- Check that the valuation is consistent with the quoted market price at the settlement date.
+
 ## Example: Treasury yield drivers
 
 The Fed targets the overnight federal funds rate; it does not directly set Treasury yields. Short maturities are strongly influenced by current and expected near-term policy. Longer-maturity zero-coupon yields reflect the expected average path of future short-term rates plus a term premium. There is no universal cutoff separating short and long maturities.
 
-## Reference sources
+## References
 
 - [US Treasury — Understanding Pricing and Interest Rates](https://treasurydirect.gov/marketable-securities/understanding-pricing/)
 - [US Treasury — Daily Treasury Rates and quotation definitions](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_bill_rates)
@@ -137,4 +144,4 @@ The Fed targets the overnight federal funds rate; it does not directly set Treas
 - [CME Group — Calculating US Treasury Pricing](https://www.cmegroup.com/education/courses/introduction-to-treasuries/calculating-us-treasury-pricing)
 - [New York Fed — Treasury Term Premia](https://www.newyorkfed.org/research/data_indicators/term-premia-tabs)
 
-**Memory rule:** contract → valuation → rate convention → quotation. Derive the formulas from the discounting mechanism; memorize only which convention applies in which market context. The reverse problem is covered in [ALM notes — From market quotes to interest-rate curves](2026-12-18-alm-quotes-to-curves.md).
+**Memory rule:** contract → valuation → rate convention → quotation. Derive the formulas from the discounting mechanism; memorize only which convention applies in which market context.

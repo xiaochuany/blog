@@ -20,8 +20,9 @@ slug: the-interest-rate-ecosystem
     | 2 | [From market quotes to interest-rate curves](2026-12-18-alm-quotes-to-curves.md) | Curve construction as an inverse problem |
     | 3 | [From market curves to short-rate models](2026-12-18-alm-short-rate-models.md) | Vasicek, Hull–White, CIR, HJM |
     | 4 | [From short-rate models to model calibration](2026-12-18-alm-model-calibration.md) | Calibrating the model to option prices |
+    | 5 | [From historical curves to real-world interest rate dynamics](2026-12-19-alm-real-world-rate-dynamics.md) | State variables, dynamics, estimation and validation under P |
 
-**Motivation:** interest rates arise from different institutional arrangements, markets and mathematical transformations. Before studying valuation or curve construction, it helps to understand where the rates come from and how they enter Treasury analytics.
+**Interest rates arise from different institutional arrangements, markets and mathematical transformations.** Before studying valuation or curve construction, it helps to understand where the rates come from and how they enter Treasury analytics.
 
 ## The four layers
 
