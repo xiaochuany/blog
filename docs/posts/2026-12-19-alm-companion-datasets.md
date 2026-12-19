@@ -23,7 +23,7 @@ slug: companion-datasets-and-demos
     | 5 | [From historical curves to real-world interest rate dynamics](2026-12-19-alm-real-world-rate-dynamics.md) | State variables, dynamics, estimation and validation under P |
     | — | [Companion datasets and demos](2026-12-19-alm-companion-datasets.md) | Public data sources and demo ideas for each note |
 
-**Objective:** a reusable data catalogue for the [Interest Rate Analytics series](https://xiaochuany.github.io/blog/2026/12/19/the-interest-rate-ecosystem/). Each demo should start from an identifiable data object and show the transformation from data to financial or mathematical insight. Use only data whose published terms permit public educational display, including monetized videos, subject to the attribution and reuse conditions below. Generate and explicitly label synthetic teaching data where observed market quotes lack confirmed reuse rights.
+**Objective:** a reusable data catalogue for the Interest Rate Analytics series. Each demo should start from an identifiable data object and show the transformation from data to financial or mathematical insight. Use only data whose published terms permit public educational display, including monetized videos, subject to the attribution and reuse conditions below. Generate and explicitly label synthetic teaching data where observed market quotes lack confirmed reuse rights.
 
 ## Note 0 — The big picture
 
