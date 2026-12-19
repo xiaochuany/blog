@@ -31,7 +31,7 @@
         <link rel="prev" href="../from-short-rate-models-to-model-calibration/">
       
       
-        <link rel="next" href="../../19/the-interest-rate-ecosystem/">
+        <link rel="next" href="../../19/from-historical-curves-to-real-world-interest-rate-dynamics/">
       
       
         
@@ -387,6 +387,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#quality-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Quality checks
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#example-treasury-yield-drivers" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -398,10 +409,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#reference-sources" class="md-nav__link">
+  <a href="#references" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Reference sources
+        References
       </span>
     </span>
   </a>
@@ -842,6 +853,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#quality-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Quality checks
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#example-treasury-yield-drivers" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -853,10 +875,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#reference-sources" class="md-nav__link">
+  <a href="#references" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Reference sources
+        References
       </span>
     </span>
   </a>
@@ -1006,10 +1028,15 @@
 <td><a href="../from-short-rate-models-to-model-calibration/">From short-rate models to model calibration</a></td>
 <td>Calibrating the model to option prices</td>
 </tr>
+<tr>
+<td>5</td>
+<td><a href="../../19/from-historical-curves-to-real-world-interest-rate-dynamics/">From historical curves to real-world interest rate dynamics</a></td>
+<td>State variables, dynamics, estimation and validation under P</td>
+</tr>
 </tbody>
 </table>
 </div>
-<p>A financial instrument can be understood through four layers: contract, valuation, rate convention and market quotation. US Treasuries are the running example.</p>
+<p><strong>A financial instrument can be understood through four layers:</strong> contract, valuation, rate convention and market quotation. US Treasuries are the running example.</p>
 <h2 id="the-four-buckets">The four buckets</h2>
 <table>
 <thead>
@@ -1123,9 +1150,15 @@ P_{\mathrm{dirty}}=\sum_i\frac{C_i}{(1+y/2)^{2t_i}}
 </table>
 <p>A quote of <strong>98-16</strong> means <span class="arithmatex">\(98 + 16/32 = 98.50\)</span> per 100 of face value. The fraction is price notation, not a time unit.</p>
 <p>The clean price is convenient for negotiating a specific security: a difference of 0.10 price points on $10 million face value is $10,000. Yield is often more useful for comparing investments, but neither representation changes the underlying economics. Before a new coupon-bearing Treasury is issued, when-issued trading is quoted in yield.</p>
+<h2 id="quality-checks">Quality checks</h2>
+<ul>
+<li>Check that the quotation convention is stated alongside the price or yield.</li>
+<li>Check that the contract terms used match the security: original vs remaining maturity, coupon frequency, day-count convention.</li>
+<li>Check that the valuation is consistent with the quoted market price at the settlement date.</li>
+</ul>
 <h2 id="example-treasury-yield-drivers">Example: Treasury yield drivers</h2>
 <p>The Fed targets the overnight federal funds rate; it does not directly set Treasury yields. Short maturities are strongly influenced by current and expected near-term policy. Longer-maturity zero-coupon yields reflect the expected average path of future short-term rates plus a term premium. There is no universal cutoff separating short and long maturities.</p>
-<h2 id="reference-sources">Reference sources</h2>
+<h2 id="references">References</h2>
 <ul>
 <li><a href="https://treasurydirect.gov/marketable-securities/understanding-pricing/">US Treasury — Understanding Pricing and Interest Rates</a></li>
 <li><a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_bill_rates">US Treasury — Daily Treasury Rates and quotation definitions</a></li>
@@ -1133,7 +1166,7 @@ P_{\mathrm{dirty}}=\sum_i\frac{C_i}{(1+y/2)^{2t_i}}
 <li><a href="https://www.cmegroup.com/education/courses/introduction-to-treasuries/calculating-us-treasury-pricing">CME Group — Calculating US Treasury Pricing</a></li>
 <li><a href="https://www.newyorkfed.org/research/data_indicators/term-premia-tabs">New York Fed — Treasury Term Premia</a></li>
 </ul>
-<p><strong>Memory rule:</strong> contract → valuation → rate convention → quotation. Derive the formulas from the discounting mechanism; memorize only which convention applies in which market context. The reverse problem is covered in <a href="../from-market-quotes-to-interest-rate-curves/">ALM notes — From market quotes to interest-rate curves</a>.</p>
+<p><strong>Memory rule:</strong> contract → valuation → rate convention → quotation. Derive the formulas from the discounting mechanism; memorize only which convention applies in which market context.</p>
 
   
 

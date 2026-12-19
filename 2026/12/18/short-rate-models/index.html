@@ -1028,11 +1028,16 @@
 <td><a href="../from-short-rate-models-to-model-calibration/">From short-rate models to model calibration</a></td>
 <td>Calibrating the model to option prices</td>
 </tr>
+<tr>
+<td>5</td>
+<td><a href="../../19/from-historical-curves-to-real-world-interest-rate-dynamics/">From historical curves to real-world interest rate dynamics</a></td>
+<td>State variables, dynamics, estimation and validation under P</td>
+</tr>
 </tbody>
 </table>
 </div>
 <p><strong>A short-rate model is a choice of two functions:</strong> a drift <span class="arithmatex">\(\mu(t, r_t)\)</span> and a volatility <span class="arithmatex">\(\sigma(t, r_t)\)</span>, from which the curve follows by no-arbitrage. The family of models is the set of choices, and the differences between models are the differences between the choices.</p>
-<p>The two previous notes (<a href="../from-contracts-to-market-quotes/">ALM notes — From contracts to market quotes</a> and <a href="../from-market-quotes-to-interest-rate-curves/">ALM notes — From market quotes to interest-rate curves</a>) treated the curve as a static object: quotes in, discount factors out. This note is the next step in the ALM notes series — what happens when the short rate itself is a stochastic process.</p>
+<p>The two previous notes treated the curve as a static object: quotes in, discount factors out. This note is the next step in the ALM notes series — what happens when the short rate itself is a stochastic process.</p>
 <p>The common starting point is the short rate <span class="arithmatex">\(r_t\)</span>, the instantaneous rate for borrowing over an infinitesimal period <span class="arithmatex">\([t, t+dt]\)</span>:</p>
 <div class="arithmatex">\[
 dr_t = \mu(t, r_t)\,dt + \sigma(t, r_t)\,dW_t
@@ -1047,7 +1052,7 @@ D(0,T) = \mathbb{E}^{\mathbb{Q}}\!\left[\exp\left(-\int_0^T r_s\,ds\right)\right
 <li><strong>The initial curve is an input, not an output.</strong> A model whose parameters are constants (Vasicek, CIR) produces one particular curve and will generally not match today's curve. The time-dependent drift <span class="arithmatex">\(\theta(t)\)</span> is how a model is made to agree with the market at <span class="arithmatex">\(t=0\)</span>.</li>
 </ul>
 <h2 id="the-family-at-a-glance">The family at a glance</h2>
-<p>Every model below is one choice of <span class="arithmatex">\((\mu, \sigma)\)</span> in the template above; the parameter vector is written <span class="arithmatex">\(\theta\)</span> in the <a href="../from-short-rate-models-to-model-calibration/">calibration note</a>.</p>
+<p>Every model below is one choice of <span class="arithmatex">\((\mu, \sigma)\)</span> in the template above; the parameter vector is written <span class="arithmatex">\(\theta\)</span> in the calibration note.</p>
 <table>
 <thead>
 <tr>
@@ -1068,8 +1073,8 @@ D(0,T) = \mathbb{E}^{\mathbb{Q}}\!\left[\exp\left(-\int_0^T r_s\,ds\right)\right
 </tr>
 <tr>
 <td>Hull–White</td>
-<td><span class="arithmatex">\(\theta(t) - a(t)\,r_t\)</span></td>
-<td><span class="arithmatex">\(\sigma(t)\)</span></td>
+<td><span class="arithmatex">\(\theta(t) - a\,r_t\)</span></td>
+<td><span class="arithmatex">\(\sigma\)</span></td>
 <td>Yes</td>
 <td>Gaussian; closed form; can go negative</td>
 </tr>
@@ -1089,7 +1094,7 @@ D(0,T) = \mathbb{E}^{\mathbb{Q}}\!\left[\exp\left(-\int_0^T r_s\,ds\right)\right
 </tr>
 <tr>
 <td>Jump–diffusion OU</td>
-<td>$a(b - r_t) + $ jump term</td>
+<td><span class="arithmatex">\(a(b - r_t) + J_t\,dN_t\)</span></td>
 <td><span class="arithmatex">\(\sigma\)</span> + jump</td>
 <td>No</td>
 <td>Adds jumps to Vasicek</td>
