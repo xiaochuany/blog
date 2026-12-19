@@ -12,7 +12,7 @@
       
       
       
-        <link rel="canonical" href="https://xiaochuany.github.io/blog/2026/12/18/short-rate-models/">
+        <link rel="canonical" href="https://xiaochuany.github.io/blog/2026/12/18/from-market-curves-to-short-rate-models/">
       
       
         
@@ -42,7 +42,7 @@
     
     
       
-        <title>ALM notes — From market curves to short-rate models - Xiaochuan's blog</title>
+        <title>Interest rate analytics — From market curves to short-rate models - Xiaochuan's blog</title>
       
     
     
@@ -143,7 +143,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              ALM notes — From market curves to short-rate models
+              Interest rate analytics — From market curves to short-rate models
             
           </span>
         </div>
@@ -989,7 +989,7 @@
         
 
 
-<h1 id="alm-notes-from-market-curves-to-short-rate-models">ALM notes — From market curves to short-rate models</h1>
+<h1 id="interest-rate-analytics-from-market-curves-to-short-rate-models">Interest rate analytics — From market curves to short-rate models</h1>
 <!-- more -->
 
 <div class="admonition abstract">
@@ -1005,7 +1005,7 @@
 <tbody>
 <tr>
 <td>0</td>
-<td><a href="../../19/the-interest-rate-ecosystem/">The interest rate ecosystem</a></td>
+<td><a href="../../19/the-big-picture/">The big picture</a></td>
 <td>Where rates come from and how they enter valuation and risk</td>
 </tr>
 <tr>
@@ -1037,7 +1037,7 @@
 </table>
 </div>
 <p><strong>A short-rate model is a choice of two functions:</strong> a drift <span class="arithmatex">\(\mu(t, r_t)\)</span> and a volatility <span class="arithmatex">\(\sigma(t, r_t)\)</span>, from which the curve follows by no-arbitrage. The family of models is the set of choices, and the differences between models are the differences between the choices.</p>
-<p>The two previous notes treated the curve as a static object: quotes in, discount factors out. This note is the next step in the ALM notes series — what happens when the short rate itself is a stochastic process.</p>
+<p>The two previous notes treated the curve as a static object: quotes in, discount factors out. This note is the next step in the interest rate analytics series — what happens when the short rate itself is a stochastic process.</p>
 <p>The common starting point is the short rate <span class="arithmatex">\(r_t\)</span>, the instantaneous rate for borrowing over an infinitesimal period <span class="arithmatex">\([t, t+dt]\)</span>:</p>
 <div class="arithmatex">\[
 dr_t = \mu(t, r_t)\,dt + \sigma(t, r_t)\,dW_t
