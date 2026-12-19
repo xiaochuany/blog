@@ -3,7 +3,7 @@ date:
     created: 2025-09-07
 authors: [xy]
 categories: [Quant methods]
-tags: [quant methods]
+tags: [statistics, feature engineering]
 slug: repurpose-hierarchical-clustering
 ---
 

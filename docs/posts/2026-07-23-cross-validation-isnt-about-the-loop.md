@@ -3,7 +3,7 @@ date:
     created: 2026-07-23
 authors: [xy]
 categories: [Quant methods]
-tags: [quant methods]
+tags: [machine learning, statistics]
 slug: cross-validation-is-more-than-the-loop
 ---
 

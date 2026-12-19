@@ -4,7 +4,7 @@ date:
     updated: 2025-11-05
 authors: [xy]
 categories: [Data & tools]
-tags: [quant methods, performance]
+tags: [performance]
 slug: jax-as-a-differential-calculus-tool
 ---
 

@@ -3,7 +3,7 @@ date:
     created: 2026-07-22
 authors: [xy]
 categories: [Risk & regulation]
-tags: [quant methods]
+tags: [credit risk, statistics]
 slug: ecb-gauc-discrimination-of-the-model-or-of-the-rating-system
 ---
 
