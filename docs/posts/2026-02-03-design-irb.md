@@ -3,7 +3,7 @@ date:
     created: 2026-02-03
 authors: [xy]
 categories: [Risk & regulation]
-tags: [dev tools]
+tags: [credit risk, validation, dev tools]
 slug: design-an-irb-model-validation-library
 ---
 
