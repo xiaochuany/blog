@@ -1,11 +1,7 @@
 ---
 date:
     created: 2026-12-19
-authors: [xy]
-categories: [Quant methods]
-tags: [quant methods]
 draft: true
-slug: ideas
 ---
 
 # Ideas
