@@ -2,8 +2,8 @@
 date:
     created: 2026-12-19
 authors: [xy]
-categories: [TIL]
-tags: [ALM, monetary policy, interest rates]
+categories: [Quant methods]
+tags: [interest rate analytics, ALM, interest rates]
 slug: the-big-picture
 ---
 

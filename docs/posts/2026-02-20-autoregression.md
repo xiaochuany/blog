@@ -2,7 +2,7 @@
 date:
     created: 2026-02-20
 authors: [xy]
-categories: [TIL]
+categories: [Quant methods]
 tags: [quant methods]
 draft: true
 slug: asymptotic-distribution-of-ar1-ols-estimators-mds-and-limit-theorems

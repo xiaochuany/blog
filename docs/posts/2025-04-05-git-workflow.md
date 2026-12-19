@@ -2,7 +2,7 @@
 date:
     created: 2025-04-05
 authors: [xy]
-categories:  [Tutorial]
+categories: [Data & tools]
 tags: [dev tools]
 slug: fork-merge-and-pr
 ---

@@ -3,7 +3,7 @@ date:
     created: 2025-04-06
     updated: 2025-05-01
 authors: [xy]
-categories: [TIL]
+categories: [Data & tools]
 tags: [data engineering]
 slug: polars-streaming-tricks
 ---

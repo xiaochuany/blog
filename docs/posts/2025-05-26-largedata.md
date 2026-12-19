@@ -3,7 +3,7 @@ date:
     created: 2025-05-26
     updated: 2025-11-13
 authors: [xy]
-categories: [TIL]
+categories: [Data & tools]
 tags: [data engineering]
 slug: working-with-large-datasets-in-snowflake
 ---

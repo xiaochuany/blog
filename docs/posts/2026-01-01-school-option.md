@@ -2,7 +2,7 @@
 date:
     created: 2026-01-01
 authors: [xy]
-categories: [TIL]
+categories: [Misc]
 tags: [life hack]
 draft: true
 slug: school-options

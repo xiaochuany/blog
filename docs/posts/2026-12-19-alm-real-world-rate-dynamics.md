@@ -2,8 +2,8 @@
 date:
     created: 2026-12-19
 authors: [xy]
-categories: [TIL]
-tags: [ALM, interest rates, real-world modelling]
+categories: [Quant methods]
+tags: [interest rate analytics, ALM, interest rates]
 slug: from-historical-curves-to-real-world-interest-rate-dynamics
 ---
 

@@ -2,8 +2,8 @@
 date: 
     created: 2025-12-02
 authors: [xy]
-categories: [Analysis]
-tags: [low latency programming, quant methods]
+categories: [Quant methods]
+tags: [quant methods, performance]
 slug: scalable-bootstrapping
 ---
 

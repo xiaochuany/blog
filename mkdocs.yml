@@ -5,6 +5,7 @@ use_directory_urls: true
 
 theme:
   variant: classic
+  custom_dir: overrides
   features:
     # - navigation.tabs
     - navigation.indexes
@@ -29,15 +30,16 @@ plugins:
       blog_dir: .
       post_url_date_format: yyyy/MM/dd
       post_url_format: "{date}/{slug}"
-      blog_toc: true
+      # Post titles already appear in the compact list, and pagination is off
+      # (single page), so the duplicate "On this page" TOC is not needed.
+      blog_toc: false
       archive_date_format: yyyy
       categories_allowed:
-        - Tutorial
-        - TIL
-        - Essay
-        - Technical
-        - Analysis
-      pagination_per_page: 5
+        - Quant methods
+        - Risk & regulation
+        - Data & tools
+        - Misc
+      pagination: false
   - tags
   - rss:
       # Browser XSLT support is being removed; serve plain RSS XML.
@@ -96,6 +98,9 @@ markdown_extensions:
   - pymdownx.details
   # url
   - pymdownx.magiclink
+
+extra_css:
+  - stylesheets/post-list.css
 
 extra_javascript:
   - js/mathjax.js

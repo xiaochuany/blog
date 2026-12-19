@@ -3,7 +3,7 @@ date:
   created: 2026-12-01
 slug: backtesting-economic-forecasts
 authors: [xy]
-categories: [Analysis]
+categories: [Quant methods]
 tags: [economics, Luxembourg]
 ---
 

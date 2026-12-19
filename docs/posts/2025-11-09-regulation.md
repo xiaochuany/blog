@@ -2,8 +2,8 @@
 date:
     created: 2025-11-09
 authors: [xy]
-categories: [TIL]
-tags: [regulations]
+categories: [Risk & regulation]
+tags: [banking regulation]
 slug: a-simple-overview-to-eu-banking-regulations
 ---
 

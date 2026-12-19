@@ -3,7 +3,7 @@ date:
     created: 2025-06-17
     updated: 2025-06-29
 authors: [xy]
-categories: [TIL]
+categories: [Data & tools]
 tags: [data engineering]
 slug: exploring-a-large-database
 ---

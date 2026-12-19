@@ -2,7 +2,7 @@
 date:
     created: 2025-04-16
 authors: [xy]
-categories: [TIL]
+categories: [Quant methods]
 tags: [quant methods]
 draft: true
 slug: walk-through-scipystats-part-1-one-sample-tests

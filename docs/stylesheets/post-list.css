@@ -1,0 +1,76 @@
+/* Compact post lists for blog views (index, archive, category). */
+.md-post--excerpt {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: 1.2rem;
+  margin-bottom: 0;
+  padding: 0.3rem 0;
+}
+
+/* Let the header and content participate directly in the row grid. */
+.md-post--excerpt .md-post__header,
+.md-post--excerpt .md-post__content,
+.md-post--excerpt .md-post__meta {
+  display: contents;
+}
+
+.md-post--excerpt .md-post__authors,
+.md-post--excerpt .md-post__action {
+  display: none;
+}
+
+.md-post--excerpt .md-post__content > h2 {
+  grid-column: 1;
+  grid-row: 1;
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 300;
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+
+.md-post--excerpt .md-post__content > h2 a {
+  color: var(--md-typeset-a-color);
+  text-decoration: none;
+  transition: color 125ms;
+}
+
+.md-post--excerpt .md-post__content > h2 a:focus,
+.md-post--excerpt .md-post__content > h2 a:hover {
+  color: var(--md-accent-fg-color);
+}
+
+.md-post--excerpt .md-post__meta .md-meta__list {
+  grid-column: 2;
+  grid-row: 1;
+  flex-wrap: nowrap;
+  margin: 0;
+  font-size: 0.7rem;
+  line-height: 1.6;
+  white-space: nowrap;
+  color: var(--md-default-fg-color--light);
+}
+
+.md-post--excerpt .md-post__meta .md-meta__item::after {
+  content: none;
+}
+
+/* Narrow screens: put the date on its own line under the title. */
+@media screen and (max-width: 44.98em) {
+  .md-post--excerpt {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.1rem;
+    padding: 0.3rem 0;
+  }
+
+  .md-post--excerpt .md-post__content > h2 {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .md-post--excerpt .md-post__meta .md-meta__list {
+    grid-column: 1;
+    grid-row: 2;
+  }
+}

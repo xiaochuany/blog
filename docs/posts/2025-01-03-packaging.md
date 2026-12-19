@@ -3,7 +3,7 @@ date:
     created: 2025-01-03
     updated: 2025-01-10
 authors: [xy]
-categories: [Tutorial]
+categories: [Data & tools]
 tags: [dev tools]
 slug: mini-tutorial-for-python-packaging-release-and-publish
 ---

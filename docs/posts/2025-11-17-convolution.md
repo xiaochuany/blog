@@ -2,7 +2,7 @@
 date: 
     created: 2025-11-18
 authors: [xy]
-categories: [Tutorial]
+categories: [Data & tools]
 tags: [dev tools]
 slug: a-guide-to-convolution-parameters-in-neural-nets
 ---

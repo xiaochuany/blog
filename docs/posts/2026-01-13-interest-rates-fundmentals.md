@@ -2,8 +2,8 @@
 date:
     created: 2026-01-13
 authors: [xy]
-categories: [Analysis]
-tags: [quant methods]
+categories: [Data & tools]
+tags: [quant methods, interest rates]
 draft: true
 slug: interest-rates-fundamentals
 ---

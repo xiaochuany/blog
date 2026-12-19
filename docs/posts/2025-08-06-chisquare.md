@@ -2,7 +2,7 @@
 date: 
     created: 2025-08-06
 authors: [xy]
-categories: [Analysis]
+categories: [Quant methods]
 tags: [quant methods]
 slug: unpacking-the-k-1-in-the-chi-square-test
 ---

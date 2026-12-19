@@ -2,8 +2,8 @@
 date:
     created: 2026-12-18
 authors: [xy]
-categories: [TIL]
-tags: [ALM, fixed income, interest rates]
+categories: [Quant methods]
+tags: [interest rate analytics, ALM, interest rates]
 slug: from-contracts-to-market-quotes
 ---
 

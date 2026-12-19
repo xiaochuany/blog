@@ -2,8 +2,8 @@
 date: 
     created: 2025-11-20
 authors: [xy]
-categories: [Tutorial]
-tags: [dev tools, low latency programming, data engineering]
+categories: [Data & tools]
+tags: [data engineering, performance]
 slug: high-performance-data-loading-with-grain
 ---
 

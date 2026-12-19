@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{#-
+  Blog listing views (blog.html) render post titles as rows, so the
+  "On this page" table of contents is redundant there. Keep the primary
+  navigation, and leave regular pages and single posts untouched.
+-#}
+{% block site_nav %}
+  {% if page.meta and page.meta.template == "blog.html" %}
+    <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+      <div class="md-sidebar__scrollwrap">
+        <div class="md-sidebar__inner">
+          {% include "partials/nav.html" %}
+        </div>
+      </div>
+    </div>
+  {% else %}
+    {{ super() }}
+  {% endif %}
+{% endblock %}

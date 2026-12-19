@@ -2,8 +2,8 @@
 date:
     created: 2025-12-30
 authors: [xy]
-categories: [TIL]
-tags: [AI assistant, regulations]
+categories: [Risk & regulation]
+tags: [AI assistant, banking regulation]
 slug: a-case-study-for-ai-assisted-review-of-regulatory-texts
 ---
 

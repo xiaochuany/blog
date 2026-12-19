@@ -2,7 +2,7 @@
 date: 
     created: 2025-07-15
 authors: [xy]
-categories: [Analysis]
+categories: [Quant methods]
 tags: [quant methods]
 slug: hierarchical-clustering-with-36-loc
 ---

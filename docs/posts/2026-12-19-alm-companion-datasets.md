@@ -2,8 +2,8 @@
 date:
     created: 2026-12-19
 authors: [xy]
-categories: [TIL]
-tags: [interest rates, datasets, demos]
+categories: [Quant methods]
+tags: [interest rate analytics, ALM, interest rates]
 slug: companion-datasets-and-demos
 ---
 

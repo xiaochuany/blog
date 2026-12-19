@@ -1,0 +1,20 @@
+{#-
+  Compact row for blog listing views (blog index, archive and category views):
+  title and date only. Based on Zensical UI's partials/post.html (MIT).
+-#}
+<article class="md-post md-post--excerpt">
+  <header class="md-post__header">
+    <div class="md-post__meta md-meta">
+      <ul class="md-meta__list">
+        <li class="md-meta__item">
+          <time datetime="{{ post.config.date.created }}">
+            {{- post.config.date.created | date -}}
+          </time>
+        </li>
+      </ul>
+    </div>
+  </header>
+  <div class="md-post__content md-typeset">
+    <h2><a href="{{ post.url | url }}">{{ post.title }}</a></h2>
+  </div>
+</article>

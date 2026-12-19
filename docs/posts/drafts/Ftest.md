@@ -3,7 +3,7 @@ date:
     created: 2025-10-17
 draft: true
 authors: [xy]
-categories: [TIL]
+categories: [Quant methods]
 tags: [quant methods]
 slug: f-tests
 ---

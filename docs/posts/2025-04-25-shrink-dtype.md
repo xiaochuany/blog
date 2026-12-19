@@ -3,7 +3,7 @@ date:
     created: 2025-04-25
     updated: 2025-06-15
 authors: [xy]
-categories: [TIL]
+categories: [Data & tools]
 tags: [data engineering]
 slug: puzzling-query-optimization-behaviour-and-dtypes-shrinking-in-polars
 ---

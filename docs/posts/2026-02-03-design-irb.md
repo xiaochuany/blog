@@ -2,8 +2,8 @@
 date:
     created: 2026-02-03
 authors: [xy]
-categories: [TIL]
-tags: [dev tools, AI assistant]
+categories: [Risk & regulation]
+tags: [dev tools, risk management]
 slug: design-an-irb-model-validation-library
 ---
 
