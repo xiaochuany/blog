@@ -7,7 +7,7 @@ tags: [ALM, interest rates, curve construction]
 slug: from-market-quotes-to-interest-rate-curves
 ---
 
-# ALM notes — From market quotes to interest-rate curves
+# Interest rate analytics — From market quotes to interest-rate curves
 
 <!-- more -->
 
@@ -15,7 +15,7 @@ slug: from-market-quotes-to-interest-rate-curves
 
     | | Note | Main idea |
     |---|---|---|
-    | 0 | [The interest rate ecosystem](2026-12-19-alm-monetary-policy-analytics.md) | Where rates come from and how they enter valuation and risk |
+    | 0 | [The big picture](2026-12-19-alm-monetary-policy-analytics.md) | Where rates come from and how they enter valuation and risk |
     | 1 | [From contracts to market quotes](2026-12-18-alm-contracts-to-quotes.md) | Contract cash flows, valuation, rate conventions, quotation |
     | 2 | [From market quotes to interest-rate curves](2026-12-18-alm-quotes-to-curves.md) | Curve construction as an inverse problem |
     | 3 | [From market curves to short-rate models](2026-12-18-alm-short-rate-models.md) | Vasicek, Hull–White, CIR, HJM |

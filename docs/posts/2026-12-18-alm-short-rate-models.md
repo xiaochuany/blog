@@ -4,10 +4,10 @@ date:
 authors: [xy]
 categories: [TIL]
 tags: [ALM, interest rates, term structure, stochastic processes]
-slug: short-rate-models
+slug: from-market-curves-to-short-rate-models
 ---
 
-# ALM notes — From market curves to short-rate models
+# Interest rate analytics — From market curves to short-rate models
 
 <!-- more -->
 
@@ -15,7 +15,7 @@ slug: short-rate-models
 
     | | Note | Main idea |
     |---|---|---|
-    | 0 | [The interest rate ecosystem](2026-12-19-alm-monetary-policy-analytics.md) | Where rates come from and how they enter valuation and risk |
+    | 0 | [The big picture](2026-12-19-alm-monetary-policy-analytics.md) | Where rates come from and how they enter valuation and risk |
     | 1 | [From contracts to market quotes](2026-12-18-alm-contracts-to-quotes.md) | Contract cash flows, valuation, rate conventions, quotation |
     | 2 | [From market quotes to interest-rate curves](2026-12-18-alm-quotes-to-curves.md) | Curve construction as an inverse problem |
     | 3 | [From market curves to short-rate models](2026-12-18-alm-short-rate-models.md) | Vasicek, Hull–White, CIR, HJM |
@@ -25,7 +25,7 @@ slug: short-rate-models
 
 **A short-rate model is a choice of two functions:** a drift $\mu(t, r_t)$ and a volatility $\sigma(t, r_t)$, from which the curve follows by no-arbitrage. The family of models is the set of choices, and the differences between models are the differences between the choices.
 
-The two previous notes treated the curve as a static object: quotes in, discount factors out. This note is the next step in the ALM notes series — what happens when the short rate itself is a stochastic process.
+The two previous notes treated the curve as a static object: quotes in, discount factors out. This note is the next step in the interest rate analytics series — what happens when the short rate itself is a stochastic process.
 
 The common starting point is the short rate $r_t$, the instantaneous rate for borrowing over an infinitesimal period $[t, t+dt]$:
 
