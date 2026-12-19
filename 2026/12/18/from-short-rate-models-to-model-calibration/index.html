@@ -927,7 +927,7 @@
 <tbody>
 <tr>
 <td>0</td>
-<td><a href="../../19/from-monetary-policy-to-treasury-analytics/">From monetary policy to treasury analytics</a></td>
+<td><a href="../../19/the-interest-rate-ecosystem/">The interest rate ecosystem</a></td>
 <td>Where rates come from and how they enter Treasury analytics</td>
 </tr>
 <tr>
@@ -993,7 +993,11 @@
 <p>The unknown parameters are mapped to observable quotes through the model pricing formulas of <a href="../short-rate-models/">ALM notes — From market curves to short-rate models</a>: for Hull–White, caps and floors are closed-form functions of <span class="arithmatex">\(\theta(t)\)</span> and <span class="arithmatex">\(\sigma\)</span>; for CIR, of <span class="arithmatex">\(a\)</span>, <span class="arithmatex">\(b\)</span> and <span class="arithmatex">\(\sigma\)</span>; for HJM, of the volatility surface <span class="arithmatex">\(\sigma(t,T)\)</span>.</p>
 <p>Concretely, the pricing map <span class="arithmatex">\(\mathcal{P}(\theta)\)</span> collects the model-implied bond prices and option prices,</p>
 <div class="arithmatex">\[
-\mathcal{P}(\theta)=\bigl(P^{\mathrm{model}}(0,T;\theta),\;V^{\mathrm{model}}_j(0;\theta)\bigr),\qquad P^{\mathrm{model}}(0,T;\theta)=\mathbb{E}^{\mathbb{Q}}\left[\exp\left(-\int_0^T r_s\,ds\right)\right],\qquad V^{\mathrm{model}}_j(0;\theta)=\mathbb{E}^{\mathbb{Q}}\left[\exp\left(-\int_0^{T_j} r_s\,ds\right)\,\Phi_j(r)\right],
+\begin{aligned}
+\mathcal{P}(\theta)&amp;=\bigl(P^{\mathrm{model}}(0,T;\theta),\;V^{\mathrm{model}}_j(0;\theta)\bigr),\\
+P^{\mathrm{model}}(0,T;\theta)&amp;=\mathbb{E}^{\mathbb{Q}}\left[\exp\left(-\int_0^T r_s\,ds\right)\right],\\
+V^{\mathrm{model}}_j(0;\theta)&amp;=\mathbb{E}^{\mathbb{Q}}\left[\exp\left(-\int_0^{T_j} r_s\,ds\right)\,\Phi_j(r)\right],
+\end{aligned}
 \]</div>
 <p>where <span class="arithmatex">\(\Phi_j\)</span> is the option payoff. For Hull–White (with <span class="arithmatex">\(\theta(t)\)</span> in the SDE notation, distinct from the parameter vector), the time-dependent drift is fixed by today's curve through the forward-rate condition</p>
 <div class="arithmatex">\[
