@@ -3,7 +3,7 @@ date:
     created: 2025-04-24
 authors: [xy]
 categories: [Data & tools]
-tags: [AI assistant]
+tags: [LLM, evaluation]
 slug: llm-eval-for-my-personal-usage
 ---
 

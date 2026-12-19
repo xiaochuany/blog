@@ -3,7 +3,7 @@ date:
     created: 2025-12-30
 authors: [xy]
 categories: [Risk & regulation]
-tags: [AI assistant, validation]
+tags: [LLM, validation]
 slug: a-case-study-for-ai-assisted-review-of-regulatory-texts
 ---
 
