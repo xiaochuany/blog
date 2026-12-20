@@ -1227,11 +1227,16 @@
 <div class="arithmatex">\[
 P_{\mathrm{dirty}}(s)=\sum_{T_i&gt;s} C_iD(s,T_i).
 \]</div>
-<p>For coupon-bearing bonds, distinguish cash settlement value (dirty price, before fees) from the clean price:</p>
+<p>The value above is the <strong>dirty price</strong>: the full settlement amount before fees.</p>
+<p>When a bond changes hands between coupon dates, the buyer receives the entire next coupon, even though part of the coupon period has already elapsed. By convention, the settlement price includes compensation to the seller for that elapsed portion. This is <strong>accrued interest (AI)</strong>.</p>
+<p>For a regular coupon period with coupon payment <span class="arithmatex">\(c\)</span>, previous coupon date <span class="arithmatex">\(T_-\)</span> and next coupon date <span class="arithmatex">\(T_+\)</span>, US Treasury notes and bonds use</p>
+<div class="arithmatex">\[
+AI(s)=c\frac{\operatorname{days}(T_-,s)}{\operatorname{days}(T_-,T_+)}.
+\]</div>
+<p>The <strong>clean price</strong> excludes this mechanical accrual:</p>
 <div class="arithmatex">\[
 P_{\mathrm{clean}}=P_{\mathrm{dirty}}-AI.
 \]</div>
-<p>Accrued interest <span class="arithmatex">\(AI\)</span> is, for a regular coupon period, the coupon payment multiplied by the elapsed fraction of that period. For US Treasury notes and bonds, that fraction uses actual elapsed days over actual days in the coupon period.</p>
 <p>At an intermediate coupon date, assuming no simultaneous jump in market inputs, both the dirty price and accrued interest drop by the coupon amount. The clean price is therefore continuous across the coupon date. It still depends on remaining maturity: at an unchanged yield, a bond priced away from par generally moves toward face value as maturity approaches (<em>pull to par</em>).</p>
 <h2 id="3-rate-conventions">3. Rate conventions</h2>
 <p>A rate convention specifies a family of discounting formulas. A rate can summarize a price (e.g. yield to maturity) or be implied by a par-valuation condition (e.g. a par swap rate).</p>
