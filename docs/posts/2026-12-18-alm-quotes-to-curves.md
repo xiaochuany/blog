@@ -24,102 +24,196 @@ slug: from-market-quotes-to-interest-rate-curves
     | — | [Companion datasets and demos](2026-12-19-alm-companion-datasets.md) | Public data sources and demo ideas for each note |
 
 
-**Curve construction is an inverse problem:** identify the market observations and target curves, parametrize the observable quantities, then calibrate. The framework has four decisions.
+**Curve construction is the inverse of the valuation and quotation mechanism developed in [Note 1](2026-12-18-alm-contracts-to-quotes.md).** Given the relevant curves, we can calculate instrument quotations. The problem is to recover curves that reproduce the quotations observed in the market.
 
-## The four decisions
+## 1. Observations and unknowns
 
-| Decision | Question | Examples |
-|---|---|---|
-| **1. Identification** | What do we observe, and what curve do we want to construct? | Market bond yields or swap rates; Treasury, OIS discounting, index projection curves |
-| **2. Parametrization** | How do the unknown parameters generate observable quantities? | Pillars, splines, Nelson–Siegel; instrument pricing equations |
-| **3. Objective** | What constitutes a good fit? | Exact repricing, weighted least squares, smoothness |
-| **4. Solver** | How do we find the optimal parameters? | Sequential bootstrap, simultaneous root finding, optimization |
+We know the instruments, their contract specifications and their observed market quotations $q_i$, for $i=1,\ldots,n$.
 
-## 1. Identification
-
-Market quotes are observed, often as curves indexed by maturity and instrument type. The economic curves to be constructed may be latent: for example, observed swap rates constrain discount and projection curves.
+The unknowns are today's discounting and, where needed, projection curves. At a fixed observation date $t$, write $D(T)$ for the discount factor to a payment $T$ years after $t$. For simplicity we use a common valuation and settlement reference date in the equations below; actual instrument-specific settlement conventions must be accounted for.
 
 | Curve | Economic role | Illustrative market inputs |
 |---|---|---|
 | Treasury | Government bond valuation | Treasury bills, notes, bonds |
-| OIS | Discounting under matching collateral conventions; overnight-rate projection | Overnight-index swaps, futures (with appropriate adjustment) |
-| Term-index projection | Forecast index-specific floating coupons | FRA, futures, IRS, basis swaps |
+| OIS | Discounting under matching collateral conventions; overnight-rate projection | Overnight-index swaps, futures |
+| Term-index projection | Project index-specific floating coupons | FRAs, futures, interest rate swaps, basis swaps |
 | Cross-currency discount | Discount cash flows under foreign-currency collateral | FX forwards, cross-currency basis swaps |
 
-Currency, reference index and collateral convention define a curve's economic identity. Curves with different identities need not coincide.
+These are examples of market inputs, not necessarily one-to-one relationships: several instruments may constrain several curves jointly. Currency, reference index, issuer where relevant, and collateral convention determine a curve's economic identity.
 
-## 2. Parametrization
+## 2. From curves to calculated quotations
 
-The model expresses the observable quotes as a function $P(\theta)$ of unknown parameters $\theta$. This can be direct, or indirect through latent curves and instrument pricing: $\theta \to$ curves $\to$ model-implied market quotes.
+Given a curve, calculate the value of an instrument and express the value under the applicable quotation convention.
 
-### Curve parametrization
+### Fixed cash flows
 
-$$
-D(T)=e^{-Tr(T)}=e^{-\int_0^T f(u)\,du},\qquad f(T)=-\frac{d}{dT}\log D(T)
-$$
+For a fixed-rate bond with contractual cash flows $C_j$ at maturities $T_j$, the dirty price is
 
 $$
-F_D(T_1,T_2)=\frac{D(T_1)/D(T_2)-1}{\delta},\qquad F_Q(T_1,T_2)=\frac{Q(T_1)/Q(T_2)-1}{\delta}
+V=\sum_j C_jD(T_j).
 $$
 
-$D$ is a discount curve; $Q$ is a projection pseudo-discount curve. Here $r$ and $f$ use continuous compounding; $F$ uses simple compounding and year fraction $\delta$. Within a given curve, discount factors, spot rates and forwards are equivalent representations. A parametrization specifies the finite parameter vector $\theta$ and how it determines the entire curve, including interpolation and extrapolation where needed.
+For a zero-coupon security with a single payment $F$, this reduces to $V=FD(T)$.
 
-### Instrument pricing and quotation
+The calculated quotation, denoted by $\hat q_i(D)$ for instrument $i$, might be a dirty price, a clean price after subtracting accrued interest, or a yield to maturity obtained using the appropriate rate convention.
 
-Combining the parametrized curves with contract specifications, valuation rules and quotation conventions gives the pricing map $P(\theta)$. This is how the observable quotes are parametrized through latent curves.
+### Floating cash flows
 
-$$
-\begin{aligned}
-P_{\mathrm{bond}}&=\sum_i C_iD_i\\
-F_i(Q)&=\frac{Q_{i-1}/Q_i-1}{\delta_i}\\
-S(D,Q)&=\frac{\sum_i\delta_iD_iF_i(Q)}{\sum_i\delta_iD_i}
-\end{aligned}
-$$
+A standard interest rate swap exchanges fixed and floating interest payments. The **par swap rate** is the fixed rate that makes the present values of its two legs equal.
 
-For a swap with aligned fixed and floating payment dates and matching year fractions, the contracted fixed rate $K$ is distinct from the market par rate $S$. At inception of a par swap, $K = S$. Under single-curve assumptions ($Q = D$, start at the curve reference date where $D_0 = 1$, and no payment lag), the floating leg telescopes:
+For a swap with aligned fixed and floating payment dates $T_1,\ldots,T_m$, matching accrual fractions $\delta_j$ and no payment lag, let $F_j$ be the projected floating rate for the period ending at $T_j$. The par rate is
 
 $$
-S(D,D)=\frac{1-D_n}{\sum_i\delta_iD_i}
+S=\frac{\sum_{j=1}^{m}\delta_j D(T_j)F_j}
+{\sum_{j=1}^{m}\delta_j D(T_j)}.
 $$
 
-FRA and futures quotes constrain future rates; futures may require a convexity adjustment. Bond yield quotes must be converted using the instrument's own pricing convention.
-
-## 3. Objective
+Under single-curve assumptions, the projected rates are the forward rates implied by the discount curve:
 
 $$
-\begin{aligned}
-\text{Exact:}\quad &\mathcal P(\hat\theta)=q^{\mathrm{mkt}}\\
-\text{Fitting:}\quad &\hat\theta=\arg\min_\theta
-\bigl\{\|\mathcal P(\theta)-q^{\mathrm{mkt}}\|_W^2+\lambda R(\theta)\bigr\}
-\end{aligned}
+F_j=\frac{D(T_{j-1})/D(T_j)-1}{\delta_j}.
 $$
 
-Exact repricing targets selected liquid instruments. Fitting accommodates redundant or noisy quotes; $W$ defines relative importance, $R$ controls smoothness. Exact repricing attains the global minimum of the unregularized squared-error objective (zero), regardless of the solver.
+With $T_0=0$ and $D(0)=1$, the numerator telescopes, giving
 
-## 4. Solver
+$$
+S=\frac{1-D(T_m)}{\sum_{j=1}^{m}\delta_j D(T_j)}.
+$$
 
-| Calibration target | Sequential | Simultaneous |
+In a multi-curve setting, the projected rates come from a separate curve for the relevant reference index. A convenient representation is a projection pseudo-discount curve $\widetilde D$, such that
+
+$$
+F_j=\frac{\widetilde D(T_{j-1})/\widetilde D(T_j)-1}{\delta_j}.
+$$
+
+The pseudo-discount factors encode the forward rates; they are not the factors used to discount payments. These forwards are used for valuation, not necessarily as forecasts of realized future rates. The swap rate depends on both $D$ and $\widetilde D$.
+
+An FRA quote similarly constrains a forward rate; a futures quote may require a convexity adjustment.
+
+### The inverse problem
+
+For each instrument, compare its calculated quote with the observed market quote. In the single-curve case, we seek a curve satisfying
+
+$$
+\hat q_i(D)\approx q_i,\qquad i=1,\ldots,n.
+$$
+
+When multiple curves are needed, the calculated quotes may depend on several curves rather than on $D$ alone. The principle is unchanged.
+
+## 3. Parametrizing the curves
+
+Finitely many quotes cannot in general determine an unrestricted function. We therefore choose a finite-dimensional representation of the unknown curves.
+
+Two different choices are involved.
+
+**Mathematical representation.** For a sufficiently regular positive discount curve, discount factors, continuously compounded zero rates $r(T)$ and instantaneous forward rates $f(T)$ are equivalent:
+
+$$
+D(T)=e^{-Tr(T)}=e^{-\int_0^T f(u)\,du},\qquad
+f(T)=-\frac{d}{dT}\log D(T).
+$$
+
+**Parametrization.** We can specify discount factors or rates at selected maturity pillars with an interpolation rule, use splines, or choose a parametric functional form such as Nelson–Siegel. The choice determines the entire curve, including interpolation and extrapolation.
+
+For example, if discount factors at $p$ pillars are the free parameters, write
+
+$$
+\theta=(D(T_1),\ldots,D(T_p)).
+$$
+
+Denote the corresponding interpolated curve by $D_\theta$. For a multi-curve problem, $\theta$ includes the parameters of all curves being calibrated.
+
+## 4. Calibration
+
+Once we have a parametrization, the problem becomes finite-dimensional: find the parameters that reconcile calculated and observed quotes.
+
+### Calibration objective
+
+For selected instruments, exact repricing means
+
+$$
+\hat q_i(D_{\hat\theta})=q_i,\qquad i=1,\ldots,n.
+$$
+
+Alternatively, use an approximate fitting objective:
+
+$$
+\hat\theta=\arg\min_\theta
+\left\{
+\sum_{i=1}^{n} w_i\big[\hat q_i(D_\theta)-q_i\big]^2
++\lambda R(\theta)
+\right\}.
+$$
+
+The non-negative weights $w_i$ account for differences in quotation units, reliability and liquidity (e.g. bid–ask spreads); $R$ can penalize undesirable curve features such as lack of smoothness, with strength $\lambda\geq0$.
+
+Exact repricing, when attainable, gives the global minimum of the unregularized squared-error objective (zero). Regularization or additional constraints can change the calibration target.
+
+### Identifiability and stability
+
+The number of observations alone does not establish that the parameters are identifiable. The instruments must provide enough independent information about the unknown curves.
+
+Consider the pricing Jacobian
+
+$$
+J_{ik}=\frac{\partial\hat q_i(D_\theta)}{\partial\theta_k}.
+$$
+
+At a regular solution, full column rank establishes local identifiability. Poor conditioning indicates that small changes in quotes may produce large changes in calibrated parameters.
+
+### Numerical method
+
+The calibration objective and solver are separate choices.
+
+| Calibration target | Sequential method | Simultaneous method |
 |---|---|---|
 | Exact | Bootstrap | Multivariate root finding |
 | Approximate | Curve-by-curve fitting | Joint least squares |
 
+Bootstrapping exploits a triangular dependency: each new quote identifies a new parameter given the previously calibrated ones. The same applies to independently identifiable curve blocks.
+
+If a unique exact solution exists and the system has this triangular structure, sequential and simultaneous methods recover the same solution. If curves are mutually dependent or the joint fitting objective couples them, a sequential fit need not minimize the joint loss; joint calibration may be preferable.
+
+## 5. Example — bootstrapping
+
+Suppose we observe the dirty prices $P_1$ and $P_2$ of two bonds, settling today:
+
+- A zero-coupon bond paying 100 in one year.
+- A two-year bond with annual coupon 4 and principal 100 at maturity.
+
+Write $D_1=D(1)$ and $D_2=D(2)$. The pricing equations are
+
 $$
-\begin{cases}
-a=f(D),\\
-b=g(D,Q)
-\end{cases}
-\qquad J=\begin{pmatrix}f_D&0\\g_D&g_Q\end{pmatrix}
+\begin{aligned}
+P_1&=100D_1,\\
+P_2&=4D_1+104D_2.
+\end{aligned}
 $$
 
-With independently identifiable blocks and a unique exact solution, sequential and simultaneous methods are equivalent. If curves are mutually dependent or the joint fitting objective couples them, solve together; a sequential fit need not minimize the joint loss.
+The unknown discount factors can be recovered sequentially:
+
+$$
+D_1=\frac{P_1}{100},\qquad
+D_2=\frac{P_2-4D_1}{104}.
+$$
+
+For example, with $P_1=95$ and $P_2=98$, the implied pillar discount factors are $D_1=0.95$ and $D_2\approx0.90577$. An interpolation rule is still needed to determine the curve between the pillars.
+
+This is the simplest instance of a bootstrap: the first quote determines the first parameter, and the second quote determines the second. Solving both equations simultaneously would give exactly the same result.
+
+## 6. What today's curves cannot tell us
+
+Today's curves are sufficient valuation inputs for many instruments, including standard swaps with linear stochastic cash flows. A projected forward rate determines the value of a corresponding linear floating payment under the appropriate valuation convention.
+
+Nonlinear payoffs, such as options, depend on additional properties of the future rate distribution. Two stochastic models can be consistent with exactly the same initial curves yet produce different option prices.
+
+Today's curves describe the current market state; they are constraints on a stochastic model, not a law for its evolution. [Note 3](2026-12-18-alm-short-rate-models.md) introduces such dynamics, and [Note 4](2026-12-18-alm-model-calibration.md) uses additional market information to calibrate them.
 
 ## Quality checks
 
-- Reprice instruments against market quotes and bid–ask spreads.
-- Check smoothness, stability, interpolation/extrapolation and economic consistency.
-- Check market-quote sensitivities and hedging behaviour. For an invertible exact pricing Jacobian, $\partial\theta/\partial q = J^{-1}$.
-
-**Memory rule:** identification → parametrization → objective → solver. Parametrization defines the model-implied observations; calibration finds the parameters that best match the market.
+- Recalculate instrument quotations under the correct quotation and settlement conventions; compare with market quotes and bid–ask spreads.
+- Check identifiability, conditioning, economic consistency, and the effects of interpolation and extrapolation.
+- Check market-quote sensitivities and hedging behaviour. For an invertible exact pricing Jacobian, $\partial\hat\theta/\partial q=J^{-1}$.
 
 ## References
 
