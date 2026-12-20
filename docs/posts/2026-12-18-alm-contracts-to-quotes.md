@@ -45,14 +45,14 @@ A contract specifies cash flows or the rules for determining them. For example, 
 - **Treasury notes:** original maturities of 2, 3, 5, 7 or 10 years, with semiannual coupons.
 - **Treasury bonds:** original maturities of 20 or 30 years, also with semiannual coupons.
 
-The coupon rate is a contractual parameter, not the market yield. Original maturity and remaining maturity are different: a two-year note bought one year ago has approximately one year left.
+The coupon rate is a contractual parameter, not the market yield. Original maturity and remaining maturity are different: a two-year note issued one year ago has approximately one year left.
 
 ## 2. Valuation
 
-Valuation maps the contractual cash-flow rules and market inputs to a present value. For fixed cash flows $C_i$ at future times $t_i$, let $D(t_i)$ be the corresponding discount factors.
+Valuation maps the contractual cash-flow rules and market inputs to a present value. For fixed cash flows $C_i$ at future dates $T_i$, let $D(s,T_i)$ be the discount factors from the settlement date $s$ to each payment date.
 
 $$
-P_{\mathrm{dirty}}=\sum_i C_iD(t_i)
+P_{\mathrm{dirty}}(s)=\sum_{T_i>s} C_iD(s,T_i)
 $$
 
 The dirty price is the full settlement value before fees. Accrued interest (AI) is the coupon payment multiplied by the elapsed fraction of the coupon period. The clean price removes this mechanical accrual.
@@ -63,7 +63,7 @@ $$
 
 For US Treasury notes and bonds, the accrued fraction uses actual elapsed days over actual days in the coupon period.
 
-**Important:** clean price still depends on remaining maturity. Even with an unchanged yield, a bond priced away from par generally moves toward its face value as maturity approaches (*pull to par*). Clean pricing removes the coupon-payment discontinuity, not every effect of time.
+**Important:** clean price still depends on remaining maturity. Even with an unchanged yield, a bond priced away from par generally moves toward its face value as maturity approaches (*pull to par*). At an intermediate coupon date, the dirty price and accrued interest both drop by the coupon amount (assuming no simultaneous jump in market inputs). The clean price is therefore continuous across the coupon date. Clean pricing removes this mechanical discontinuity, not every effect of time.
 
 ## 3. Rate conventions
 
@@ -103,11 +103,16 @@ Example: $F = 100$, $P = 99$, $n = 90$. Bank discount rate = 4%; money-market yi
 
 ### Treasury notes and bonds
 
-Yield to maturity (YTM) is the nominal annual rate $y$ that reproduces the full price using semiannual compounding. Here $t_i$ uses the coupon-period convention:
+Yield to maturity (YTM) is the nominal annual rate $y$ that reproduces the full price under a specified yield convention. For US Treasuries, full coupon periods use semiannual compounding, while the initial fractional coupon period uses simple interest.
+
+For a regular coupon schedule, let $\alpha$ be the fraction of a coupon period from settlement to the next unpaid coupon (actual days over actual days), and let $C_1,\ldots,C_N$ be the remaining cash flows, including principal at maturity.
 
 $$
-P_{\mathrm{dirty}}=\sum_i\frac{C_i}{(1+y/2)^{2t_i}}
+P_{\mathrm{dirty}}=\frac{1}{1+\alpha y/2}
+\sum_{k=1}^{N}\frac{C_k}{(1+y/2)^{k-1}}
 $$
+
+The *street convention* instead compounds the initial fractional period, replacing $1+\alpha y/2$ with $(1+y/2)^\alpha$. The two conventions agree on coupon dates.
 
 The effective annual yield is $(1 + y/2)^2 - 1$. Current yield, by contrast, is the annual coupon payment divided by the clean price; it ignores the capital gain or loss on redemption.
 
@@ -125,7 +130,7 @@ A quotation convention specifies which quantity the market communicates and how 
 
 A quote of **98-16** means $98 + 16/32 = 98.50$ per 100 of face value. The fraction is price notation, not a time unit.
 
-The clean price is convenient for negotiating a specific security: a difference of 0.10 price points on $10 million face value is $10,000. Yield is often more useful for comparing investments, but neither representation changes the underlying economics. Before a new coupon-bearing Treasury is issued, when-issued trading is quoted in yield.
+The clean price is convenient for negotiating a specific security: a difference of 0.10 price points on USD 10 million face value is USD 10,000. Yield is often more useful for comparing investments, but neither representation changes the underlying economics. Before the auction of a new coupon-bearing Treasury, when-issued trading is quoted in yield because the coupon rate is not yet fixed. After the auction, it can be quoted in price even before issuance.
 
 ## Quality checks
 
@@ -135,11 +140,13 @@ The clean price is convenient for negotiating a specific security: a difference 
 
 ## Example: Treasury yield drivers
 
-The Fed targets the overnight federal funds rate; it does not directly set Treasury yields. Short maturities are strongly influenced by current and expected near-term policy. Longer-maturity zero-coupon yields reflect the expected average path of future short-term rates plus a term premium. There is no universal cutoff separating short and long maturities.
+The Fed sets a target range for the overnight federal funds rate; it does not directly set Treasury yields. Short maturities are strongly influenced by current and expected near-term policy. Longer-maturity zero-coupon yields reflect the expected average path of future short-term rates plus a term premium. There is no universal cutoff separating short and long maturities.
 
 ## References
 
 - [US Treasury — Understanding Pricing and Interest Rates](https://treasurydirect.gov/marketable-securities/understanding-pricing/)
+- [US Treasury — The XRM Yield Curve Methodology, Chapter 4](https://home.treasury.gov/system/files/226/The-XRM-Yield-Curve-Methodology.pdf)
+- [31 CFR Part 356, Appendix B — Treasury pricing and interest formulas](https://www.govinfo.gov/content/pkg/CFR-2025-title31-vol2/xhtml/CFR-2025-title31-vol2-part356.html)
 - [US Treasury — Daily Treasury Rates and quotation definitions](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_bill_rates)
 - [TreasuryDirect — About Auctions](https://www.treasurydirect.gov/auctions/)
 - [CME Group — Calculating US Treasury Pricing](https://www.cmegroup.com/education/courses/introduction-to-treasuries/calculating-us-treasury-pricing)
