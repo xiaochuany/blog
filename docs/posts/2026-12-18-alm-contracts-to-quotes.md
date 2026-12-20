@@ -65,13 +65,21 @@ $$
 P_{\mathrm{dirty}}(s)=\sum_{T_i>s} C_iD(s,T_i).
 $$
 
-For coupon-bearing bonds, distinguish cash settlement value (dirty price, before fees) from the clean price:
+The value above is the **dirty price**: the full settlement amount before fees.
+
+When a bond changes hands between coupon dates, the buyer receives the entire next coupon, even though part of the coupon period has already elapsed. By convention, the settlement price includes compensation to the seller for that elapsed portion. This is **accrued interest (AI)**.
+
+For a regular coupon period with coupon payment $c$, previous coupon date $T_-$ and next coupon date $T_+$, US Treasury notes and bonds use
+
+$$
+AI(s)=c\frac{\operatorname{days}(T_-,s)}{\operatorname{days}(T_-,T_+)}.
+$$
+
+The **clean price** excludes this mechanical accrual:
 
 $$
 P_{\mathrm{clean}}=P_{\mathrm{dirty}}-AI.
 $$
-
-Accrued interest $AI$ is, for a regular coupon period, the coupon payment multiplied by the elapsed fraction of that period. For US Treasury notes and bonds, that fraction uses actual elapsed days over actual days in the coupon period.
 
 At an intermediate coupon date, assuming no simultaneous jump in market inputs, both the dirty price and accrued interest drop by the coupon amount. The clean price is therefore continuous across the coupon date. It still depends on remaining maturity: at an unchanged yield, a bond priced away from par generally moves toward face value as maturity approaches (*pull to par*).
 
