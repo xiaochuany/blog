@@ -31,18 +31,18 @@ slug: the-big-picture
 graph TD
     E["Economic mechanisms"] --> B["Cash markets"]
     E --> D["Derivative markets"]
-    B --> S["Today's curves"]
+    B --> S["Today's discounting and projection curves"]
     D -->|Swaps and futures| S
     D -->|Option prices| Q["Risk-neutral Q dynamics"]
-    S --> Q
-    S --> P["Real-world P dynamics"]
-    H["Historical curves"] --> P
-    S --> A["Valuation, risk and hedging"]
-    Q --> A
-    P --> A
+    S -->|Initial curves| Q
+    S -->|Current state| P["Real-world P dynamics"]
+    H["Historical curves"] -->|Statistical estimation| P
+    S -->|Curve-based valuation| A["Valuation, risk and hedging"]
+    Q -->|Stochastic pricing| A
+    P -->|Risk scenarios| A
 ```
 
-The crucial distinction is between constructing a representation of today's market and modelling its evolution. These are different inverse problems with different data and objectives.
+Today's curves play three roles: valuation inputs for many instruments, initial constraints on risk-neutral models, and a description of the current market state for real-world models. Constructing the curves and modelling their evolution are different inverse problems with different data and objectives.
 
 ## 1. Economic origins — where do rates come from?
 
@@ -69,7 +69,9 @@ Policy rates are administered; traded prices and quotations are market observati
 
 ## 3. Static representation — how do we construct today's market state?
 
-Curve construction is an inverse problem: infer term structures of discount factors or projection rates from observed instrument prices and quotes.
+At a fixed observation date $t$, today's discount curve is a function of future maturity $T$. The discount factor $D(t,T)$ represents the present value of receiving one unit of currency at $T$ under the relevant discounting convention. Today's projection curves similarly represent reference-index forward rates across maturities.
+
+Curve construction is an inverse problem: infer these term structures from observed instrument prices and quotes.
 
 | Market inputs | Quantitative representation |
 |---|---|
@@ -83,7 +85,7 @@ Discount factors, zero rates and instantaneous forward rates are equivalent repr
 
 ## 4. Dynamic representation — how might the market evolve?
 
-Today's curves describe the current market state; they do not specify a probability law for future curves.
+Today's curves describe the current market state; they do not specify a probability law for future curves. Standard bonds and linear swaps can generally be valued from the relevant discounting and projection curves, even though floating-rate payments are stochastic. Nonlinear payoffs, such as options, generally require additional information about the distribution of future rates.
 
 | | Risk-neutral dynamics ($Q$) | Real-world dynamics ($P$) |
 |---|---|---|
