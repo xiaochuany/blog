@@ -1025,16 +1025,16 @@
 <pre class="mermaid"><code>graph TD
     E["Economic mechanisms"] --&gt; B["Cash markets"]
     E --&gt; D["Derivative markets"]
-    B --&gt; S["Today's curves"]
+    B --&gt; S["Today's discounting and projection curves"]
     D --&gt;|Swaps and futures| S
     D --&gt;|Option prices| Q["Risk-neutral Q dynamics"]
-    S --&gt; Q
-    S --&gt; P["Real-world P dynamics"]
-    H["Historical curves"] --&gt; P
-    S --&gt; A["Valuation, risk and hedging"]
-    Q --&gt; A
-    P --&gt; A</code></pre>
-<p>The crucial distinction is between constructing a representation of today's market and modelling its evolution. These are different inverse problems with different data and objectives.</p>
+    S --&gt;|Initial curves| Q
+    S --&gt;|Current state| P["Real-world P dynamics"]
+    H["Historical curves"] --&gt;|Statistical estimation| P
+    S --&gt;|Curve-based valuation| A["Valuation, risk and hedging"]
+    Q --&gt;|Stochastic pricing| A
+    P --&gt;|Risk scenarios| A</code></pre>
+<p>Today's curves play three roles: valuation inputs for many instruments, initial constraints on risk-neutral models, and a description of the current market state for real-world models. Constructing the curves and modelling their evolution are different inverse problems with different data and objectives.</p>
 <h2 id="1-economic-origins-where-do-rates-come-from">1. Economic origins — where do rates come from?</h2>
 <p>Central banks set the terms on which eligible banks can deposit or borrow liquidity and influence the supply of reserves. Administered policy rates anchor short-term market funding costs without directly setting all market rates.</p>
 <p>For the ECB, the Deposit Facility Rate (DFR) and Marginal Lending Facility rate (MLF) define an idealized overnight corridor. Access restrictions, collateral requirements and market frictions mean that market rates need not always lie within it.</p>
@@ -1070,7 +1070,8 @@
 <p>Government bonds form another source of market information through issuance and secondary-market trading. Their yields are influenced by expected short-term rates, term premia and supply-demand conditions; they are not administered rates or mechanically bounded by the overnight corridor.</p>
 <p>Policy rates are administered; traded prices and quotations are market observations; reference rates are published benchmarks derived from eligible transactions. These quantities have meaning only together with the relevant institutional, contractual and quotation conventions. <a href="../../18/from-contracts-to-market-quotes/">Note 1</a> develops this distinction.</p>
 <h2 id="3-static-representation-how-do-we-construct-todays-market-state">3. Static representation — how do we construct today's market state?</h2>
-<p>Curve construction is an inverse problem: infer term structures of discount factors or projection rates from observed instrument prices and quotes.</p>
+<p>At a fixed observation date <span class="arithmatex">\(t\)</span>, today's discount curve is a function of future maturity <span class="arithmatex">\(T\)</span>. The discount factor <span class="arithmatex">\(D(t,T)\)</span> represents the present value of receiving one unit of currency at <span class="arithmatex">\(T\)</span> under the relevant discounting convention. Today's projection curves similarly represent reference-index forward rates across maturities.</p>
+<p>Curve construction is an inverse problem: infer these term structures from observed instrument prices and quotes.</p>
 <table>
 <thead>
 <tr>
@@ -1096,7 +1097,7 @@
 <p>Discount factors, zero rates and instantaneous forward rates are equivalent representations of a sufficiently regular discount curve, given the appropriate conventions. A sovereign curve and an OIS curve have different economic identities and need not coincide. The choice of curve depends on the instrument, currency, reference index and collateral convention.</p>
 <p><a href="../../18/from-market-quotes-to-interest-rate-curves/">Note 2</a> treats curve construction as an inverse problem.</p>
 <h2 id="4-dynamic-representation-how-might-the-market-evolve">4. Dynamic representation — how might the market evolve?</h2>
-<p>Today's curves describe the current market state; they do not specify a probability law for future curves.</p>
+<p>Today's curves describe the current market state; they do not specify a probability law for future curves. Standard bonds and linear swaps can generally be valued from the relevant discounting and projection curves, even though floating-rate payments are stochastic. Nonlinear payoffs, such as options, generally require additional information about the distribution of future rates.</p>
 <table>
 <thead>
 <tr>
