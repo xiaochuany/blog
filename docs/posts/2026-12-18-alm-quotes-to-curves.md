@@ -104,16 +104,9 @@ When multiple curves are needed, the calculated quotes may depend on several cur
 
 Finitely many quotes cannot in general determine an unrestricted function. We therefore choose a finite-dimensional representation of the unknown curves.
 
-Two different choices are involved.
+We can specify discount factors or rates at selected maturity pillars with an interpolation rule, use splines, or choose a parametric functional form such as Nelson–Siegel.
 
-**Mathematical representation.** For a sufficiently regular positive discount curve, discount factors, continuously compounded zero rates $r(T)$ and instantaneous forward rates $f(T)$ are equivalent:
-
-$$
-D(T)=e^{-Tr(T)}=e^{-\int_0^T f(u)\,du},\qquad
-f(T)=-\frac{d}{dT}\log D(T).
-$$
-
-**Parametrization.** We can specify discount factors or rates at selected maturity pillars with an interpolation rule, use splines, or choose a parametric functional form such as Nelson–Siegel. The choice determines the entire curve, including interpolation and extrapolation.
+The interpolation choice matters: even when two curves agree at the maturity pillars, interpolating $D(T)$, $\log D(T)$ or zero rates generally produces different discount factors and forward rates between them. This can affect the valuation of instruments with off-pillar cash flows.
 
 For example, if discount factors at $p$ pillars are the free parameters, write
 
