@@ -1250,13 +1250,8 @@ F_j=\frac{\widetilde D(T_{j-1})/\widetilde D(T_j)-1}{\delta_j}.
 <p>When multiple curves are needed, the calculated quotes may depend on several curves rather than on <span class="arithmatex">\(D\)</span> alone. The principle is unchanged.</p>
 <h2 id="3-parametrizing-the-curves">3. Parametrizing the curves</h2>
 <p>Finitely many quotes cannot in general determine an unrestricted function. We therefore choose a finite-dimensional representation of the unknown curves.</p>
-<p>Two different choices are involved.</p>
-<p><strong>Mathematical representation.</strong> For a sufficiently regular positive discount curve, discount factors, continuously compounded zero rates <span class="arithmatex">\(r(T)\)</span> and instantaneous forward rates <span class="arithmatex">\(f(T)\)</span> are equivalent:</p>
-<div class="arithmatex">\[
-D(T)=e^{-Tr(T)}=e^{-\int_0^T f(u)\,du},\qquad
-f(T)=-\frac{d}{dT}\log D(T).
-\]</div>
-<p><strong>Parametrization.</strong> We can specify discount factors or rates at selected maturity pillars with an interpolation rule, use splines, or choose a parametric functional form such as Nelson–Siegel. The choice determines the entire curve, including interpolation and extrapolation.</p>
+<p>We can specify discount factors or rates at selected maturity pillars with an interpolation rule, use splines, or choose a parametric functional form such as Nelson–Siegel.</p>
+<p>The interpolation choice matters: even when two curves agree at the maturity pillars, interpolating <span class="arithmatex">\(D(T)\)</span>, <span class="arithmatex">\(\log D(T)\)</span> or zero rates generally produces different discount factors and forward rates between them. This can affect the valuation of instruments with off-pillar cash flows.</p>
 <p>For example, if discount factors at <span class="arithmatex">\(p\)</span> pillars are the free parameters, write</p>
 <div class="arithmatex">\[
 \theta=(D(T_1),\ldots,D(T_p)).
