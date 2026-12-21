@@ -14,134 +14,93 @@ slug: from-market-curves-to-short-rate-models
 --8<-- "snippets/interest-rate-analytics-series.md"
 
 
-**A short-rate model is a choice of two functions:** a drift $\mu(t, r_t)$ and a volatility $\sigma(t, r_t)$, from which the curve follows by no-arbitrage. The family of models is the set of choices, and the differences between models are the differences between the choices.
+**A stochastic interest rate model specifies a probability law for the evolution of interest rates.** [Note 2](2026-12-18-alm-quotes-to-curves.md) constructs today's curves from market quotes. Here we introduce risk-neutral dynamics to value instruments whose payoffs depend on future rates.
 
-The two previous notes treated the curve as a static object: quotes in, discount factors out. This note is the next step in the interest rate analytics series — what happens when the short rate itself is a stochastic process.
+## 1. Stochastic valuation
 
-The common starting point is the short rate $r_t$, the instantaneous rate for borrowing over an infinitesimal period $[t, t+dt]$:
-
-$$
-dr_t = \mu(t, r_t)\,dt + \sigma(t, r_t)\,dW_t
-$$
-
-where $W_t$ is a Brownian motion under a chosen measure. Every one-factor model in this note is a choice of $(\mu, \sigma)$; models with more than one Brownian motion are multi-factor. A choice of $(\mu, \sigma)$ fixes the dynamics, and the model's discount curve today is the risk-neutral expectation of the money-market account,
+Consider a single-curve setting. Let $r_t$ be the instantaneous short rate under the relevant discounting convention. The model values a cash flow $X_T$ payable at time $T$ by
 
 $$
-D(0,T) = \mathbb{E}^{\mathbb{Q}}\!\left[\exp\left(-\int_0^T r_s\,ds\right)\right].
+V_t(X_T)=\mathbb E^{\mathbb Q}\!\left[
+    e^{-\int_t^T r_s\,ds}X_T\mid\mathcal F_t
+\right],
 $$
 
-For the model to be usable it must be arbitrage-free, and in practice it must also reprice the instruments we observe today. Two points matter throughout:
+where $\mathcal F_t$ represents the information available at time $t$ and $\mathbb Q$ is the risk-neutral measure associated with the money-market account. Under this measure, traded asset prices (including reinvested cash flows) expressed in units of that account are martingales, under the usual integrability conditions.
 
-- **The pricing measure** $\mathbb{Q}$ is the measure under which the discounted price of every traded asset is a martingale. The same SDE with a different drift describes the real-world (physical) dynamics; market prices inform $\mathbb{Q}$, not $\mathbb{P}$.
-- **The initial curve is an input, not an output.** A model whose parameters are constants (Vasicek, CIR) produces one particular curve and will generally not match today's curve. The time-dependent drift $\theta(t)$ is how a model is made to agree with the market at $t=0$.
+Taking $X_T=1$ gives the discount factor $D(t,T)$. A stochastic model is consistent with today's discount curve when these model-implied discount factors reproduce the market curve at $t=0$.
 
-## The family at a glance
+For a call option on a zero-coupon bond maturing at $S>T$, the payoff at expiry $T$ is $(D(T,S)-K)^+$, where $K$ is the strike. Valuation now depends on the joint distribution of the future bond price and the realized stochastic discount factor up to expiry. Different risk-neutral dynamics consistent with today's curve can therefore produce different option prices.
 
-Every model below is one choice of $(\mu, \sigma)$ in the template above; the parameter vector is written $\theta$ in the calibration note.
+## 2. Short-rate dynamics
 
-| Model | Drift $\mu(t, r_t)$ | Volatility $\sigma(t, r_t)$ | Fits initial curve | Key property |
-|---|---|---|---|---|
-| Vasicek | $a(b - r_t)$ | $\sigma$ | No | Gaussian; closed form; can go negative |
-| Hull–White | $\theta(t) - a\,r_t$ | $\sigma$ | Yes | Gaussian; closed form; can go negative |
-| CIR | $a(b - r_t)$ | $\sigma\sqrt{r_t}$ | No | Non-negative under Feller condition; affine; closed form |
-| HJM | determined by no-arbitrage | $\sigma(t,T)$ | Input | Curve-wide; drift fixed by volatility |
-| Jump–diffusion OU | $a(b - r_t) + J_t\,dN_t$ | $\sigma$ + jump | No | Adds jumps to Vasicek |
-
-## 1. Vasicek one factor
+A one-factor diffusion model specifies the drift and volatility of the short rate under $\mathbb Q$:
 
 $$
-dr_t = a(b - r_t)\,dt + \sigma\,dW_t
+dr_t=\mu(t,r_t)\,dt+\sigma(t,r_t)\,dW_t^{\mathbb Q}.
 $$
 
-This is an Ornstein–Uhlenbeck process with mean-reversion speed $a$ and long-run mean $b$. Its explicit solution is
+Given the initial state $r_0$ and suitable coefficients, the dynamics determine the law of future short rates and, through the valuation formula above, the discount curve at each future date.
+
+| Model | Drift $\mu(t,r)$ | Volatility $\sigma(t,r)$ | Main feature |
+|---|---|---|---|
+| Vasicek | $a(b-r)$ | $\sigma$ | Gaussian mean reversion |
+| Hull–White | $\theta(t)-ar$ | $\sigma$ | Gaussian; flexible initial curve |
+| Cox–Ingersoll–Ross (CIR) | $a(b-r)$ | $\sigma\sqrt r$ | Non-negative rates |
+
+In Vasicek and CIR, $a$ controls mean-reversion speed and $b$ the long-run mean. Gaussian models allow negative rates. In CIR, square-root volatility preserves non-negativity for admissible parameters; the Feller condition $2ab\geq\sigma^2$ ensures that a strictly positive initial rate stays strictly positive.
+
+These three models belong to the affine term-structure family: bond prices are exponential-affine in the current short rate,
 
 $$
-r_t = b + (r_0 - b)e^{-at} + \sigma \int_0^t e^{-a(t-s)}\,dW_s,
+D(t,T)=\exp\big(A(t,T)-B(t,T)r_t\big),
 $$
 
-so $r_t$ is Gaussian with mean $b + (r_0 - b)e^{-at}$ and variance $\sigma^2(1 - e^{-2at})/(2a)$. Two consequences: the short rate can become negative, and because $r_t$ is Gaussian the time integral $\int_0^T r_s\,ds$ is Gaussian as well, which yields the closed-form bond price
+with deterministic functions $A$ and $B$ determined by the model parameters. This structure makes curve valuation and many derivative pricing problems analytically tractable.
+
+## 3. Consistency with today's curve
+
+With constant parameters, Vasicek and CIR generate particular families of initial curves. Hull–White introduces a time-dependent drift coefficient $\theta(t)$, providing enough flexibility to reproduce a sufficiently regular initial discount curve exactly.
+
+For constant $a>0$ and $\sigma$, let $f(0,T)=-\partial_T\log D(0,T)$ be today's instantaneous forward curve. The required drift coefficient is
 
 $$
-P(0,T) = \exp\bigl(A(T) - B(T)\,r_0\bigr),
+\theta(t)=
+\frac{\partial f(0,t)}{\partial t}
++af(0,t)
++\frac{\sigma^2}{2a}(1-e^{-2at}).
 $$
 
-with $B(T) = (1 - e^{-aT})/a$ and $A(T)$ a deterministic function of the parameters. The affine form in $r_0$ is what "affine term-structure model" means.
+For each choice of $a$ and $\sigma$, the drift coefficient is determined by the initial curve, with $r_0=f(0,0)$. Thus many different dynamics can reproduce the same curve. Option prices provide additional constraints on the remaining parameters.
 
-## 2. Hull–White
+## 4. Beyond one-factor short-rate models
 
-$$
-dr_t = \bigl[\theta(t) - a(t)\,r_t\bigr]\,dt + \sigma(t)\,dW_t
-$$
+The choice of state variables and dynamics determines the range of curve movements and rate distributions that a model can represent.
 
-The one-factor template allows for time dependence in any of the coefficients. The naming convention:
+| Extension | What it adds |
+|---|---|
+| Multi-factor models | More independent sources of uncertainty, allowing richer movements of the yield curve |
+| Jump-diffusion models | Discontinuous rate movements, for example around policy announcements |
+| Stochastic volatility models | Random volatility, supporting richer option-implied volatility patterns |
+| Multi-curve models | Joint dynamics of discounting and index-specific projection curves |
 
-- only $\theta$ depends on time — **Hull–White model**;
-- both $\theta$ and $a$ depend on time — **extended Vasicek model**.
-
-The point of Hull–White is that the $\theta(t)$ drift can be chosen so the model reprices today's curve exactly. The standard result is that $\theta(t)$ is determined by the initial instantaneous forward curve $f(0,t)$ and the other parameters:
-
-$$
-\theta(t) = \frac{\partial f(0,t)}{\partial t} + a(t) f(0,t) + \int_0^t \sigma(t,s)^2\, e^{-2\int_s^t a(u)\,du}\,ds .
-$$
-
-In the constant-parameter case this collapses to $\theta(t) = \frac{\partial f(0,t)}{\partial t} + a f(0,t) + \frac{\sigma^2}{2a}\left(1 - e^{-2at}\right)$. Because the process is still Gaussian, bond prices again have an affine closed form, and the model is well suited to pricing vanilla options on bonds and similar linear structures.
-
-## 3. Cox–Ingersoll–Ross
+The **Heath–Jarrow–Morton (HJM) framework** takes the entire instantaneous forward curve $f(t,T)$ as the state. In its one-factor diffusion form under $\mathbb Q$,
 
 $$
-dr_t = a(b - r_t)\,dt + \sigma\sqrt{r_t}\,dW_t
+df(t,T)=s(t,T)\left(\int_t^T s(t,u)\,du\right)dt
++s(t,T)\,dW_t^{\mathbb Q}.
 $$
 
-The CIR model describes the instantaneous interest rate with a Feller square-root process. The square-root volatility keeps rates non-negative when $2ab \ge \sigma^2$ (the Feller condition). The price of a zero-coupon bond is again affine, $P(0,T) = A(T)e^{-B(T)r_0}$, with
-
-$$
-B(T) = \frac{2(e^{\gamma T} - 1)}{(\gamma + a)(e^{\gamma T} - 1) + 2\gamma}, \qquad \gamma = \sqrt{a^2 + 2\sigma^2}.
-$$
-
-The cost of the square root is mathematical: the distribution of $r_t$ is non-central chi-squared rather than Gaussian, so the model is less tractable than Vasicek, and calibration is correspondingly harder.
-
-### Affine models in one line
-
-Vasicek, Hull–White and CIR share the affine structure: when the drift and the variance of $r_t$ are affine in $r_t$, bond prices take the form $P(t,T) = \exp(A(t,T) - B(t,T) r_t)$. The difference between the three is which parameters are allowed to vary and whether $\sigma\sqrt{r_t}$ is used to enforce non-negativity. In practice the choice is a trade-off between tractability (Gaussian, closed forms) and realism (non-negativity, richer shapes).
-
-## 4. HJM: forward-curve models
-
-Heath–Jarrow–Morton shifts the state variable from the short rate to the whole forward curve $f(t,T)$. Under the risk-neutral measure the forward curve satisfies
-
-$$
-df(t,T) = \sigma(t,T)\left(\int_t^T \sigma(t,s)\,ds\right)dt + \sigma(t,T)\,dW_t
-$$
-
-so the drift is dictated by the volatility — no-arbitrage by construction. Short-rate models are special cases obtained by restricting the volatility structure: the drift is whatever makes the forward curve consistent with the short-rate dynamics.
-
-## 5. Jump–diffusion OU
-
-Extend the Vasicek dynamics with a jump term (a compound Poisson component),
-
-$$
-dr_t = a(b - r_t)\,dt + \sigma\,dW_t + J_t\,dN_t,
-$$
-
-where $N_t$ is a Poisson process and $J_t$ is the jump size. What this buys: the model can produce abrupt moves in rates, which matters when pricing options on rates (the implied volatility smile) and when measuring tail risk in scenarios such as policy announcements. The cost is that an extra layer of calibration is needed — the jump intensity and jump-size distribution — and the closed-form solutions of the pure diffusion models no longer apply.
-
-## 6. Implied volatility modelling
-
-Cap and swaption prices are quoted in terms of implied volatility: the volatility of a reference model (typically Black for caps/floors, or a Gaussian/LMM model for swaptions) that reproduces the observed price. The shape of the implied volatility surface over strikes and maturities is the main input into calibration:
-
-- Gaussian short-rate models (Vasicek, Hull–White) produce a flat-ish smile, so they are used mainly for curve-fitting and linear pricing;
-- square-root, stochastic-volatility or jump models produce a richer smile and are calibrated to swaption quotes;
-- the calibration target is a set of chosen instruments (caps/floors, swaptions, co-terminal or co-initial swaps), and the quality of the fit is measured against their bid–ask.
+The initial curve is given, and no-arbitrage determines the drift from the chosen volatility structure $s(t,T)$. Short-rate models induce particular forward-curve dynamics within this framework, with $r_t=f(t,t)$.
 
 ## Quality checks
 
-- Reprice the initial curve: a calibrated model must match today's discount factors (Hull–White and HJM by construction, Vasicek and CIR only approximately).
-- Check admissibility: non-negativity (Feller condition for CIR), non-explosion, and no-arbitrage across tenors.
-- Check stability and sensitivity: small parameter changes should not produce large repricing errors; sensitivities to the initial curve and to $\sigma$ feed hedging.
-- Check the implied volatility fit against bid–ask spreads for the calibration instruments.
+- Reproduce today's discount curve and check arbitrage consistency.
+- Check the admissibility and economic behaviour of the rate dynamics.
+- Assess whether the model can represent the curve movements and rate distributions relevant to the instruments being valued.
 
-**Memory rule:** short-rate models are a choice of $(\mu, \sigma)$ in one SDE template; Vasicek–Hull–White–CIR are the affine cases, HJM moves the unknown to the whole forward curve, and $\theta(t)$ is how any of them is fitted to today's curve.
+[Note 4](2026-12-18-alm-model-calibration.md) develops the inverse problem of calibrating risk-neutral dynamics to market quotes, including caps, floors and swaptions. [Note 5](2026-12-19-alm-real-world-rate-dynamics.md) studies future curve distributions under the real-world measure $\mathbb P$.
 
 ## References
 
-- Lecture notes by Lalley: <https://galton.uchicago.edu/~lalley/Courses/390/Lecture1.pdf>
-- Brigo & Mercurio, *Interest Rate Models — Theory and Practice*, for the derivations of the affine bond-price formulas above.
+- Brigo & Mercurio, [*Interest Rate Models — Theory and Practice*](https://doi.org/10.1007/978-3-540-34604-3).
