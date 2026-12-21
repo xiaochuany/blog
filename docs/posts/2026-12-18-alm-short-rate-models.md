@@ -140,14 +140,36 @@ The choice of state variables and dynamics determines the range of curve movemen
 | Stochastic volatility models | Random volatility, supporting richer option-implied volatility patterns |
 | Multi-curve models | Joint dynamics of discounting and index-specific projection curves |
 
-The **Heath–Jarrow–Morton (HJM) framework** takes the entire instantaneous forward curve $f(t,T)$ as the state. In its one-factor diffusion form under $\mathbb Q$,
+### Forward-curve dynamics
+
+In the **Heath–Jarrow–Morton (HJM) framework**, today's discount curve supplies the initial condition $f(0,T)=-\partial_T\log D(0,T)$. The unknown is the evolving instantaneous forward curve $f(t,\cdot)$. For each fixed maturity $T$, suppose that under $\mathbb Q$,
 
 $$
-df(t,T)=s(t,T)\left(\int_t^T s(t,u)\,du\right)dt
-+s(t,T)\,dW_t^{\mathbb Q}.
+df(t,T)=\alpha(t,T)\,dt+s(t,T)\,dW_t^{\mathbb Q},\qquad 0\le t\le T.
 $$
 
-The initial curve is given, and no-arbitrage determines the drift from the chosen volatility structure $s(t,T)$. Short-rate models induce particular forward-curve dynamics within this framework.
+In this one-factor model, the same Brownian motion drives all maturities. We specify the volatility $s(t,T)$, either as a deterministic function or as a rule that can depend on the evolving curve. What drift $\alpha$ is consistent with no-arbitrage?
+
+**Drift restriction.** As in Section 3, the discounted bond price must have zero drift. In $\log D(t,T)=-\int_t^T f(t,u)\,du$, the moving lower limit contributes $f(t,t)\,dt=r_t\,dt$, which cancels $d\log B_t$. Under sufficient regularity to integrate the dynamics across maturities, Itô's formula for $D(t,T)/B_t$ therefore gives
+
+$$
+0=-\int_t^T\alpha(t,u)\,du
++\frac12\left(\int_t^T s(t,u)\,du\right)^2.
+$$
+
+Differentiating with respect to $T$ determines the drift for every maturity.
+
+$$
+\boxed{\alpha(t,T)=s(t,T)\int_t^T s(t,u)\,du.}
+$$
+
+**Hull–White as a special case.** From Section 3, $f(t,T)=-\partial_T A(t,T)+\partial_T C(t,T)\,r_t$. Only $r_t$ contributes to the diffusion term. Using $C$ from Section 4 gives
+
+$$
+s(t,T)=\sigma\,\partial_T C(t,T)=\sigma e^{-a(T-t)}.
+$$
+
+With the same initial curve, this volatility and the HJM drift restriction reproduce the Hull–White forward-rate dynamics.
 
 ## Quality checks
 
