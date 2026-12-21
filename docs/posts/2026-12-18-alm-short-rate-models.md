@@ -18,7 +18,7 @@ slug: from-market-curves-to-short-rate-models
 
 ## 1. Choice of modelling object
 
-In a single-curve setting, discount factors $D(t,T)$, continuously compounded zero rates $R(t,T)$ and instantaneous forward rates $f(t,T)$ are equivalent representations of the same term structure:
+In a single-curve setting with sufficiently regular maturity curves, discount factors $D(t,T)$, continuously compounded zero rates $R(t,T)$ and instantaneous forward rates $f(t,T)$ are equivalent representations of the same term structure:
 
 $$
 D(t,T)=e^{-(T-t)R(t,T)}
@@ -39,19 +39,31 @@ These quantities suggest different choices of modelling object:
 
 ## 2. Stochastic valuation
 
-Let $r_t$ be the instantaneous short rate under the relevant discounting convention. The model values a cash flow $X_T$ payable at time $T$ by
+**Money-market account.** In a frictionless market, an investment in a zero-coupon bond from $s$ to $s+h$ earns the gross return $1/D(s,s+h)=1+r_s h+o(h)$, by the definition of the short rate. In the limit of continuous reinvestment, wealth satisfies $dB_s=r_sB_s\,ds$. Starting from $B_0=1$ gives
 
 $$
-V_t(X_T)=\mathbb E^{\mathbb Q}\!\left[
-    e^{-\int_t^T r_s\,ds}X_T\mid\mathcal F_t
-\right],
+B_t=\exp\left(\int_0^t r_s\,ds\right).
 $$
 
-where $\mathcal F_t$ represents the information available at time $t$ and $\mathbb Q$ is the risk-neutral measure associated with the money-market account. Under this measure, traded asset prices (including reinvested cash flows) expressed in units of that account are martingales, under the usual integrability conditions.
+**No-arbitrage valuation.** Let $\mathbb Q$ be a risk-neutral measure associated with the numeraire $B_t$, and $\mathcal F_t$ the information available at time $t$. For a traded claim with a single payoff $X_T$, its value in units of the numeraire is a martingale under $\mathbb Q$ (assuming integrability). Its terminal value in these units is $X_T/B_T$. Therefore
 
-Taking $X_T=1$ gives the discount factor $D(t,T)$. A stochastic model is consistent with today's discount curve when these model-implied discount factors reproduce the market curve at $t=0$.
+$$
+V_t(X_T)=B_t\,\mathbb E^{\mathbb Q}\!\left[\frac{X_T}{B_T}\mid\mathcal F_t\right]
+=\mathbb E^{\mathbb Q}\!\left[e^{-\int_t^T r_s\,ds}X_T\mid\mathcal F_t\right].
+$$
 
-For a call option on a zero-coupon bond maturing at $S>T$, the payoff at expiry $T$ is $(D(T,S)-K)^+$, where $K$ is the strike. Valuation now depends on the joint distribution of the future bond price and the realized stochastic discount factor up to expiry. Different risk-neutral dynamics consistent with today's curve can therefore produce different option prices.
+**Consistency between short-rate and forward-curve dynamics.** For a zero-coupon bond, $X_T=1$ and $V_t(1)=D(t,T)$. Substituting the forward-curve representation from Section 1 yields
+
+$$
+\boxed{
+e^{-\int_t^T f(t,s)\,ds}
+=\mathbb E^{\mathbb Q}\!\left[e^{-\int_t^T r_s\,ds}\mid\mathcal F_t\right].
+}
+$$
+
+Here $f(t,s)$ is known at time $t$, whereas $r_s=f(s,s)$ is the short rate realized at time $s$. For given risk-neutral short-rate dynamics, this relation determines the entire discount curve.
+
+For a call option with strike $K$ on a zero-coupon bond maturing at $S>T$, the payoff at expiry $T$ is $(D(T,S)-K)^+$. Its value depends on the joint distribution of the future bond price and the realized discount factor up to expiry. Different risk-neutral dynamics consistent with today's curve can therefore produce different option prices.
 
 ## 3. Short-rate dynamics
 
@@ -61,7 +73,7 @@ $$
 dr_t=\mu(t,r_t)\,dt+\sigma(t,r_t)\,dW_t^{\mathbb Q}.
 $$
 
-Given the initial state $r_0$ and suitable coefficients, a Markovian one-factor model determines the law of future short rates. The valuation formula then determines the entire discount curve at each future date as a function of the prevailing short rate.
+For a Markovian one-factor model, the conditional law of future short rates depends on the current short rate, so the discount curve at each date is a function of $r_t$.
 
 | Model | Drift $\mu(t,r)$ | Volatility $\sigma(t,r)$ | Main feature |
 |---|---|---|---|
@@ -74,10 +86,10 @@ In Vasicek and CIR, $a$ controls mean-reversion speed and $b$ the long-run mean.
 These three models belong to the affine term-structure family: bond prices are exponential-affine in the current short rate,
 
 $$
-D(t,T)=\exp\big(A(t,T)-B(t,T)r_t\big),
+D(t,T)=\exp\big(A(t,T)-C(t,T)r_t\big),
 $$
 
-with deterministic functions $A$ and $B$ determined by the model parameters. This structure makes curve valuation and many derivative pricing problems analytically tractable.
+with deterministic functions $A$ and $C$ determined by the model parameters. This structure makes curve valuation and many derivative pricing problems analytically tractable.
 
 ## 4. Consistency with today's curve
 
