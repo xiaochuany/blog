@@ -103,8 +103,6 @@ The diffusion coefficient is unchanged, while the drift changes. Historical data
 - **Economic value / P&L:** simulate future curves under $\mathbb P$; at each horizon, revalue the portfolio using the appropriate pricing map ($\mathbb Q$ valuation for derivatives where needed). The resulting distribution supports measures such as VaR and Expected Shortfall.
 - **Interest income:** simulate entire rate paths under $\mathbb P$ and combine them with balance-sheet, repricing and behavioural cash-flow assumptions to obtain an earnings distribution.
 
-**Logic:** historical curves + today's state → $\mathbb P$ dynamics → future rate scenarios → portfolio valuation and income → risk distribution. The $\mathbb Q$ and $\mathbb P$ branches meet when a market-consistent pricing model is used within a real-world scenario.
-
 ## Quality checks
 
 - Validate walk-forward skill against a simple benchmark.
