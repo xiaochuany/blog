@@ -35,7 +35,9 @@ These quantities suggest different choices of modelling object:
 |---|---|
 | Short-rate models | Short rate $r_t$ |
 | HJM framework | Instantaneous forward curve $f(t,T)$ |
-| Market models | Discrete-tenor forward rates $F(t;T_1,T_2)$ |
+| Market models | Finite-tenor forward rates or forward swap rates |
+
+Market models take their name from directly modelling rates used in market contracts, such as forward IBOR rates in caplets and forward swap rates in swaptions.
 
 ## 2. Stochastic valuation
 
