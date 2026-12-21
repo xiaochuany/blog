@@ -163,7 +163,7 @@ $$
 \boxed{\alpha(t,T)=s(t,T)\int_t^T s(t,u)\,du.}
 $$
 
-**Hull–White as a special case.** From Section 3, $f(t,T)=-\partial_T A(t,T)+\partial_T C(t,T)\,r_t$. Only $r_t$ contributes to the diffusion term. Using $C$ from Section 4 gives
+**Hull–White as a special case.** Starting from the Hull–White SDE for $r_t$, we derive the SDE for $f(t,T)$ at fixed maturity $T$ to identify its diffusion coefficient $s(t,T)$. From Section 3, $f(t,T)=-\partial_T A(t,T)+\partial_T C(t,T)\,r_t$. Only $r_t$ contributes to the diffusion term. Using $C$ from Section 4 gives
 
 $$
 s(t,T)=\sigma\,\partial_T C(t,T)=\sigma e^{-a(T-t)}.
