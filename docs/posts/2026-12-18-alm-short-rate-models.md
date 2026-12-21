@@ -16,6 +16,8 @@ slug: risk-neutral-dynamics
 
 **A stochastic interest rate model specifies a probability law for the evolution of interest rates.** [Note 2](2026-12-18-alm-quotes-to-curves.md) constructs today's curves from market quotes. Here we introduce risk-neutral dynamics to value instruments whose payoffs depend on future rates.
 
+**Prerequisites and assumptions.** We assume familiarity with Brownian motion, Itô calculus, conditional expectations, martingales and elementary ODEs. We take for granted the existence of a risk-neutral measure under which traded asset prices, expressed in units of the money-market account, are martingales (for assets without intermediate payouts). We work in a frictionless, single-curve setting and assume sufficient regularity and integrability throughout, including for the interchange of stochastic and ordinary integration.
+
 ## 1. Choice of modelling object
 
 In a single-curve setting with sufficiently regular maturity curves, discount factors $D(t,T)$, continuously compounded zero rates $R(t,T)$ and instantaneous forward rates $f(t,T)$ are equivalent representations of the same term structure:
