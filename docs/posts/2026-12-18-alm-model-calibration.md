@@ -4,7 +4,7 @@ date:
 authors: [xy]
 categories: [Quant methods]
 tags: [interest rate analytics, ALM, interest rates]
-slug: from-short-rate-models-to-model-calibration
+slug: risk-neutral-model-calibration
 ---
 
 # Interest rate analytics — Risk-neutral model calibration

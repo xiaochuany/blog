@@ -4,7 +4,7 @@ date:
 authors: [xy]
 categories: [Quant methods]
 tags: [interest rate analytics, ALM, interest rates]
-slug: from-market-curves-to-short-rate-models
+slug: risk-neutral-dynamics
 ---
 
 # Interest rate analytics — Risk-neutral dynamics

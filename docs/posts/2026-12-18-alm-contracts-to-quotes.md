@@ -4,7 +4,7 @@ date:
 authors: [xy]
 categories: [Quant methods]
 tags: [interest rate analytics, ALM, interest rates]
-slug: from-contracts-to-market-quotes
+slug: contracts-valuation-and-market-quotations
 ---
 
 # Interest rate analytics — Contracts, valuation and market quotations

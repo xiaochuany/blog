@@ -4,7 +4,7 @@ date:
 authors: [xy]
 categories: [Quant methods]
 tags: [interest rate analytics, ALM, interest rates]
-slug: from-market-quotes-to-interest-rate-curves
+slug: curve-construction
 ---
 
 # Interest rate analytics — Curve construction

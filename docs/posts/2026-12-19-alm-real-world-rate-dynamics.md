@@ -4,7 +4,7 @@ date:
 authors: [xy]
 categories: [Quant methods]
 tags: [interest rate analytics, ALM, interest rates]
-slug: from-historical-curves-to-real-world-interest-rate-dynamics
+slug: real-world-dynamics
 ---
 
 # Interest rate analytics — Real-world dynamics
