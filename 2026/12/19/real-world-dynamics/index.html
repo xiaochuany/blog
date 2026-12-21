@@ -363,10 +363,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#the-bridge-between-p-and-q" class="md-nav__link">
+  <a href="#the-bridge-between-mathbb-p-and-mathbb-q" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        The bridge between P and Q
+        The bridge between <span class="arithmatex">\(\mathbb P\)</span> and <span class="arithmatex">\(\mathbb Q\)</span>
       </span>
     </span>
   </a>
@@ -841,10 +841,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#the-bridge-between-p-and-q" class="md-nav__link">
+  <a href="#the-bridge-between-mathbb-p-and-mathbb-q" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        The bridge between P and Q
+        The bridge between <span class="arithmatex">\(\mathbb P\)</span> and <span class="arithmatex">\(\mathbb Q\)</span>
       </span>
     </span>
   </a>
@@ -968,7 +968,7 @@
                           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 20a8 8 0 0 0 8-8 8 8 0 0 0-8-8 8 8 0 0 0-8 8 8 8 0 0 0 8 8m0-18a10 10 0 0 1 10 10 10 10 0 0 1-10 10C6.47 22 2 17.5 2 12A10 10 0 0 1 12 2m.5 5v5.25l4.5 2.67-.75 1.23L11 13V7z"/></svg>
                           <span class="md-ellipsis">
                             
-                              4 min read
+                              5 min read
                             
                           </span>
                         </div>
@@ -1042,12 +1042,12 @@
 </tbody>
 </table>
 </div>
-<p><strong>Motivation:</strong> <a href="../the-big-picture/">Note 0 — The big picture</a> distinguishes two modelling branches. Notes 1–4 establish contracts, market quotes and today's curves and develop risk-neutral (Q) dynamics for pricing. This note takes the other branch: real-world (P) dynamics for risk management. Today's curve supports today's valuation but does not determine the distribution of future portfolio values and interest income.</p>
-<p><strong>Objective:</strong> estimate the conditional joint distribution of future interest rate curves under the real-world measure P, given historical observations and today's market state.</p>
+<p><strong>Motivation:</strong> <a href="../the-big-picture/">Note 0 — The big picture</a> distinguishes two modelling branches. Notes 1–4 establish contracts, market quotes and today's curves and develop risk-neutral (<span class="arithmatex">\(\mathbb Q\)</span>) dynamics for pricing. This note takes the other branch: real-world (<span class="arithmatex">\(\mathbb P\)</span>) dynamics for risk management. Today's curve supports today's valuation but does not determine the distribution of future portfolio values and interest income.</p>
+<p><strong>Objective.</strong> Given the information <span class="arithmatex">\(\mathcal F_t\)</span> available today, estimate the joint distribution of zero rates at horizon <span class="arithmatex">\(h\)</span> under <span class="arithmatex">\(\mathbb P\)</span>. Write <span class="arithmatex">\(\psi\)</span> for the model parameters and <span class="arithmatex">\(\mathbf R_t\)</span> for today's vector of zero rates.</p>
 <div class="arithmatex">\[
-\mathcal L^{\mathbb P}_{\theta}(q_{t+h}\mid\mathcal F_t)
+\mathcal L^{\mathbb P}_{\psi}(\mathbf R_{t+h}\mid\mathcal F_t).
 \]</div>
-<p>The inputs differ from the Q branch: a time series of market curves and potentially economic state variables, rather than a cross-section of option prices as calibration targets. The output is a predictive distribution, not an arbitrage-free pricing law.</p>
+<p>The inputs differ from the <span class="arithmatex">\(\mathbb Q\)</span> branch: a time series of market curves and potentially economic state variables, rather than a cross-section of option prices as calibration targets. The output is a predictive distribution, not an arbitrage-free pricing law.</p>
 <p><strong>Running example:</strong> daily euro-area government zero-coupon yield curves from the <a href="https://data.ecb.europa.eu/methodology/yield-curves">ECB Data Portal</a>, available from September 2004. Select maturities from 3 months to 30 years; predict the joint distribution 21 business days ahead.</p>
 <h2 id="the-four-decisions">The four decisions</h2>
 <table>
@@ -1082,53 +1082,58 @@
 </tbody>
 </table>
 <h2 id="1-state-variables">1. State variables</h2>
-<p>Represent each daily curve by a vector <span class="arithmatex">\(q_t\)</span> of zero rates at selected maturities. A factor representation reduces dimensionality:</p>
+<p>Following <a href="../../18/risk-neutral-dynamics/">Note 3</a>, <span class="arithmatex">\(R(t,T)\)</span> denotes the continuously compounded zero rate at date <span class="arithmatex">\(t\)</span> for maturity date <span class="arithmatex">\(T\)</span>. To compare daily curves, hold times to maturity <span class="arithmatex">\(\tau_1,\ldots,\tau_n\)</span> fixed and let the maturity dates move with <span class="arithmatex">\(t\)</span>.</p>
 <div class="arithmatex">\[
-q_t=\mu+B x_t+e_t
+\mathbf R_t=\big(R(t,t+\tau_1),\ldots,R(t,t+\tau_n)\big)^\top.
 \]</div>
-<p>For the example, estimate <span class="arithmatex">\(B\)</span> by PCA and keep three factors (often resembling level, slope and curvature). Alternatively, model individual rates or rate changes. Retain or model residuals if omitted variation is material.</p>
+<p>Here the rates come from government bonds. The same notation applies to the discount curve in Note 3, although the two curves can differ.</p>
+<p>To reduce dimensionality, write the curve as its sample mean plus a factor component and a residual.</p>
+<div class="arithmatex">\[
+\mathbf R_t=\overline{\mathbf R}+L\mathbf X_t+\mathbf e_t.
+\]</div>
+<p>Estimate the loading matrix <span class="arithmatex">\(L\)</span> by PCA and retain three factors in <span class="arithmatex">\(\mathbf X_t\)</span> (often resembling level, slope and curvature). Alternatively, model individual rates or rate changes. Retain or model residuals if omitted variation is material.</p>
 <h2 id="2-dynamics">2. Dynamics</h2>
 <p>Specify a conditional law for the factors. A baseline joint model is VAR(1):</p>
 <div class="arithmatex">\[
-x_{t+1}=a+A x_t+\varepsilon_{t+1},\qquad \varepsilon_{t+1}\sim\mathcal N(0,\Sigma)
+\mathbf X_{t+1}=\mathbf c+A\mathbf X_t+\boldsymbol{\varepsilon}_{t+1},\qquad \boldsymbol{\varepsilon}_{t+1}\sim\mathcal N(\mathbf 0,\Sigma).
 \]</div>
 <p>PCA scores are contemporaneously uncorrelated in the estimation sample, not necessarily independent. Off-diagonal entries of <span class="arithmatex">\(A\)</span> capture cross-lag effects; <span class="arithmatex">\(\Sigma\)</span> captures innovation dependence. Independent factor models impose additional restrictions.</p>
 <p>Simulate the fitted dynamics for 21 business days, then reconstruct each simulated yield curve. Alternatives include mean-reverting processes, time-varying volatility and regime-switching models.</p>
 <h2 id="3-estimation">3. Estimation</h2>
-<p>Estimate the PCA loadings using the training sample, then fit <span class="arithmatex">\(a\)</span>, <span class="arithmatex">\(A\)</span> and <span class="arithmatex">\(\Sigma\)</span> by OLS and residual covariance (or Gaussian MLE). Check whether modelling levels is appropriate; persistent or nonstationary factors may require differences or a different specification.</p>
+<p>Estimate the PCA loadings using the training sample, then fit <span class="arithmatex">\(\mathbf c\)</span>, <span class="arithmatex">\(A\)</span> and <span class="arithmatex">\(\Sigma\)</span> by OLS and residual covariance (or Gaussian MLE). Check whether modelling levels is appropriate; persistent or nonstationary factors may require differences or a different specification.</p>
 <h2 id="4-validation">4. Validation</h2>
 <ul>
 <li>Walk forward in time, re-estimating only with data available at each forecast date.</li>
 <li>Evaluate marginal quantile coverage, joint dependence and multivariate distributional accuracy (e.g. energy score); account for overlapping forecast horizons.</li>
 <li>Compare against a simple benchmark: apply jointly sampled historical 21-business-day curve changes to today's curve.</li>
 </ul>
-<h2 id="the-bridge-between-p-and-q">The bridge between P and Q</h2>
-<p>In a joint diffusion model, the two measures describe the same state variables with different probability laws. For a scalar short rate, suppose the P dynamics are</p>
+<h2 id="the-bridge-between-mathbb-p-and-mathbb-q">The bridge between <span class="arithmatex">\(\mathbb P\)</span> and <span class="arithmatex">\(\mathbb Q\)</span></h2>
+<p>In a joint diffusion model, the two measures describe the same state variables with different probability laws. For a scalar short rate, suppose the <span class="arithmatex">\(\mathbb P\)</span> dynamics are</p>
 <div class="arithmatex">\[
-dr_t=\mu_P(t,r_t)\,dt+\sigma(t,r_t)\,dW_t^P.
+dr_t=\mu^{\mathbb P}(t,r_t)\,dt+\sigma(t,r_t)\,dW_t^{\mathbb P}.
 \]</div>
 <p>Under a valid equivalent change of measure, define the market price of risk <span class="arithmatex">\(\lambda\)</span> by</p>
 <div class="arithmatex">\[
-dW_t^Q=dW_t^P+\lambda_t\,dt.
+dW_t^{\mathbb Q}=dW_t^{\mathbb P}+\lambda_t\,dt.
 \]</div>
-<p>Then</p>
+<p>Substitution gives the risk-neutral drift, denoted by <span class="arithmatex">\(\mu\)</span> in Note 3.</p>
 <div class="arithmatex">\[
-dr_t=(\mu_P(t,r_t)-\sigma(t,r_t)\lambda_t)\,dt+\sigma(t,r_t)\,dW_t^Q.
+\boxed{\mu^{\mathbb Q}(t,r_t)=\mu^{\mathbb P}(t,r_t)-\sigma(t,r_t)\lambda_t.}
 \]</div>
-<p>The diffusion coefficient is unchanged, while the drift changes. Historical data inform the P dynamics; market prices constrain Q dynamics. Knowing one law alone generally does not identify the other: a specification of risk premia is also needed. The PCA–VAR example above is a standalone P model; it does not have to be embedded in the same model family as the Q pricing model.</p>
+<p>The diffusion coefficient is unchanged, while the drift changes. Historical data inform the <span class="arithmatex">\(\mathbb P\)</span> dynamics; market prices constrain <span class="arithmatex">\(\mathbb Q\)</span> dynamics. Knowing one law alone generally does not identify the other: a specification of risk premia is also needed. The PCA–VAR example above is a standalone <span class="arithmatex">\(\mathbb P\)</span> model; it does not have to be embedded in the same model family as the <span class="arithmatex">\(\mathbb Q\)</span> pricing model.</p>
 <h2 id="from-rate-scenarios-to-risk-measures">From rate scenarios to risk measures</h2>
 <ul>
-<li><strong>Economic value / P&amp;L:</strong> simulate future curves under P; at each horizon, revalue the portfolio using the appropriate pricing map (Q valuation for derivatives where needed). The resulting distribution supports measures such as VaR and Expected Shortfall.</li>
-<li><strong>Interest income:</strong> simulate entire rate paths under P and combine them with balance-sheet, repricing and behavioural cash-flow assumptions to obtain an earnings distribution.</li>
+<li><strong>Economic value / <span class="arithmatex">\(\mathbb P\)</span>&amp;L:</strong> simulate future curves under <span class="arithmatex">\(\mathbb P\)</span>; at each horizon, revalue the portfolio using the appropriate pricing map (<span class="arithmatex">\(\mathbb Q\)</span> valuation for derivatives where needed). The resulting distribution supports measures such as VaR and Expected Shortfall.</li>
+<li><strong>Interest income:</strong> simulate entire rate paths under <span class="arithmatex">\(\mathbb P\)</span> and combine them with balance-sheet, repricing and behavioural cash-flow assumptions to obtain an earnings distribution.</li>
 </ul>
-<p><strong>Logic:</strong> historical curves + today's state → P dynamics → future rate scenarios → portfolio valuation and income → risk distribution. The Q and P branches meet when a market-consistent pricing model is used within a real-world scenario.</p>
+<p><strong>Logic:</strong> historical curves + today's state → <span class="arithmatex">\(\mathbb P\)</span> dynamics → future rate scenarios → portfolio valuation and income → risk distribution. The <span class="arithmatex">\(\mathbb Q\)</span> and <span class="arithmatex">\(\mathbb P\)</span> branches meet when a market-consistent pricing model is used within a real-world scenario.</p>
 <h2 id="quality-checks">Quality checks</h2>
 <ul>
 <li>Validate walk-forward skill against a simple benchmark.</li>
 <li>Check marginal and joint distributional calibration (quantile coverage, energy score) and account for overlapping horizons.</li>
-<li>Check that the model is used for its purpose: P scenarios and risk measures, not Q pricing without an explicit risk-premium specification.</li>
+<li>Check that the model is used for its purpose: <span class="arithmatex">\(\mathbb P\)</span> scenarios and risk measures, not <span class="arithmatex">\(\mathbb Q\)</span> pricing without an explicit risk-premium specification.</li>
 </ul>
-<p><strong>Memory rule:</strong> state variables → dynamics → estimation → validation. Under Q, model calibration supports market-consistent pricing; under P, statistical estimation supports forecasting. Both branches start from market curves, but solve different inverse problems.</p>
+<p><strong>Memory rule:</strong> state variables → dynamics → estimation → validation. Under <span class="arithmatex">\(\mathbb Q\)</span>, model calibration supports market-consistent pricing; under <span class="arithmatex">\(\mathbb P\)</span>, statistical estimation supports forecasting. Both branches start from market curves, but solve different inverse problems.</p>
 <h2 id="references">References</h2>
 <ul>
 <li><a href="https://data.ecb.europa.eu/methodology/yield-curves">ECB — Yield curves (data and methodology)</a></li>
