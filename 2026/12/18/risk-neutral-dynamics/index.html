@@ -1060,10 +1060,11 @@ D(t,T)=e^{-(T-t)R(t,T)}
 </tr>
 <tr>
 <td>Market models</td>
-<td>Discrete-tenor forward rates <span class="arithmatex">\(F(t;T_1,T_2)\)</span></td>
+<td>Finite-tenor forward rates or forward swap rates</td>
 </tr>
 </tbody>
 </table>
+<p>Market models take their name from directly modelling rates used in market contracts, such as forward IBOR rates in caplets and forward swap rates in swaptions.</p>
 <h2 id="2-stochastic-valuation">2. Stochastic valuation</h2>
 <p><strong>Money-market account.</strong> In a frictionless market, an investment in a zero-coupon bond from <span class="arithmatex">\(s\)</span> to <span class="arithmatex">\(s+h\)</span> earns the gross return <span class="arithmatex">\(1/D(s,s+h)=1+r_s h+o(h)\)</span>, by the definition of the short rate. In the limit of continuous reinvestment, wealth satisfies <span class="arithmatex">\(dB_s=r_sB_s\,ds\)</span>. Starting from <span class="arithmatex">\(B_0=1\)</span> gives</p>
 <div class="arithmatex">\[
