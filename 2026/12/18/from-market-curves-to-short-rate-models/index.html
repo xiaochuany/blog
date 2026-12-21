@@ -1000,7 +1000,7 @@
 </div>
 <p><strong>A stochastic interest rate model specifies a probability law for the evolution of interest rates.</strong> <a href="../from-market-quotes-to-interest-rate-curves/">Note 2</a> constructs today's curves from market quotes. Here we introduce risk-neutral dynamics to value instruments whose payoffs depend on future rates.</p>
 <h2 id="1-choice-of-modelling-object">1. Choice of modelling object</h2>
-<p>In a single-curve setting, discount factors <span class="arithmatex">\(D(t,T)\)</span>, continuously compounded zero rates <span class="arithmatex">\(R(t,T)\)</span> and instantaneous forward rates <span class="arithmatex">\(f(t,T)\)</span> are equivalent representations of the same term structure:</p>
+<p>In a single-curve setting with sufficiently regular maturity curves, discount factors <span class="arithmatex">\(D(t,T)\)</span>, continuously compounded zero rates <span class="arithmatex">\(R(t,T)\)</span> and instantaneous forward rates <span class="arithmatex">\(f(t,T)\)</span> are equivalent representations of the same term structure:</p>
 <div class="arithmatex">\[
 D(t,T)=e^{-(T-t)R(t,T)}
 =e^{-\int_t^T f(t,u)\,du}.
@@ -1031,21 +1031,30 @@ D(t,T)=e^{-(T-t)R(t,T)}
 </tbody>
 </table>
 <h2 id="2-stochastic-valuation">2. Stochastic valuation</h2>
-<p>Let <span class="arithmatex">\(r_t\)</span> be the instantaneous short rate under the relevant discounting convention. The model values a cash flow <span class="arithmatex">\(X_T\)</span> payable at time <span class="arithmatex">\(T\)</span> by</p>
+<p><strong>Money-market account.</strong> In a frictionless market, an investment in a zero-coupon bond from <span class="arithmatex">\(s\)</span> to <span class="arithmatex">\(s+h\)</span> earns the gross return <span class="arithmatex">\(1/D(s,s+h)=1+r_s h+o(h)\)</span>, by the definition of the short rate. In the limit of continuous reinvestment, wealth satisfies <span class="arithmatex">\(dB_s=r_sB_s\,ds\)</span>. Starting from <span class="arithmatex">\(B_0=1\)</span> gives</p>
 <div class="arithmatex">\[
-V_t(X_T)=\mathbb E^{\mathbb Q}\!\left[
-    e^{-\int_t^T r_s\,ds}X_T\mid\mathcal F_t
-\right],
+B_t=\exp\left(\int_0^t r_s\,ds\right).
 \]</div>
-<p>where <span class="arithmatex">\(\mathcal F_t\)</span> represents the information available at time <span class="arithmatex">\(t\)</span> and <span class="arithmatex">\(\mathbb Q\)</span> is the risk-neutral measure associated with the money-market account. Under this measure, traded asset prices (including reinvested cash flows) expressed in units of that account are martingales, under the usual integrability conditions.</p>
-<p>Taking <span class="arithmatex">\(X_T=1\)</span> gives the discount factor <span class="arithmatex">\(D(t,T)\)</span>. A stochastic model is consistent with today's discount curve when these model-implied discount factors reproduce the market curve at <span class="arithmatex">\(t=0\)</span>.</p>
-<p>For a call option on a zero-coupon bond maturing at <span class="arithmatex">\(S&gt;T\)</span>, the payoff at expiry <span class="arithmatex">\(T\)</span> is <span class="arithmatex">\((D(T,S)-K)^+\)</span>, where <span class="arithmatex">\(K\)</span> is the strike. Valuation now depends on the joint distribution of the future bond price and the realized stochastic discount factor up to expiry. Different risk-neutral dynamics consistent with today's curve can therefore produce different option prices.</p>
+<p><strong>No-arbitrage valuation.</strong> Let <span class="arithmatex">\(\mathbb Q\)</span> be a risk-neutral measure associated with the numeraire <span class="arithmatex">\(B_t\)</span>, and <span class="arithmatex">\(\mathcal F_t\)</span> the information available at time <span class="arithmatex">\(t\)</span>. For a traded claim with a single payoff <span class="arithmatex">\(X_T\)</span>, its value in units of the numeraire is a martingale under <span class="arithmatex">\(\mathbb Q\)</span> (assuming integrability). Its terminal value in these units is <span class="arithmatex">\(X_T/B_T\)</span>. Therefore</p>
+<div class="arithmatex">\[
+V_t(X_T)=B_t\,\mathbb E^{\mathbb Q}\!\left[\frac{X_T}{B_T}\mid\mathcal F_t\right]
+=\mathbb E^{\mathbb Q}\!\left[e^{-\int_t^T r_s\,ds}X_T\mid\mathcal F_t\right].
+\]</div>
+<p><strong>Consistency between short-rate and forward-curve dynamics.</strong> For a zero-coupon bond, <span class="arithmatex">\(X_T=1\)</span> and <span class="arithmatex">\(V_t(1)=D(t,T)\)</span>. Substituting the forward-curve representation from Section 1 yields</p>
+<div class="arithmatex">\[
+\boxed{
+e^{-\int_t^T f(t,s)\,ds}
+=\mathbb E^{\mathbb Q}\!\left[e^{-\int_t^T r_s\,ds}\mid\mathcal F_t\right].
+}
+\]</div>
+<p>Here <span class="arithmatex">\(f(t,s)\)</span> is known at time <span class="arithmatex">\(t\)</span>, whereas <span class="arithmatex">\(r_s=f(s,s)\)</span> is the short rate realized at time <span class="arithmatex">\(s\)</span>. For given risk-neutral short-rate dynamics, this relation determines the entire discount curve.</p>
+<p>For a call option with strike <span class="arithmatex">\(K\)</span> on a zero-coupon bond maturing at <span class="arithmatex">\(S&gt;T\)</span>, the payoff at expiry <span class="arithmatex">\(T\)</span> is <span class="arithmatex">\((D(T,S)-K)^+\)</span>. Its value depends on the joint distribution of the future bond price and the realized discount factor up to expiry. Different risk-neutral dynamics consistent with today's curve can therefore produce different option prices.</p>
 <h2 id="3-short-rate-dynamics">3. Short-rate dynamics</h2>
 <p>A one-factor diffusion model specifies the drift and volatility of the short rate under <span class="arithmatex">\(\mathbb Q\)</span>:</p>
 <div class="arithmatex">\[
 dr_t=\mu(t,r_t)\,dt+\sigma(t,r_t)\,dW_t^{\mathbb Q}.
 \]</div>
-<p>Given the initial state <span class="arithmatex">\(r_0\)</span> and suitable coefficients, a Markovian one-factor model determines the law of future short rates. The valuation formula then determines the entire discount curve at each future date as a function of the prevailing short rate.</p>
+<p>For a Markovian one-factor model, the conditional law of future short rates depends on the current short rate, so the discount curve at each date is a function of <span class="arithmatex">\(r_t\)</span>.</p>
 <table>
 <thead>
 <tr>
@@ -1079,9 +1088,9 @@ dr_t=\mu(t,r_t)\,dt+\sigma(t,r_t)\,dW_t^{\mathbb Q}.
 <p>In Vasicek and CIR, <span class="arithmatex">\(a\)</span> controls mean-reversion speed and <span class="arithmatex">\(b\)</span> the long-run mean. Gaussian models allow negative rates. In CIR, square-root volatility preserves non-negativity for admissible parameters; the Feller condition <span class="arithmatex">\(2ab\geq\sigma^2\)</span> ensures that a strictly positive initial rate stays strictly positive.</p>
 <p>These three models belong to the affine term-structure family: bond prices are exponential-affine in the current short rate,</p>
 <div class="arithmatex">\[
-D(t,T)=\exp\big(A(t,T)-B(t,T)r_t\big),
+D(t,T)=\exp\big(A(t,T)-C(t,T)r_t\big),
 \]</div>
-<p>with deterministic functions <span class="arithmatex">\(A\)</span> and <span class="arithmatex">\(B\)</span> determined by the model parameters. This structure makes curve valuation and many derivative pricing problems analytically tractable.</p>
+<p>with deterministic functions <span class="arithmatex">\(A\)</span> and <span class="arithmatex">\(C\)</span> determined by the model parameters. This structure makes curve valuation and many derivative pricing problems analytically tractable.</p>
 <h2 id="4-consistency-with-todays-curve">4. Consistency with today's curve</h2>
 <p>With constant parameters, Vasicek and CIR generate particular families of initial curves. Hull–White introduces a time-dependent drift coefficient <span class="arithmatex">\(\theta(t)\)</span>, providing enough flexibility to reproduce a sufficiently regular initial discount curve exactly.</p>
 <p>For constant <span class="arithmatex">\(a&gt;0\)</span> and <span class="arithmatex">\(\sigma\)</span>, the drift coefficient required to reproduce today's instantaneous forward curve <span class="arithmatex">\(f(0,T)\)</span> is</p>
