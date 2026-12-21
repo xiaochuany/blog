@@ -958,7 +958,7 @@
                           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 20a8 8 0 0 0 8-8 8 8 0 0 0-8-8 8 8 0 0 0-8 8 8 8 0 0 0 8 8m0-18a10 10 0 0 1 10 10 10 10 0 0 1-10 10C6.47 22 2 17.5 2 12A10 10 0 0 1 12 2m.5 5v5.25l4.5 2.67-.75 1.23L11 13V7z"/></svg>
                           <span class="md-ellipsis">
                             
-                              5 min read
+                              6 min read
                             
                           </span>
                         </div>
@@ -1134,12 +1134,19 @@ D(t,T)=\exp\big(A(t,T)-C(t,T)r_t\big),
 <p>Setting both coefficients to zero gives two deterministic ODEs, with terminal conditions <span class="arithmatex">\(A(T,T)=C(T,T)=0\)</span>. Solving them and verifying that the discounted candidate is a true martingale establishes the exponential-affine formula for the bond price through Section 2's valuation relation.</p>
 <h2 id="4-consistency-with-todays-curve">4. Consistency with today's curve</h2>
 <p>With constant parameters, Vasicek and CIR generate particular families of initial curves. Hull–White introduces a time-dependent drift coefficient <span class="arithmatex">\(\theta(t)\)</span>, providing enough flexibility to reproduce a sufficiently regular initial discount curve exactly.</p>
-<p>For constant <span class="arithmatex">\(a&gt;0\)</span> and <span class="arithmatex">\(\sigma\)</span>, the drift coefficient required to reproduce today's instantaneous forward curve <span class="arithmatex">\(f(0,T)\)</span> is</p>
+<p>For Hull–White with constant <span class="arithmatex">\(a&gt;0\)</span> and <span class="arithmatex">\(\sigma\)</span>, the affine ODEs from Section 3 reduce to <span class="arithmatex">\(\partial_s C=aC-1\)</span> and <span class="arithmatex">\(\partial_s A=\theta(s)C-\frac12\sigma^2 C^2\)</span>. The first equation, with <span class="arithmatex">\(C(T,T)=0\)</span>, yields <span class="arithmatex">\(C(s,T)=(1-e^{-a(T-s)})/a\)</span>.</p>
+<p>Integrating the second ODE with <span class="arithmatex">\(A(T,T)=0\)</span> and differentiating <span class="arithmatex">\(-\log D(0,T)\)</span> with respect to maturity gives</p>
 <div class="arithmatex">\[
-\theta(t)=
-\frac{\partial f(0,t)}{\partial t}
-+af(0,t)
-+\frac{\sigma^2}{2a}(1-e^{-2at}).
+f(0,T)=r_0e^{-aT}
++\int_0^T\theta(s)e^{-a(T-s)}\,ds
+-\frac{\sigma^2}{2a^2}(1-e^{-aT})^2.
+\]</div>
+<p>This is an integral equation for the unknown drift coefficient. Applying the differential operator <span class="arithmatex">\(\partial_T+a\)</span> to both sides yields</p>
+<div class="arithmatex">\[
+\theta(T)=
+\frac{\partial f(0,T)}{\partial T}
++af(0,T)
++\frac{\sigma^2}{2a}(1-e^{-2aT}).
 \]</div>
 <p>For each choice of <span class="arithmatex">\(a\)</span> and <span class="arithmatex">\(\sigma\)</span>, the drift coefficient is determined by the initial curve, with <span class="arithmatex">\(r_0=f(0,0)\)</span>. Thus many different dynamics can reproduce the same curve. Option prices provide additional constraints on the remaining parameters.</p>
 <h2 id="5-beyond-one-factor-short-rate-models">5. Beyond one-factor short-rate models</h2>
