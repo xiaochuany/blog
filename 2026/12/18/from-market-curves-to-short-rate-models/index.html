@@ -308,10 +308,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-stochastic-valuation" class="md-nav__link">
+  <a href="#1-choice-of-modelling-object" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        1. Stochastic valuation
+        1. Choice of modelling object
       </span>
     </span>
   </a>
@@ -319,10 +319,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-short-rate-dynamics" class="md-nav__link">
+  <a href="#2-stochastic-valuation" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        2. Short-rate dynamics
+        2. Stochastic valuation
       </span>
     </span>
   </a>
@@ -330,10 +330,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-consistency-with-todays-curve" class="md-nav__link">
+  <a href="#3-short-rate-dynamics" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        3. Consistency with today's curve
+        3. Short-rate dynamics
       </span>
     </span>
   </a>
@@ -341,10 +341,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-beyond-one-factor-short-rate-models" class="md-nav__link">
+  <a href="#4-consistency-with-todays-curve" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        4. Beyond one-factor short-rate models
+        4. Consistency with today's curve
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-beyond-one-factor-short-rate-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5. Beyond one-factor short-rate models
       </span>
     </span>
   </a>
@@ -753,10 +764,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-stochastic-valuation" class="md-nav__link">
+  <a href="#1-choice-of-modelling-object" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        1. Stochastic valuation
+        1. Choice of modelling object
       </span>
     </span>
   </a>
@@ -764,10 +775,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-short-rate-dynamics" class="md-nav__link">
+  <a href="#2-stochastic-valuation" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        2. Short-rate dynamics
+        2. Stochastic valuation
       </span>
     </span>
   </a>
@@ -775,10 +786,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-consistency-with-todays-curve" class="md-nav__link">
+  <a href="#3-short-rate-dynamics" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        3. Consistency with today's curve
+        3. Short-rate dynamics
       </span>
     </span>
   </a>
@@ -786,10 +797,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-beyond-one-factor-short-rate-models" class="md-nav__link">
+  <a href="#4-consistency-with-todays-curve" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        4. Beyond one-factor short-rate models
+        4. Consistency with today's curve
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-beyond-one-factor-short-rate-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5. Beyond one-factor short-rate models
       </span>
     </span>
   </a>
@@ -902,7 +924,7 @@
                           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 20a8 8 0 0 0 8-8 8 8 0 0 0-8-8 8 8 0 0 0-8 8 8 8 0 0 0 8 8m0-18a10 10 0 0 1 10 10 10 10 0 0 1-10 10C6.47 22 2 17.5 2 12A10 10 0 0 1 12 2m.5 5v5.25l4.5 2.67-.75 1.23L11 13V7z"/></svg>
                           <span class="md-ellipsis">
                             
-                              4 min read
+                              5 min read
                             
                           </span>
                         </div>
@@ -977,8 +999,39 @@
 </table>
 </div>
 <p><strong>A stochastic interest rate model specifies a probability law for the evolution of interest rates.</strong> <a href="../from-market-quotes-to-interest-rate-curves/">Note 2</a> constructs today's curves from market quotes. Here we introduce risk-neutral dynamics to value instruments whose payoffs depend on future rates.</p>
-<h2 id="1-stochastic-valuation">1. Stochastic valuation</h2>
-<p>Consider a single-curve setting. Let <span class="arithmatex">\(r_t\)</span> be the instantaneous short rate under the relevant discounting convention. The model values a cash flow <span class="arithmatex">\(X_T\)</span> payable at time <span class="arithmatex">\(T\)</span> by</p>
+<h2 id="1-choice-of-modelling-object">1. Choice of modelling object</h2>
+<p>In a single-curve setting, discount factors <span class="arithmatex">\(D(t,T)\)</span>, continuously compounded zero rates <span class="arithmatex">\(R(t,T)\)</span> and instantaneous forward rates <span class="arithmatex">\(f(t,T)\)</span> are equivalent representations of the same term structure:</p>
+<div class="arithmatex">\[
+D(t,T)=e^{-(T-t)R(t,T)}
+=e^{-\int_t^T f(t,u)\,du}.
+\]</div>
+<p>The short rate is the instantaneous boundary of the forward curve, <span class="arithmatex">\(r_t=f(t,t)\)</span>. It is a scalar, whereas <span class="arithmatex">\(f(t,\cdot)\)</span> represents an entire curve.</p>
+<p>The discrete-tenor simple forward rate introduced in Note 2 follows from the same discount curve: <span class="arithmatex">\(1+\delta F(t;T_1,T_2)=D(t,T_1)/D(t,T_2)\)</span>, where <span class="arithmatex">\(\delta\)</span> is the accrual fraction. In a multi-curve setting, index-specific forward rates come from their respective projection curves.</p>
+<p>These quantities suggest different choices of modelling object:</p>
+<table>
+<thead>
+<tr>
+<th>Model family</th>
+<th>Quantity modelled directly</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Short-rate models</td>
+<td>Short rate <span class="arithmatex">\(r_t\)</span></td>
+</tr>
+<tr>
+<td>HJM framework</td>
+<td>Instantaneous forward curve <span class="arithmatex">\(f(t,T)\)</span></td>
+</tr>
+<tr>
+<td>Market models</td>
+<td>Discrete-tenor forward rates <span class="arithmatex">\(F(t;T_1,T_2)\)</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-stochastic-valuation">2. Stochastic valuation</h2>
+<p>Let <span class="arithmatex">\(r_t\)</span> be the instantaneous short rate under the relevant discounting convention. The model values a cash flow <span class="arithmatex">\(X_T\)</span> payable at time <span class="arithmatex">\(T\)</span> by</p>
 <div class="arithmatex">\[
 V_t(X_T)=\mathbb E^{\mathbb Q}\!\left[
     e^{-\int_t^T r_s\,ds}X_T\mid\mathcal F_t
@@ -987,12 +1040,12 @@ V_t(X_T)=\mathbb E^{\mathbb Q}\!\left[
 <p>where <span class="arithmatex">\(\mathcal F_t\)</span> represents the information available at time <span class="arithmatex">\(t\)</span> and <span class="arithmatex">\(\mathbb Q\)</span> is the risk-neutral measure associated with the money-market account. Under this measure, traded asset prices (including reinvested cash flows) expressed in units of that account are martingales, under the usual integrability conditions.</p>
 <p>Taking <span class="arithmatex">\(X_T=1\)</span> gives the discount factor <span class="arithmatex">\(D(t,T)\)</span>. A stochastic model is consistent with today's discount curve when these model-implied discount factors reproduce the market curve at <span class="arithmatex">\(t=0\)</span>.</p>
 <p>For a call option on a zero-coupon bond maturing at <span class="arithmatex">\(S&gt;T\)</span>, the payoff at expiry <span class="arithmatex">\(T\)</span> is <span class="arithmatex">\((D(T,S)-K)^+\)</span>, where <span class="arithmatex">\(K\)</span> is the strike. Valuation now depends on the joint distribution of the future bond price and the realized stochastic discount factor up to expiry. Different risk-neutral dynamics consistent with today's curve can therefore produce different option prices.</p>
-<h2 id="2-short-rate-dynamics">2. Short-rate dynamics</h2>
+<h2 id="3-short-rate-dynamics">3. Short-rate dynamics</h2>
 <p>A one-factor diffusion model specifies the drift and volatility of the short rate under <span class="arithmatex">\(\mathbb Q\)</span>:</p>
 <div class="arithmatex">\[
 dr_t=\mu(t,r_t)\,dt+\sigma(t,r_t)\,dW_t^{\mathbb Q}.
 \]</div>
-<p>Given the initial state <span class="arithmatex">\(r_0\)</span> and suitable coefficients, the dynamics determine the law of future short rates and, through the valuation formula above, the discount curve at each future date.</p>
+<p>Given the initial state <span class="arithmatex">\(r_0\)</span> and suitable coefficients, a Markovian one-factor model determines the law of future short rates. The valuation formula then determines the entire discount curve at each future date as a function of the prevailing short rate.</p>
 <table>
 <thead>
 <tr>
@@ -1029,9 +1082,9 @@ dr_t=\mu(t,r_t)\,dt+\sigma(t,r_t)\,dW_t^{\mathbb Q}.
 D(t,T)=\exp\big(A(t,T)-B(t,T)r_t\big),
 \]</div>
 <p>with deterministic functions <span class="arithmatex">\(A\)</span> and <span class="arithmatex">\(B\)</span> determined by the model parameters. This structure makes curve valuation and many derivative pricing problems analytically tractable.</p>
-<h2 id="3-consistency-with-todays-curve">3. Consistency with today's curve</h2>
+<h2 id="4-consistency-with-todays-curve">4. Consistency with today's curve</h2>
 <p>With constant parameters, Vasicek and CIR generate particular families of initial curves. Hull–White introduces a time-dependent drift coefficient <span class="arithmatex">\(\theta(t)\)</span>, providing enough flexibility to reproduce a sufficiently regular initial discount curve exactly.</p>
-<p>For constant <span class="arithmatex">\(a&gt;0\)</span> and <span class="arithmatex">\(\sigma\)</span>, let <span class="arithmatex">\(f(0,T)=-\partial_T\log D(0,T)\)</span> be today's instantaneous forward curve. The required drift coefficient is</p>
+<p>For constant <span class="arithmatex">\(a&gt;0\)</span> and <span class="arithmatex">\(\sigma\)</span>, the drift coefficient required to reproduce today's instantaneous forward curve <span class="arithmatex">\(f(0,T)\)</span> is</p>
 <div class="arithmatex">\[
 \theta(t)=
 \frac{\partial f(0,t)}{\partial t}
@@ -1039,7 +1092,7 @@ D(t,T)=\exp\big(A(t,T)-B(t,T)r_t\big),
 +\frac{\sigma^2}{2a}(1-e^{-2at}).
 \]</div>
 <p>For each choice of <span class="arithmatex">\(a\)</span> and <span class="arithmatex">\(\sigma\)</span>, the drift coefficient is determined by the initial curve, with <span class="arithmatex">\(r_0=f(0,0)\)</span>. Thus many different dynamics can reproduce the same curve. Option prices provide additional constraints on the remaining parameters.</p>
-<h2 id="4-beyond-one-factor-short-rate-models">4. Beyond one-factor short-rate models</h2>
+<h2 id="5-beyond-one-factor-short-rate-models">5. Beyond one-factor short-rate models</h2>
 <p>The choice of state variables and dynamics determines the range of curve movements and rate distributions that a model can represent.</p>
 <table>
 <thead>
@@ -1072,7 +1125,7 @@ D(t,T)=\exp\big(A(t,T)-B(t,T)r_t\big),
 df(t,T)=s(t,T)\left(\int_t^T s(t,u)\,du\right)dt
 +s(t,T)\,dW_t^{\mathbb Q}.
 \]</div>
-<p>The initial curve is given, and no-arbitrage determines the drift from the chosen volatility structure <span class="arithmatex">\(s(t,T)\)</span>. Short-rate models induce particular forward-curve dynamics within this framework, with <span class="arithmatex">\(r_t=f(t,t)\)</span>.</p>
+<p>The initial curve is given, and no-arbitrage determines the drift from the chosen volatility structure <span class="arithmatex">\(s(t,T)\)</span>. Short-rate models induce particular forward-curve dynamics within this framework.</p>
 <h2 id="quality-checks">Quality checks</h2>
 <ul>
 <li>Reproduce today's discount curve and check arbitrage consistency.</li>
