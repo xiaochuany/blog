@@ -1285,21 +1285,15 @@ V=N\delta D(T_2)(F-K).
 \]</div>
 <p>Starting with <span class="arithmatex">\(\widetilde D(0)=1\)</span>, the pseudo-discount factors are obtained recursively from consecutive forward rates <span class="arithmatex">\(F_j\)</span> and accrual fractions <span class="arithmatex">\(\delta_j\)</span>. Their purpose is to encode the index-specific projection curve.</p>
 <h3 id="interest-rate-swaps">Interest rate swaps</h3>
-<p>A standard interest rate swap exchanges fixed and floating interest payments. The <strong>par swap rate</strong> is the fixed rate that makes the present values of its two legs equal.</p>
-<p>For a swap with aligned fixed and floating payment dates <span class="arithmatex">\(T_1,\ldots,T_m\)</span>, matching accrual fractions <span class="arithmatex">\(\delta_j\)</span> and no payment lag, let <span class="arithmatex">\(F_j\)</span> be the projected floating rate for the period ending at <span class="arithmatex">\(T_j\)</span>. The par rate is</p>
+<p><strong>The contract.</strong> An interest rate swap exchanges fixed and floating interest payments over successive accrual periods. The par swap rate <span class="arithmatex">\(S\)</span> is the fixed rate that makes the two legs equal in present value.</p>
+<p>For aligned payment dates <span class="arithmatex">\(T_1,\ldots,T_m\)</span>, matching accrual fractions <span class="arithmatex">\(\delta_j\)</span> and no payment lag, the par rate is a discounted weighted average of the projected forward rates <span class="arithmatex">\(F_j\)</span>:</p>
 <div class="arithmatex">\[
 S=\frac{\sum_{j=1}^{m}\delta_j D(T_j)F_j}
 {\sum_{j=1}^{m}\delta_j D(T_j)}.
 \]</div>
-<p>Under single-curve assumptions, the projected rates are the forward rates implied by the discount curve:</p>
-<div class="arithmatex">\[
-F_j=\frac{D(T_{j-1})/D(T_j)-1}{\delta_j}.
-\]</div>
-<p>With <span class="arithmatex">\(T_0=0\)</span> and <span class="arithmatex">\(D(0)=1\)</span>, the numerator telescopes, giving</p>
-<div class="arithmatex">\[
-S=\frac{1-D(T_m)}{\sum_{j=1}^{m}\delta_j D(T_j)}.
-\]</div>
-<p>In a multi-curve setting, the projected rates <span class="arithmatex">\(F_j\)</span> come from a separate projection curve for the relevant reference index, represented for example by <span class="arithmatex">\(\widetilde D\)</span>. The swap rate then depends on both the discount curve <span class="arithmatex">\(D\)</span> and the projection curve. Inverting swap quotations thus constrains a collection of forward rates, rather than a single forward rate.</p>
+<p><strong>From market quotes to forward rates.</strong> A one-year swap exchanging quarterly fixed payments against 3-month EURIBOR involves four successive periods. In the example above, the first three rates are known. Given the discount curve, the observed one-year par swap rate determines the forward rate for months 9–12.</p>
+<p>More generally, swap quotes at different maturities supply equations relating multiple forward rates.</p>
+<p><strong>Single- and multi-curve settings.</strong> In a single-curve setting, the discount curve also determines the forward rates, and the numerator telescopes to <span class="arithmatex">\(D(T_0)-D(T_m)\)</span>, where <span class="arithmatex">\(T_0\)</span> is the swap start date. In a multi-curve setting, the forward rates come from a separate projection curve for the reference index.</p>
 <h3 id="the-inverse-problem">The inverse problem</h3>
 <p>For each instrument, compare its calculated quote with the observed market quote. In the single-curve case, we seek a curve satisfying</p>
 <div class="arithmatex">\[
