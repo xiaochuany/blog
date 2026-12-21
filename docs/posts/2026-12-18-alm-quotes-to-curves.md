@@ -53,11 +53,47 @@ $$
 V=\sum_j C_jD(T_j).
 $$
 
-For a zero-coupon security with a single payment $F$, this reduces to $V=FD(T)$.
+For a zero-coupon security with a single payment $F$, this reduces to $V=FD(T)$. For example, a payment of 100 in one year quoted at a price of 95 directly determines $D(1)=0.95$.
 
 The calculated quotation, denoted by $\hat q_i(D)$ for instrument $i$, might be a dirty price, a clean price after subtracting accrued interest, or a yield to maturity obtained using the appropriate rate convention.
 
-### Floating cash flows
+### Floating cash flows and projection curves
+
+A floating interest payment references a rate index, such as 3-month EURIBOR, whose future fixing is not yet known. For a given index and tenor, a **projection curve** assigns forward rates to future accrual periods. These are rates used for valuation, not necessarily forecasts of future fixings.
+
+The forward rate $F$ for a period $[T_1,T_2]$ is the fair fixed rate for exchanging its floating interest payment against a fixed interest payment. If both payments occur at $T_2$, a contract receiving floating and paying a fixed rate $K$, with notional $N$ and accrual fraction $\delta$, has value
+
+$$
+V=N\delta D(T_2)(F-K).
+$$
+
+A quoted par rate $K$ makes $V=0$; therefore $F=K$. Just as a zero-coupon bond price directly constrains a discount factor, a forward rate contract directly constrains a forward rate under these payment conventions.
+
+For example, consider illustrative 3-month EURIBOR rates:
+
+| Accrual period | Rate | Source |
+|---|---:|---|
+| 0–3 months | 3.00% | Known initial fixing |
+| 3–6 months | 3.20% | Forward rate contract quote |
+| 6–9 months | 3.40% | Forward rate contract quote |
+
+We assume quarter-year accrual fractions, a known initial fixing and end-of-period settlement for the forward contracts. Actual FRA (forward rate agreement) settlement conventions must be accounted for; futures quotes may also require a convexity adjustment.
+
+The forward rates can be represented by a **pseudo-discount curve** $\widetilde D$. For successive accrual periods with forward rates $F_j$ and fractions $\delta_j$, normalize $\widetilde D(0)=1$ and define
+
+$$
+\widetilde D(T_j)=\frac{\widetilde D(T_{j-1})}{1+\delta_jF_j}.
+$$
+
+In this example, the corresponding pseudo-discount factors at 3, 6 and 9 months are approximately 0.99256, 0.98468 and 0.97638. Conversely,
+
+$$
+F_j=\frac{\widetilde D(T_{j-1})/\widetilde D(T_j)-1}{\delta_j}.
+$$
+
+These factors merely encode the index-specific forward rates. Unlike actual discount factors $D(T_j)$, they do not in general represent the present value of a unit future payment.
+
+### Interest rate swaps
 
 A standard interest rate swap exchanges fixed and floating interest payments. The **par swap rate** is the fixed rate that makes the present values of its two legs equal.
 
@@ -80,15 +116,7 @@ $$
 S=\frac{1-D(T_m)}{\sum_{j=1}^{m}\delta_j D(T_j)}.
 $$
 
-In a multi-curve setting, the projected rates come from a separate curve for the relevant reference index. A convenient representation is a projection pseudo-discount curve $\widetilde D$, such that
-
-$$
-F_j=\frac{\widetilde D(T_{j-1})/\widetilde D(T_j)-1}{\delta_j}.
-$$
-
-The pseudo-discount factors encode the forward rates; they are not the factors used to discount payments. These forwards are used for valuation, not necessarily as forecasts of realized future rates. The swap rate depends on both $D$ and $\widetilde D$.
-
-An FRA quote similarly constrains a forward rate; a futures quote may require a convexity adjustment.
+In a multi-curve setting, the projected rates $F_j$ come from a separate projection curve for the relevant reference index, represented for example by $\widetilde D$. The swap rate then depends on both the discount curve $D$ and the projection curve. Inverting swap quotations thus constrains a collection of forward rates, rather than a single forward rate.
 
 ### The inverse problem
 
