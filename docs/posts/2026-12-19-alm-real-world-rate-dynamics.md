@@ -111,8 +111,6 @@ The diffusion coefficient is unchanged, while the drift changes. Historical data
 - Check marginal and joint distributional calibration (quantile coverage, energy score) and account for overlapping horizons.
 - Check that the model is used for its purpose: $\mathbb P$ scenarios and risk measures, not $\mathbb Q$ pricing without an explicit risk-premium specification.
 
-**Memory rule:** state variables → dynamics → estimation → validation. Under $\mathbb Q$, model calibration supports market-consistent pricing; under $\mathbb P$, statistical estimation supports forecasting. Both branches start from market curves, but solve different inverse problems.
-
 ## References
 
 - [ECB — Yield curves (data and methodology)](https://data.ecb.europa.eu/methodology/yield-curves)
