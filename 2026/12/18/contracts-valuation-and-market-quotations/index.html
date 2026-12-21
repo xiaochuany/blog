@@ -12,7 +12,7 @@
       
       
       
-        <link rel="canonical" href="https://xiaochuany.github.io/blog/2026/12/19/the-big-picture/">
+        <link rel="canonical" href="https://xiaochuany.github.io/blog/2026/12/18/contracts-valuation-and-market-quotations/">
       
       
         
@@ -28,10 +28,10 @@
       
       
       
-        <link rel="prev" href="../from-historical-curves-to-real-world-interest-rate-dynamics/">
+        <link rel="prev" href="../risk-neutral-model-calibration/">
       
       
-        <link rel="next" href="../companion-datasets-and-demos/">
+        <link rel="next" href="../../19/real-world-dynamics/">
       
       
         
@@ -42,7 +42,7 @@
     
     
       
-        <title>Interest rate analytics — The interest rate ecosystem - Xiaochuan's blog</title>
+        <title>Interest rate analytics — Contracts, valuation and market quotations - Xiaochuan's blog</title>
       
     
     
@@ -145,7 +145,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Interest rate analytics — The interest rate ecosystem
+              Interest rate analytics — Contracts, valuation and market quotations
             
           </span>
         </div>
@@ -308,10 +308,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#the-overarching-framework" class="md-nav__link">
+  <a href="#the-four-buckets" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        The overarching framework
+        The four buckets
       </span>
     </span>
   </a>
@@ -319,10 +319,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#1-economic-origins-where-do-rates-come-from" class="md-nav__link">
+  <a href="#1-contract" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        1. Economic origins — where do rates come from?
+        1. Contract
       </span>
     </span>
   </a>
@@ -330,10 +330,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-market-observations-what-can-we-observe" class="md-nav__link">
+  <a href="#2-valuation" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        2. Market observations — what can we observe?
+        2. Valuation
       </span>
     </span>
   </a>
@@ -341,10 +341,49 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-static-representation-how-do-we-construct-todays-market-state" class="md-nav__link">
+  <a href="#3-rate-conventions" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        3. Static representation — how do we construct today's market state?
+        3. Rate conventions
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Rate conventions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#single-cash-flow" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Single cash flow
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#multiple-cash-flows" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Multiple cash flows
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-quotation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4. Quotation
       </span>
     </span>
   </a>
@@ -352,24 +391,41 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-dynamic-representation-how-might-the-market-evolve" class="md-nav__link">
+  <a href="#5-putting-the-four-layers-together" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        4. Dynamic representation — how might the market evolve?
+        5. Putting the four layers together
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Putting the four layers together">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#example-a-treasury-bill" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Example A — Treasury bill
       </span>
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#5-applications-what-problem-are-we-solving" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#example-b-treasury-note" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        5. Applications — what problem are we solving?
+        Example B — Treasury note
       </span>
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -378,6 +434,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Quality checks
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-market-valuations-change" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Why market valuations change
       </span>
     </span>
   </a>
@@ -775,10 +842,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#the-overarching-framework" class="md-nav__link">
+  <a href="#the-four-buckets" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        The overarching framework
+        The four buckets
       </span>
     </span>
   </a>
@@ -786,10 +853,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#1-economic-origins-where-do-rates-come-from" class="md-nav__link">
+  <a href="#1-contract" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        1. Economic origins — where do rates come from?
+        1. Contract
       </span>
     </span>
   </a>
@@ -797,10 +864,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-market-observations-what-can-we-observe" class="md-nav__link">
+  <a href="#2-valuation" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        2. Market observations — what can we observe?
+        2. Valuation
       </span>
     </span>
   </a>
@@ -808,10 +875,49 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-static-representation-how-do-we-construct-todays-market-state" class="md-nav__link">
+  <a href="#3-rate-conventions" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        3. Static representation — how do we construct today's market state?
+        3. Rate conventions
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Rate conventions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#single-cash-flow" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Single cash flow
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#multiple-cash-flows" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Multiple cash flows
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-quotation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4. Quotation
       </span>
     </span>
   </a>
@@ -819,24 +925,41 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-dynamic-representation-how-might-the-market-evolve" class="md-nav__link">
+  <a href="#5-putting-the-four-layers-together" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        4. Dynamic representation — how might the market evolve?
+        5. Putting the four layers together
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Putting the four layers together">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#example-a-treasury-bill" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Example A — Treasury bill
       </span>
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#5-applications-what-problem-are-we-solving" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#example-b-treasury-note" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        5. Applications — what problem are we solving?
+        Example B — Treasury note
       </span>
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -845,6 +968,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Quality checks
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-market-valuations-change" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Why market valuations change
       </span>
     </span>
   </a>
@@ -922,7 +1056,7 @@
                       <div class="md-nav__link">
                         
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 19H5V8h14m-3-7v2H8V1H6v2H5c-1.11 0-2 .89-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-1V1m-1 11h-5v5h5z"/></svg>
-                        <time datetime="2026-12-19 00:00:00+00:00" class="md-ellipsis">December 19, 2026</time>
+                        <time datetime="2026-12-18 00:00:00+00:00" class="md-ellipsis">December 18, 2026</time>
                       </div>
                     </li>
                     
@@ -946,7 +1080,7 @@
                           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 20a8 8 0 0 0 8-8 8 8 0 0 0-8-8 8 8 0 0 0-8 8 8 8 0 0 0 8 8m0-18a10 10 0 0 1 10 10 10 10 0 0 1-10 10C6.47 22 2 17.5 2 12A10 10 0 0 1 12 2m.5 5v5.25l4.5 2.67-.75 1.23L11 13V7z"/></svg>
                           <span class="md-ellipsis">
                             
-                              4 min read
+                              7 min read
                             
                           </span>
                         </div>
@@ -968,7 +1102,7 @@
         
 
 
-<h1 id="interest-rate-analytics-the-interest-rate-ecosystem">Interest rate analytics — The interest rate ecosystem</h1>
+<h1 id="interest-rate-analytics-contracts-valuation-and-market-quotations">Interest rate analytics — Contracts, valuation and market quotations</h1>
 <!-- more -->
 
 <div class="admonition abstract">
@@ -984,167 +1118,309 @@
 <tbody>
 <tr>
 <td>0</td>
-<td><a href="./">The interest rate ecosystem</a></td>
+<td><a href="../../19/the-interest-rate-ecosystem/">The interest rate ecosystem</a></td>
 <td>How do economic mechanisms and financial markets connect to valuation and risk?</td>
 </tr>
 <tr>
 <td>1</td>
-<td><a href="../../18/from-contracts-to-market-quotes/">Contracts, valuation and market quotations</a></td>
+<td><a href="./">Contracts, valuation and market quotations</a></td>
 <td>How do contractual cash flows translate into market prices and rates?</td>
 </tr>
 <tr>
 <td>2</td>
-<td><a href="../../18/from-market-quotes-to-interest-rate-curves/">Curve construction</a></td>
+<td><a href="../curve-construction/">Curve construction</a></td>
 <td>How do we recover discounting and projection curves from market quotes?</td>
 </tr>
 <tr>
 <td>3</td>
-<td><a href="../../18/from-market-curves-to-short-rate-models/">Risk-neutral dynamics</a></td>
+<td><a href="../risk-neutral-dynamics/">Risk-neutral dynamics</a></td>
 <td>How do we model the evolution of interest rates consistently with no-arbitrage?</td>
 </tr>
 <tr>
 <td>4</td>
-<td><a href="../../18/from-short-rate-models-to-model-calibration/">Risk-neutral model calibration</a></td>
+<td><a href="../risk-neutral-model-calibration/">Risk-neutral model calibration</a></td>
 <td>How do option quotes further constrain rate dynamics?</td>
 </tr>
 <tr>
 <td>5</td>
-<td><a href="../from-historical-curves-to-real-world-interest-rate-dynamics/">Real-world dynamics</a></td>
+<td><a href="../../19/real-world-dynamics/">Real-world dynamics</a></td>
 <td>How do we estimate future rate uncertainty from historical observations?</td>
 </tr>
 <tr>
 <td>—</td>
-<td><a href="../companion-datasets-and-demos/">Companion datasets and demos</a></td>
+<td><a href="../../19/companion-datasets-and-demos/">Companion datasets and demos</a></td>
 <td>Which datasets can we use to illustrate these methods?</td>
 </tr>
 </tbody>
 </table>
 </div>
-<p><strong>Interest rate analytics connects economic mechanisms to financial decisions.</strong> Markets produce prices and rates; quantitative models turn those observations into representations of today's market and its possible future evolution.</p>
-<h2 id="the-overarching-framework">The overarching framework</h2>
-<pre class="mermaid"><code>graph TD
-    E["Economic mechanisms"] --&gt; B["Cash markets"]
-    E --&gt; D["Derivative markets"]
-    B --&gt; S["Today's discounting and projection curves"]
-    D --&gt;|Swaps and futures| S
-    D --&gt;|Option prices| Q["Risk-neutral Q dynamics"]
-    S --&gt;|Initial curves| Q
-    S --&gt;|Current state| P["Real-world P dynamics"]
-    H["Historical curves"] --&gt;|Statistical estimation| P
-    S --&gt;|Curve-based valuation| A["Valuation, risk and hedging"]
-    Q --&gt;|Stochastic pricing| A
-    P --&gt;|Risk scenarios| A</code></pre>
-<p>Today's curves play three roles: valuation inputs for many instruments, initial constraints on risk-neutral models, and a description of the current market state for real-world models. Constructing the curves and modelling their evolution are different inverse problems with different data and objectives.</p>
-<h2 id="1-economic-origins-where-do-rates-come-from">1. Economic origins — where do rates come from?</h2>
-<p>Central banks set the terms on which eligible banks can deposit or borrow liquidity and influence the supply of reserves. Administered policy rates anchor short-term market funding costs without directly setting all market rates.</p>
-<p>For the ECB, the Deposit Facility Rate (DFR) and Marginal Lending Facility rate (MLF) define an idealized overnight corridor. Access restrictions, collateral requirements and market frictions mean that market rates need not always lie within it.</p>
-<p>Beyond monetary policy, funding needs, liquidity, supply and demand, and expectations about the future shape market rates.</p>
-<h2 id="2-market-observations-what-can-we-observe">2. Market observations — what can we observe?</h2>
+<p><strong>A financial instrument can be understood through four layers:</strong> contract, valuation, rate convention and market quotation. US Treasuries are the running example.</p>
+<h2 id="the-four-buckets">The four buckets</h2>
 <table>
 <thead>
 <tr>
-<th>Market</th>
-<th>Observable information</th>
+<th>Bucket</th>
+<th>Question</th>
+<th>Key concepts</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Overnight funding</td>
-<td>Unsecured borrowing rates and repo rates</td>
+<td><strong>1. Contract</strong></td>
+<td>What cash flows are specified?</td>
+<td>Notional, coupon, reference index, payment dates</td>
 </tr>
 <tr>
-<td>Government bonds</td>
-<td>Market prices and quoted yields</td>
+<td><strong>2. Valuation</strong></td>
+<td>What are those cash flows worth?</td>
+<td>Discount factors, present value, clean and dirty prices</td>
 </tr>
 <tr>
-<td>Interest rate swaps and futures</td>
-<td>Par swap rates and futures quotes</td>
+<td><strong>3. Rate convention</strong></td>
+<td>How is that value expressed as a rate?</td>
+<td>Discounting formula, day count, compounding</td>
 </tr>
 <tr>
-<td>Interest rate options</td>
-<td>Option prices and quoted implied volatilities</td>
+<td><strong>4. Quotation</strong></td>
+<td>How is the value communicated in the market?</td>
+<td>Price or yield, bid and ask, notation</td>
 </tr>
 </tbody>
 </table>
-<p>Overnight near-risk-free reference rates (RFRs) summarize eligible funding transactions. For example, €STR measures unsecured bank funding costs, while SOFR measures borrowing secured by US Treasury securities. An overnight indexed swap (OIS) exchanges fixed interest payments for payments linked to compounded overnight RFR realizations.</p>
-<p>Government bonds form another source of market information through issuance and secondary-market trading. Their yields are influenced by expected short-term rates, term premia and supply-demand conditions; they are not administered rates or mechanically bounded by the overnight corridor.</p>
-<p>Policy rates are administered; traded prices and quotations are market observations; reference rates are published benchmarks derived from eligible transactions. These quantities have meaning only together with the relevant institutional, contractual and quotation conventions. <a href="../../18/from-contracts-to-market-quotes/">Note 1</a> develops this distinction.</p>
-<h2 id="3-static-representation-how-do-we-construct-todays-market-state">3. Static representation — how do we construct today's market state?</h2>
-<p>At a fixed observation date <span class="arithmatex">\(t\)</span>, today's discount curve is a function of future maturity <span class="arithmatex">\(T\)</span>. The discount factor <span class="arithmatex">\(D(t,T)\)</span> represents the present value of receiving one unit of currency at <span class="arithmatex">\(T\)</span> under the relevant discounting convention. Today's projection curves similarly represent reference-index forward rates across maturities.</p>
-<p>Curve construction is an inverse problem: infer these term structures from observed instrument prices and quotes.</p>
+<p>A contract defines cash flows; market inputs determine their value. Rate and quotation conventions are ways of expressing that value. Conversely, observed market quotes can be decoded into prices and used to infer discount factors — the subject of Note 2.</p>
+<h2 id="1-contract">1. Contract</h2>
+<p>A fixed-income contract specifies cash flows or rules for determining them. For deterministic cash flows, represent the contract by a schedule</p>
+<div class="arithmatex">\[
+\{(T_i,C_i)\}_{i=1}^{N},
+\]</div>
+<p>where <span class="arithmatex">\(T_i\)</span> is a payment date and <span class="arithmatex">\(C_i\)</span> is the corresponding amount.</p>
+<p>US nominal fixed-rate Treasuries illustrate the representation:</p>
 <table>
 <thead>
 <tr>
-<th>Market inputs</th>
-<th>Quantitative representation</th>
+<th>Instrument</th>
+<th>Original maturity</th>
+<th>Cash flows</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Bond prices</td>
-<td>Sovereign curves</td>
+<td>Treasury bill</td>
+<td>Up to one year</td>
+<td>Face value at maturity</td>
 </tr>
 <tr>
-<td>OIS quotes</td>
-<td>OIS curves</td>
+<td>Treasury note</td>
+<td>2, 3, 5, 7 or 10 years</td>
+<td>Semiannual coupons and principal at maturity</td>
 </tr>
 <tr>
-<td>Index-linked swap and futures quotes</td>
-<td>Projection curves</td>
+<td>Treasury bond</td>
+<td>20 or 30 years</td>
+<td>Semiannual coupons and principal at maturity</td>
 </tr>
 </tbody>
 </table>
-<p>Discount factors, zero rates and instantaneous forward rates are equivalent representations of a sufficiently regular discount curve, given the appropriate conventions. A sovereign curve and an OIS curve have different economic identities and need not coincide. The choice of curve depends on the instrument, currency, reference index and collateral convention.</p>
-<p><a href="../../18/from-market-quotes-to-interest-rate-curves/">Note 2</a> treats curve construction as an inverse problem.</p>
-<h2 id="4-dynamic-representation-how-might-the-market-evolve">4. Dynamic representation — how might the market evolve?</h2>
-<p>Today's curves describe the current market state; they do not specify a probability law for future curves. Standard bonds and linear swaps can generally be valued from the relevant discounting and projection curves, even though floating-rate payments are stochastic. Nonlinear payoffs, such as options, generally require additional information about the distribution of future rates.</p>
-<table>
-<thead>
-<tr>
-<th></th>
-<th>Risk-neutral dynamics (<span class="arithmatex">\(Q\)</span>)</th>
-<th>Real-world dynamics (<span class="arithmatex">\(P\)</span>)</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Objective</td>
-<td>Arbitrage-consistent valuation</td>
-<td>Estimate future market uncertainty</td>
-</tr>
-<tr>
-<td>Inputs</td>
-<td>Today's curves and traded option quotes</td>
-<td>Historical curves and today's market state</td>
-</tr>
-<tr>
-<td>Output</td>
-<td>Calibrated pricing model</td>
-<td>Conditional distribution of future curves</td>
-</tr>
-</tbody>
-</table>
-<p>Risk-neutral models specify arbitrage-consistent rate dynamics and are fitted to today's curves and, where relevant, to option prices (e.g. caps and swaptions). <a href="../../18/from-market-curves-to-short-rate-models/">Note 3</a> introduces such dynamics and <a href="../../18/from-short-rate-models-to-model-calibration/">Note 4</a> develops their calibration.</p>
-<p>Real-world models estimate how curves evolve under the real-world probability measure, using historical observations and modelling assumptions. <a href="../from-historical-curves-to-real-world-interest-rate-dynamics/">Note 5</a> develops this statistical problem. Market-implied forward rates and option-implied distributions need not equal real-world forecasts.</p>
-<h2 id="5-applications-what-problem-are-we-solving">5. Applications — what problem are we solving?</h2>
+<p>The coupon rate is a contractual parameter, not a market yield. Original maturity and remaining maturity are different: a two-year note issued one year ago has approximately one year left.</p>
+<h2 id="2-valuation">2. Valuation</h2>
+<p>Given a settlement date <span class="arithmatex">\(s\)</span> and appropriate discount factors <span class="arithmatex">\(D(s,T_i)\)</span>, the value of the remaining deterministic cash flows is</p>
+<div class="arithmatex">\[
+P_{\mathrm{dirty}}(s)=\sum_{T_i&gt;s} C_iD(s,T_i).
+\]</div>
+<p>The value above is the <strong>dirty price</strong>: the full settlement amount before fees.</p>
+<p>When a bond changes hands between coupon dates, the buyer receives the entire next coupon, even though part of the coupon period has already elapsed. By convention, the settlement price includes compensation to the seller for that elapsed portion. This is <strong>accrued interest (AI)</strong>.</p>
+<p>For a regular coupon period with coupon payment <span class="arithmatex">\(c\)</span>, previous coupon date <span class="arithmatex">\(T_-\)</span> and next coupon date <span class="arithmatex">\(T_+\)</span>, US Treasury notes and bonds use</p>
+<div class="arithmatex">\[
+AI(s)=c\frac{\operatorname{days}(T_-,s)}{\operatorname{days}(T_-,T_+)}.
+\]</div>
+<p>The <strong>clean price</strong> excludes this mechanical accrual:</p>
+<div class="arithmatex">\[
+P_{\mathrm{clean}}=P_{\mathrm{dirty}}-AI.
+\]</div>
+<p>At an intermediate coupon date, assuming no simultaneous jump in market inputs, both the dirty price and accrued interest drop by the coupon amount. The clean price is therefore continuous across the coupon date. It still depends on remaining maturity: at an unchanged yield, a bond priced away from par generally moves toward face value as maturity approaches (<em>pull to par</em>).</p>
+<h2 id="3-rate-conventions">3. Rate conventions</h2>
+<p>A rate convention specifies a family of discounting formulas. A rate can summarize a price (e.g. yield to maturity) or be implied by a par-valuation condition (e.g. a par swap rate).</p>
+<p>Three choices need to be distinguished:</p>
 <ul>
-<li><strong>Valuation:</strong> use today's curves and, where needed, a risk-neutral model to value contractual cash flows and rate-dependent payoffs.</li>
-<li><strong>Risk measurement:</strong> quantify sensitivities and the uncertainty of future economic value and interest income.</li>
-<li><strong>Hedging:</strong> identify exposures and use instruments to manage them.</li>
+<li><strong>Functional form:</strong> discount basis, simple interest or compounding.</li>
+<li><strong>Day-count basis:</strong> how dates become year fractions (e.g. ACT/360, ACT/365, ACT/ACT).</li>
+<li><strong>Period treatment:</strong> compounding frequency and how fractional periods are handled.</li>
 </ul>
-<p>The two modelling perspectives are complementary. For example, generate future interest rate scenarios under <span class="arithmatex">\(P\)</span> and revalue the portfolio in each scenario using market-consistent pricing (including a <span class="arithmatex">\(Q\)</span> model where necessary). This links real-world uncertainty to valuation and risk management.</p>
+<h3 id="single-cash-flow">Single cash flow</h3>
+<p>For a security with price <span class="arithmatex">\(P\)</span> and a single future cash flow <span class="arithmatex">\(F\)</span>, the implied discount factor is <span class="arithmatex">\(P/F\)</span> and the accumulation factor is its reciprocal, <span class="arithmatex">\(F/P\)</span>.</p>
+<p>For a year fraction <span class="arithmatex">\(t\)</span>, common ways to express a discount factor as a rate are</p>
+<div class="arithmatex">\[
+\begin{aligned}
+\text{Discount basis:}\quad &amp;D(t)=1-dt\\
+\text{Simple interest:}\quad &amp;D(t)=(1+rt)^{-1}\\
+\text{Compounding:}\quad &amp;D(t)=(1+y/m)^{-mt}.
+\end{aligned}
+\]</div>
+<p>Here <span class="arithmatex">\(m\)</span> is the number of compounding periods per year. The same discount factor implies different numerical rates under different conventions.</p>
+<p>The money market is the market for short-term borrowing and lending, typically up to one year. Its instruments often use simple interest or discount-basis quotations. For US Treasury bills, with <span class="arithmatex">\(n\)</span> actual days to maturity:</p>
+<div class="arithmatex">\[
+\begin{aligned}
+d_{\mathrm{bank}}&amp;=\frac{F-P}{F}\frac{360}{n}\\
+r_{\mathrm{MM}}&amp;=\frac{F-P}{P}\frac{360}{n}\\
+y_{\mathrm{BEY}}&amp;=\frac{F-P}{P}\frac{365}{n}.
+\end{aligned}
+\]</div>
+<p>The bank discount rate uses face value; the money-market yield (MMY) and bond-equivalent yield (BEY) use purchase price. Both MMY and BEY here use <strong>simple interest</strong>: their difference is the annualization basis. The BEY formula shown applies to bills with at most half a year remaining on a 365-day year; the official Treasury investment-yield convention uses 366 where applicable and a different formula for longer bills.</p>
+<h3 id="multiple-cash-flows">Multiple cash flows</h3>
+<p>Yield to maturity (YTM) is a single rate that reproduces the observed dirty price under a specified discounting convention:</p>
+<div class="arithmatex">\[
+P_{\mathrm{dirty}}=\sum_i C_iD_y(s,T_i).
+\]</div>
+<p>The yield-implied factors <span class="arithmatex">\(D_y\)</span> need not be the market discount curve used to value each cash flow.</p>
+<p>For a regular semiannual bond, denote by <span class="arithmatex">\(\alpha\)</span> the fraction of a coupon period from settlement to the next unpaid coupon. For Treasuries, use actual days over actual days in the coupon period. Number the remaining cash flows <span class="arithmatex">\(C_1,\ldots,C_N\)</span>, including principal at maturity. Then</p>
+<div class="arithmatex">\[
+P_{\mathrm{dirty}}=
+f_\alpha(y)\sum_{k=1}^{N}\frac{C_k}{(1+y/2)^{k-1}}.
+\]</div>
+<p>Full coupon periods use semiannual compounding. The initial fractional period admits different conventions:</p>
+<table>
+<thead>
+<tr>
+<th>Convention</th>
+<th>Fractional-period factor <span class="arithmatex">\(f_\alpha(y)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fractional compounding (street formula)</td>
+<td><span class="arithmatex">\((1+y/2)^{-\alpha}\)</span></td>
+</tr>
+<tr>
+<td>Official US Treasury convention</td>
+<td><span class="arithmatex">\((1+\alpha y/2)^{-1}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Both agree for a full coupon period and on coupon dates. Fractional compounding satisfies the multiplicative property for a constant yield; simple discounting within the fractional period does not. This makes the treatment of fractional periods an additional convention, not a contractual feature. Market data providers may use fractional compounding even when the official Treasury formula uses simple interest; verify the convention applicable to the quote.</p>
+<p>The effective annual yield corresponding to a nominal semiannual yield <span class="arithmatex">\(y\)</span> is <span class="arithmatex">\((1+y/2)^2-1\)</span>. Current yield, by contrast, divides the annual coupon payment by the clean price and ignores the gain or loss on redemption.</p>
+<p>For a fixed bond, settlement date and convention, dirty price, clean price and YTM are equivalent representations of the same valuation.</p>
+<h2 id="4-quotation">4. Quotation</h2>
+<p>A market quote specifies three things:</p>
+<ul>
+<li><strong>Quantity:</strong> price or yield.</li>
+<li><strong>Direction:</strong> bid (price at which a buyer offers to buy) or ask (price at which a seller offers to sell); yields may be derived from either side.</li>
+<li><strong>Representation:</strong> decimal or fractional notation.</li>
+</ul>
+<p>For US Treasuries:</p>
+<table>
+<thead>
+<tr>
+<th>Market context</th>
+<th>Bills</th>
+<th>Notes and bonds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Competitive auction</td>
+<td>Bank discount rate</td>
+<td>YTM</td>
+</tr>
+<tr>
+<td>Traditional secondary-market quote</td>
+<td>Bank discount rate</td>
+<td>Clean price</td>
+</tr>
+<tr>
+<td>Amount paid</td>
+<td>Purchase price</td>
+<td>Clean price + accrued interest</td>
+</tr>
+</tbody>
+</table>
+<p>A quote of <strong>98-16</strong> means <span class="arithmatex">\(98+16/32=98.50\)</span> per 100 of face value. Finer ticks may be fractions of a 32nd; e.g. <strong>98-166</strong> means <span class="arithmatex">\(98+(16+6/8)/32\)</span>. The fraction is price notation, not a time unit.</p>
+<p>Treasuries trade predominantly over the counter (OTC). A published bid and ask may be representative quotations at a specified time rather than executable, market-wide best prices; they are not executed transaction prices. An asked yield summarizes the price on the ask side.</p>
+<p>Before the auction of a new coupon-bearing Treasury, when-issued trading is quoted in yield because the coupon rate is not yet fixed. After the auction, it can be quoted in price even before issuance.</p>
+<h2 id="5-putting-the-four-layers-together">5. Putting the four layers together</h2>
+<h3 id="example-a-treasury-bill">Example A — Treasury bill</h3>
+<p>Suppose a bill with face value 100 and 90 days remaining is quoted at a bank discount rate of 4%.</p>
+<div class="arithmatex">\[
+P=100\left(1-0.04\frac{90}{360}\right)=99.
+\]</div>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Contract</td>
+<td>One payment of 100 at maturity</td>
+</tr>
+<tr>
+<td>Valuation</td>
+<td>Price 99; implied discount factor 0.99</td>
+</tr>
+<tr>
+<td>Rate convention</td>
+<td>MMY <span class="arithmatex">\(\approx 4.04\%\)</span>; short-bill BEY <span class="arithmatex">\(\approx 4.10\%\)</span> (365-day basis)</td>
+</tr>
+<tr>
+<td>Quotation</td>
+<td>4% bank discount rate</td>
+</tr>
+</tbody>
+</table>
+<p>Same cash flow and valuation, three rate representations.</p>
+<h3 id="example-b-treasury-note">Example B — Treasury note</h3>
+<p>Consider an illustrative fixed-rate note with face value 100, a 4% annual coupon, and 30 days remaining in its final 184-day coupon period. Suppose the clean ask price is quoted as <strong>99-28</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Contract</td>
+<td>Final payment of 102 (principal plus final coupon)</td>
+</tr>
+<tr>
+<td>Quotation</td>
+<td>Clean ask <span class="arithmatex">\(99+28/32=99.875\)</span></td>
+</tr>
+<tr>
+<td>Valuation</td>
+<td>Accrued interest <span class="arithmatex">\(=2(154/184)\approx1.6739\)</span>; dirty ask <span class="arithmatex">\(\approx101.5489\)</span></td>
+</tr>
+<tr>
+<td>Rate convention</td>
+<td>Solve the YTM equation using the dirty ask</td>
+</tr>
+</tbody>
+</table>
+<p>Under fractional compounding, solve</p>
+<div class="arithmatex">\[
+101.548913\approx\frac{102}{(1+y/2)^{30/184}},
+\]</div>
+<p>giving <span class="arithmatex">\(y\approx5.511\%\)</span>. Using the official Treasury simple-interest treatment instead gives <span class="arithmatex">\(y\approx5.449\%\)</span>. The price and cash flows are identical; only the convention differs.</p>
 <h2 id="quality-checks">Quality checks</h2>
 <ul>
-<li>Distinguish administered rates, market observations and model-implied quantities.</li>
-<li>Check that curves match the instrument, currency, index and collateral convention, and reprice the calibration instruments.</li>
-<li>Check that the modelling objective and data match the intended application.</li>
+<li>Identify the actual security, cash-flow schedule and settlement date.</li>
+<li>Decode the quotation correctly (price vs yield, bid vs ask, decimal vs fractional notation).</li>
+<li>Reconcile clean price, accrued interest and dirty price.</li>
+<li>Reproduce the quoted yield under the provider's stated or empirically verified convention.</li>
 </ul>
+<h2 id="why-market-valuations-change">Why market valuations change</h2>
+<p>The Fed sets a target range for the overnight federal funds rate; it does not directly set Treasury yields. Short maturities are strongly influenced by current and expected near-term policy. Longer-maturity zero-coupon yields reflect the expected average path of future short-term rates plus a term premium. See <a href="../../19/the-interest-rate-ecosystem/">Note 0</a> for the broader picture.</p>
 <h2 id="references">References</h2>
 <ul>
-<li><a href="https://www.ecb.europa.eu/ecb-and-you/explainers/html/operational_framework.en.html">ECB — Operational framework</a></li>
-<li><a href="https://www.ecb.europa.eu/stats/financial_markets_and_interest_rates/euro_short-term_rate/html/eurostr_overview.en.html">ECB — Overview of €STR</a></li>
-<li><a href="https://www.newyorkfed.org/markets/reference-rates/sofr">New York Fed — SOFR</a></li>
-<li><a href="https://www.treasurydirect.gov/auctions/">TreasuryDirect — About auctions</a></li>
+<li><a href="https://treasurydirect.gov/marketable-securities/understanding-pricing/">US Treasury — Understanding Pricing and Interest Rates</a></li>
+<li><a href="https://home.treasury.gov/system/files/226/The-XRM-Yield-Curve-Methodology.pdf">US Treasury — The XRM Yield Curve Methodology, Chapter 4</a></li>
+<li><a href="https://www.govinfo.gov/content/pkg/CFR-2025-title31-vol2/xhtml/CFR-2025-title31-vol2-part356.html">31 CFR Part 356, Appendix B — Treasury pricing and interest formulas</a></li>
+<li><a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_bill_rates">US Treasury — Daily Treasury Rates and quotation definitions</a></li>
+<li><a href="https://www.treasurydirect.gov/auctions/">TreasuryDirect — About Auctions</a></li>
+<li><a href="https://www.cmegroup.com/education/courses/introduction-to-treasuries/calculating-us-treasury-pricing">CME Group — Calculating US Treasury Pricing</a></li>
+<li><a href="https://www.wsj.com/market-data/bonds/treasuries">Wall Street Journal — US Treasury Quotes (secondary-market examples)</a></li>
+<li><a href="https://www.federalreserve.gov/boarddocs/supmanual/trading/trad_p4.pdf">Federal Reserve — Trading and Capital-Markets Activities Manual, section 4020.1</a></li>
 <li><a href="https://www.newyorkfed.org/research/data_indicators/term-premia-tabs">New York Fed — Treasury Term Premia</a></li>
 </ul>
 

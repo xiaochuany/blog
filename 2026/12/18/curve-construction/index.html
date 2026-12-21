@@ -12,7 +12,7 @@
       
       
       
-        <link rel="canonical" href="https://xiaochuany.github.io/blog/2026/12/18/from-market-quotes-to-interest-rate-curves/">
+        <link rel="canonical" href="https://xiaochuany.github.io/blog/2026/12/18/curve-construction/">
       
       
         
@@ -28,10 +28,10 @@
       
       
       
-        <link rel="prev" href="../from-market-curves-to-short-rate-models/">
+        <link rel="prev" href="../risk-neutral-dynamics/">
       
       
-        <link rel="next" href="../from-short-rate-models-to-model-calibration/">
+        <link rel="next" href="../risk-neutral-model-calibration/">
       
       
         
@@ -1162,12 +1162,12 @@
 <tbody>
 <tr>
 <td>0</td>
-<td><a href="../../19/the-big-picture/">The interest rate ecosystem</a></td>
+<td><a href="../../19/the-interest-rate-ecosystem/">The interest rate ecosystem</a></td>
 <td>How do economic mechanisms and financial markets connect to valuation and risk?</td>
 </tr>
 <tr>
 <td>1</td>
-<td><a href="../from-contracts-to-market-quotes/">Contracts, valuation and market quotations</a></td>
+<td><a href="../contracts-valuation-and-market-quotations/">Contracts, valuation and market quotations</a></td>
 <td>How do contractual cash flows translate into market prices and rates?</td>
 </tr>
 <tr>
@@ -1177,17 +1177,17 @@
 </tr>
 <tr>
 <td>3</td>
-<td><a href="../from-market-curves-to-short-rate-models/">Risk-neutral dynamics</a></td>
+<td><a href="../risk-neutral-dynamics/">Risk-neutral dynamics</a></td>
 <td>How do we model the evolution of interest rates consistently with no-arbitrage?</td>
 </tr>
 <tr>
 <td>4</td>
-<td><a href="../from-short-rate-models-to-model-calibration/">Risk-neutral model calibration</a></td>
+<td><a href="../risk-neutral-model-calibration/">Risk-neutral model calibration</a></td>
 <td>How do option quotes further constrain rate dynamics?</td>
 </tr>
 <tr>
 <td>5</td>
-<td><a href="../../19/from-historical-curves-to-real-world-interest-rate-dynamics/">Real-world dynamics</a></td>
+<td><a href="../../19/real-world-dynamics/">Real-world dynamics</a></td>
 <td>How do we estimate future rate uncertainty from historical observations?</td>
 </tr>
 <tr>
@@ -1198,7 +1198,7 @@
 </tbody>
 </table>
 </div>
-<p><strong>Curve construction is the inverse of the valuation and quotation mechanism developed in <a href="../from-contracts-to-market-quotes/">Note 1</a>.</strong> Given the relevant curves, we can calculate instrument quotations. The problem is to recover curves that reproduce the quotations observed in the market.</p>
+<p><strong>Curve construction is the inverse of the valuation and quotation mechanism developed in <a href="../contracts-valuation-and-market-quotations/">Note 1</a>.</strong> Given the relevant curves, we can calculate instrument quotations. The problem is to recover curves that reproduce the quotations observed in the market.</p>
 <h2 id="1-observations-and-unknowns">1. Observations and unknowns</h2>
 <p>We know the instruments, their contract specifications and their observed market quotations <span class="arithmatex">\(q_i\)</span>, for <span class="arithmatex">\(i=1,\ldots,n\)</span>.</p>
 <p>The unknowns are today's discounting and, where needed, projection curves. At a fixed observation date <span class="arithmatex">\(t\)</span>, write <span class="arithmatex">\(D(T)\)</span> for the discount factor to a payment <span class="arithmatex">\(T\)</span> years after <span class="arithmatex">\(t\)</span>. For simplicity we use a common valuation and settlement reference date in the equations below; actual instrument-specific settlement conventions must be accounted for.</p>
@@ -1381,7 +1381,7 @@ D_2=\frac{P_2-4D_1}{104}.
 <h2 id="6-what-todays-curves-cannot-tell-us">6. What today's curves cannot tell us</h2>
 <p>Today's curves are sufficient valuation inputs for many instruments, including standard swaps with linear stochastic cash flows. A projected forward rate determines the value of a corresponding linear floating payment under the appropriate valuation convention.</p>
 <p>Nonlinear payoffs, such as options, depend on additional properties of the future rate distribution. Two stochastic models can be consistent with exactly the same initial curves yet produce different option prices.</p>
-<p>Today's curves describe the current market state; they are constraints on a stochastic model, not a law for its evolution. <a href="../from-market-curves-to-short-rate-models/">Note 3</a> introduces such dynamics, and <a href="../from-short-rate-models-to-model-calibration/">Note 4</a> uses additional market information to calibrate them.</p>
+<p>Today's curves describe the current market state; they are constraints on a stochastic model, not a law for its evolution. <a href="../risk-neutral-dynamics/">Note 3</a> introduces such dynamics, and <a href="../risk-neutral-model-calibration/">Note 4</a> uses additional market information to calibrate them.</p>
 <h2 id="quality-checks">Quality checks</h2>
 <ul>
 <li>Recalculate instrument quotations under the correct quotation and settlement conventions; compare with market quotes and bid–ask spreads.</li>
