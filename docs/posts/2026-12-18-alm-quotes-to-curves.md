@@ -97,7 +97,7 @@ More generally, swap quotes at different maturities supply equations relating mu
 
 ### The inverse problem
 
-For each instrument, compare its calculated quote with the observed market quote. In the single-curve case, we seek a curve satisfying
+For each instrument, compare its calculated quote with the observed market quote. Quotes from different instruments may impose conflicting constraints on the same curve, motivating an approximate fit. In the single-curve case, we seek a curve satisfying
 
 $$
 \hat q_i(D)\approx q_i,\qquad i=1,\ldots,n.
