@@ -11,17 +11,7 @@ slug: the-big-picture
 
 <!-- more -->
 
-!!! abstract "Series"
-
-    | | Note | Transformation |
-    |---|---|---|
-    | 0 | [The big picture](2026-12-19-alm-monetary-policy-analytics.md) | Economic mechanisms to financial decisions |
-    | 1 | [From contracts to market quotes](2026-12-18-alm-contracts-to-quotes.md) | Contracts ↔ market quotes |
-    | 2 | [From market quotes to interest-rate curves](2026-12-18-alm-quotes-to-curves.md) | Market quotes → today's curves |
-    | 3 | [From market curves to short-rate models](2026-12-18-alm-short-rate-models.md) | Curves → arbitrage-consistent rate dynamics |
-    | 4 | [From short-rate models to model calibration](2026-12-18-alm-model-calibration.md) | Option quotes → calibrated risk-neutral model |
-    | 5 | [From historical curves to real-world interest rate dynamics](2026-12-19-alm-real-world-rate-dynamics.md) | Historical curves → estimated real-world dynamics |
-    | — | [Companion datasets and demos](2026-12-19-alm-companion-datasets.md) | Public data sources and demo ideas for each note |
+--8<-- "snippets/interest-rate-analytics-series.md"
 
 **Interest rate analytics connects economic mechanisms to financial decisions.** Markets produce prices and rates; quantitative models turn those observations into representations of today's market and its possible future evolution.
 

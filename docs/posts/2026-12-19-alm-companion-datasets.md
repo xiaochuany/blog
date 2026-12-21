@@ -11,17 +11,7 @@ slug: companion-datasets-and-demos
 
 <!-- more -->
 
-!!! abstract "Series"
-
-    | | Note | Main idea |
-    |---|---|---|
-    | 0 | [The big picture](2026-12-19-alm-monetary-policy-analytics.md) | Where rates come from and how they enter valuation and risk |
-    | 1 | [From contracts to market quotes](2026-12-18-alm-contracts-to-quotes.md) | Contract cash flows, valuation, rate conventions, quotation |
-    | 2 | [From market quotes to interest-rate curves](2026-12-18-alm-quotes-to-curves.md) | Curve construction as an inverse problem |
-    | 3 | [From market curves to short-rate models](2026-12-18-alm-short-rate-models.md) | Vasicek, Hull–White, CIR, HJM |
-    | 4 | [From short-rate models to model calibration](2026-12-18-alm-model-calibration.md) | Calibrating the model to option prices |
-    | 5 | [From historical curves to real-world interest rate dynamics](2026-12-19-alm-real-world-rate-dynamics.md) | State variables, dynamics, estimation and validation under P |
-    | — | [Companion datasets and demos](2026-12-19-alm-companion-datasets.md) | Public data sources and demo ideas for each note |
+--8<-- "snippets/interest-rate-analytics-series.md"
 
 **Objective:** a reusable data catalogue for the Interest Rate Analytics series. Each demo should start from an identifiable data object and show the transformation from data to financial or mathematical insight. Use only data whose published terms permit public educational display, including monetized videos, subject to the attribution and reuse conditions below. Generate and explicitly label synthetic teaching data where observed market quotes lack confirmed reuse rights.
 
@@ -100,4 +90,3 @@ slug: companion-datasets-and-demos
 - For SOFR, EFFR or other New York Fed reference-rate data, retain source identifiers and include the full prescribed notice and disclaimer alongside the data, using the [Reference Rates section of its Terms of Use](https://www.newyorkfed.org/privacy/termsofuse.html).
 
 - Avoid official logos and any implication of endorsement.
-
