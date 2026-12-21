@@ -42,7 +42,7 @@
     
     
       
-        <title>Interest rate analytics — From historical curves to real-world interest rate dynamics - Xiaochuan's blog</title>
+        <title>Interest rate analytics — Real-world dynamics - Xiaochuan's blog</title>
       
     
     
@@ -145,7 +145,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Interest rate analytics — From historical curves to real-world interest rate dynamics
+              Interest rate analytics — Real-world dynamics
             
           </span>
         </div>
@@ -990,7 +990,7 @@
         
 
 
-<h1 id="interest-rate-analytics-from-historical-curves-to-real-world-interest-rate-dynamics">Interest rate analytics — From historical curves to real-world interest rate dynamics</h1>
+<h1 id="interest-rate-analytics-real-world-dynamics">Interest rate analytics — Real-world dynamics</h1>
 <!-- more -->
 
 <div class="admonition abstract">
@@ -1000,49 +1000,49 @@
 <tr>
 <th>No.</th>
 <th>Note</th>
-<th>What it covers</th>
+<th>Central question</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>0</td>
-<td><a href="../the-big-picture/">The big picture</a></td>
-<td>Where rates come from; static curves vs. dynamic models</td>
+<td><a href="../the-big-picture/">The interest rate ecosystem</a></td>
+<td>How do economic mechanisms and financial markets connect to valuation and risk?</td>
 </tr>
 <tr>
 <td>1</td>
-<td><a href="../../18/from-contracts-to-market-quotes/">From contracts to market quotes</a></td>
-<td>Cash flows, valuation, rate conventions, quotation</td>
+<td><a href="../../18/from-contracts-to-market-quotes/">Contracts, valuation and market quotations</a></td>
+<td>How do contractual cash flows translate into market prices and rates?</td>
 </tr>
 <tr>
 <td>2</td>
-<td><a href="../../18/from-market-quotes-to-interest-rate-curves/">From market quotes to interest-rate curves</a></td>
-<td>Inverse problem; interpolation and bootstrap</td>
+<td><a href="../../18/from-market-quotes-to-interest-rate-curves/">Curve construction</a></td>
+<td>How do we recover discounting and projection curves from market quotes?</td>
 </tr>
 <tr>
 <td>3</td>
-<td><a href="../../18/from-market-curves-to-short-rate-models/">From market curves to short-rate models</a></td>
-<td>Vasicek, Hull–White, CIR, HJM, jumps and smiles</td>
+<td><a href="../../18/from-market-curves-to-short-rate-models/">Risk-neutral dynamics</a></td>
+<td>How do we model the evolution of interest rates consistently with no-arbitrage?</td>
 </tr>
 <tr>
 <td>4</td>
-<td><a href="../../18/from-short-rate-models-to-model-calibration/">From short-rate models to model calibration</a></td>
-<td>Fitting to caps, floors and swaptions</td>
+<td><a href="../../18/from-short-rate-models-to-model-calibration/">Risk-neutral model calibration</a></td>
+<td>How do option quotes further constrain rate dynamics?</td>
 </tr>
 <tr>
 <td>5</td>
-<td><a href="./">From historical curves to real-world interest rate dynamics</a></td>
-<td>PCA state variables, estimation and validation under P</td>
+<td><a href="./">Real-world dynamics</a></td>
+<td>How do we estimate future rate uncertainty from historical observations?</td>
 </tr>
 <tr>
 <td>—</td>
 <td><a href="../companion-datasets-and-demos/">Companion datasets and demos</a></td>
-<td>Public data sources, reuse terms and demo ideas</td>
+<td>Which datasets can we use to illustrate these methods?</td>
 </tr>
 </tbody>
 </table>
 </div>
-<p><strong>Motivation:</strong> <a href="../the-big-picture/">Note 0 — The big picture</a> distinguishes two modelling branches. Notes 1–4 establish contracts, market quotes and today's curves and develop risk-neutral (Q) dynamics for pricing. This note takes the other branch: real-world (P) dynamics for risk management. Today's curve supports today's valuation but does not determine the distribution of future portfolio values and interest income.</p>
+<p><strong>Motivation:</strong> <a href="../the-big-picture/">Note 0 — The interest rate ecosystem</a> distinguishes two modelling branches. Notes 1–4 establish contracts, market quotes and today's curves and develop risk-neutral (Q) dynamics for pricing. This note takes the other branch: real-world (P) dynamics for risk management. Today's curve supports today's valuation but does not determine the distribution of future portfolio values and interest income.</p>
 <p><strong>Objective:</strong> estimate the conditional joint distribution of future interest rate curves under the real-world measure P, given historical observations and today's market state.</p>
 <div class="arithmatex">\[
 \mathcal L^{\mathbb P}_{\theta}(q_{t+h}\mid\mathcal F_t)
