@@ -57,7 +57,7 @@ Estimate the loading matrix $L$ by PCA and retain three factors in $\mathbf X_t$
 Specify a conditional law for the factors. A baseline joint model is VAR(1):
 
 $$
-\mathbf X_{t+1}=\mathbf c+A\mathbf X_t+\boldsymbol{\varepsilon}_{t+1},\qquad \boldsymbol{\varepsilon}_{t+1}\sim\mathcal N(\mathbf 0,\Sigma).
+\mathbf X_{t+1}=\mathbf c+A\mathbf X_t+\mathbf u_{t+1},\qquad \mathbf u_{t+1}\sim\mathcal N(\mathbf 0,\Sigma).
 $$
 
 PCA scores are contemporaneously uncorrelated in the estimation sample, not necessarily independent. Off-diagonal entries of $A$ capture cross-lag effects; $\Sigma$ captures innovation dependence. Independent factor models impose additional restrictions.
