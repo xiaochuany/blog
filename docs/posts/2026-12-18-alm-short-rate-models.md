@@ -106,13 +106,23 @@ Setting both coefficients to zero gives two deterministic ODEs, with terminal co
 
 With constant parameters, Vasicek and CIR generate particular families of initial curves. Hull–White introduces a time-dependent drift coefficient $\theta(t)$, providing enough flexibility to reproduce a sufficiently regular initial discount curve exactly.
 
-For constant $a>0$ and $\sigma$, the drift coefficient required to reproduce today's instantaneous forward curve $f(0,T)$ is
+For Hull–White with constant $a>0$ and $\sigma$, the affine ODEs from Section 3 reduce to $\partial_s C=aC-1$ and $\partial_s A=\theta(s)C-\frac12\sigma^2 C^2$. The first equation, with $C(T,T)=0$, yields $C(s,T)=(1-e^{-a(T-s)})/a$.
+
+Integrating the second ODE with $A(T,T)=0$ and differentiating $-\log D(0,T)$ with respect to maturity gives
 
 $$
-\theta(t)=
-\frac{\partial f(0,t)}{\partial t}
-+af(0,t)
-+\frac{\sigma^2}{2a}(1-e^{-2at}).
+f(0,T)=r_0e^{-aT}
++\int_0^T\theta(s)e^{-a(T-s)}\,ds
+-\frac{\sigma^2}{2a^2}(1-e^{-aT})^2.
+$$
+
+This is an integral equation for the unknown drift coefficient. Applying the differential operator $\partial_T+a$ to both sides yields
+
+$$
+\theta(T)=
+\frac{\partial f(0,T)}{\partial T}
++af(0,T)
++\frac{\sigma^2}{2a}(1-e^{-2aT}).
 $$
 
 For each choice of $a$ and $\sigma$, the drift coefficient is determined by the initial curve, with $r_0=f(0,0)$. Thus many different dynamics can reproduce the same curve. Option prices provide additional constraints on the remaining parameters.
