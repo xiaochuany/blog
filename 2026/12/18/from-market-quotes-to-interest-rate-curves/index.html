@@ -1295,7 +1295,7 @@ S=\frac{\sum_{j=1}^{m}\delta_j D(T_j)F_j}
 <p>More generally, swap quotes at different maturities supply equations relating multiple forward rates.</p>
 <p><strong>Single- and multi-curve settings.</strong> In a single-curve setting, the discount curve also determines the forward rates, and the numerator telescopes to <span class="arithmatex">\(D(T_0)-D(T_m)\)</span>, where <span class="arithmatex">\(T_0\)</span> is the swap start date. In a multi-curve setting, the forward rates come from a separate projection curve for the reference index.</p>
 <h3 id="the-inverse-problem">The inverse problem</h3>
-<p>For each instrument, compare its calculated quote with the observed market quote. In the single-curve case, we seek a curve satisfying</p>
+<p>For each instrument, compare its calculated quote with the observed market quote. Quotes from different instruments may impose conflicting constraints on the same curve, motivating an approximate fit. In the single-curve case, we seek a curve satisfying</p>
 <div class="arithmatex">\[
 \hat q_i(D)\approx q_i,\qquad i=1,\ldots,n.
 \]</div>
