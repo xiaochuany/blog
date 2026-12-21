@@ -75,21 +75,32 @@ $$
 
 For a Markovian one-factor model, the conditional law of future short rates depends on the current short rate, so the discount curve at each date is a function of $r_t$.
 
-| Model | Drift $\mu(t,r)$ | Volatility $\sigma(t,r)$ | Main feature |
+| Model | Drift $\mu(t,r)$ | Instantaneous variance $\sigma(t,r)^2$ | Main feature |
 |---|---|---|---|
-| Vasicek | $a(b-r)$ | $\sigma$ | Gaussian mean reversion |
-| Hull–White | $\theta(t)-ar$ | $\sigma$ | Gaussian; flexible initial curve |
-| Cox–Ingersoll–Ross (CIR) | $a(b-r)$ | $\sigma\sqrt r$ | Non-negative rates |
+| Vasicek | $a(b-r)$ | $\sigma^2$ | Gaussian mean reversion |
+| Hull–White | $\theta(t)-ar$ | $\sigma^2$ | Gaussian; flexible initial curve |
+| Cox–Ingersoll–Ross (CIR) | $a(b-r)$ | $\sigma^2r$ | Non-negative rates |
 
 In Vasicek and CIR, $a$ controls mean-reversion speed and $b$ the long-run mean. Gaussian models allow negative rates. In CIR, square-root volatility preserves non-negativity for admissible parameters; the Feller condition $2ab\geq\sigma^2$ ensures that a strictly positive initial rate stays strictly positive.
 
-These three models belong to the affine term-structure family: bond prices are exponential-affine in the current short rate,
+### Affine term structure
+
+All three models have affine drift and instantaneous variance: $\mu(t,r)=b_0(t)+b_1(t)r$ and $\sigma(t,r)^2=a_0(t)+a_1(t)r$, with deterministic coefficients.
+
+Seek a bond price of the form
 
 $$
 D(t,T)=\exp\big(A(t,T)-C(t,T)r_t\big),
 $$
 
-with deterministic functions $A$ and $C$ determined by the model parameters. This structure makes curve valuation and many derivative pricing problems analytically tractable.
+with deterministic functions $A$ and $C$. The martingale condition from Section 2 requires the drift of $D(t,T)/B_t$ to vanish. Applying Itô's formula and dividing by its current value gives
+
+$$
+0=\underbrace{\partial_t A-b_0C+\tfrac12a_0C^2}_{\text{constant}}
++\underbrace{\left(-\partial_t C-b_1C+\tfrac12a_1C^2-1\right)}_{\text{linear coefficient}}r_t.
+$$
+
+Setting both coefficients to zero gives two deterministic ODEs, with terminal conditions $A(T,T)=C(T,T)=0$. Solving them and verifying that the discounted candidate is a true martingale establishes the exponential-affine formula for the bond price through Section 2's valuation relation.
 
 ## 4. Consistency with today's curve
 
