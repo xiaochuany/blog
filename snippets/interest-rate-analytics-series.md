@@ -1,11 +1,11 @@
 !!! abstract "Interest rate analytics series"
 
-    | No. | Note | What it covers |
+    | No. | Note | Central question |
     |---|---|---|
-    | 0 | [The big picture](2026-12-19-alm-monetary-policy-analytics.md) | Where rates come from; static curves vs. dynamic models |
-    | 1 | [From contracts to market quotes](2026-12-18-alm-contracts-to-quotes.md) | Cash flows, valuation, rate conventions, quotation |
-    | 2 | [From market quotes to interest-rate curves](2026-12-18-alm-quotes-to-curves.md) | Inverse problem; interpolation and bootstrap |
-    | 3 | [From market curves to short-rate models](2026-12-18-alm-short-rate-models.md) | Vasicek, Hull–White, CIR, HJM, jumps and smiles |
-    | 4 | [From short-rate models to model calibration](2026-12-18-alm-model-calibration.md) | Fitting to caps, floors and swaptions |
-    | 5 | [From historical curves to real-world interest rate dynamics](2026-12-19-alm-real-world-rate-dynamics.md) | PCA state variables, estimation and validation under P |
-    | — | [Companion datasets and demos](2026-12-19-alm-companion-datasets.md) | Public data sources, reuse terms and demo ideas |
+    | 0 | [The interest rate ecosystem](2026-12-19-alm-monetary-policy-analytics.md) | How do economic mechanisms and financial markets connect to valuation and risk? |
+    | 1 | [Contracts, valuation and market quotations](2026-12-18-alm-contracts-to-quotes.md) | How do contractual cash flows translate into market prices and rates? |
+    | 2 | [Curve construction](2026-12-18-alm-quotes-to-curves.md) | How do we recover discounting and projection curves from market quotes? |
+    | 3 | [Risk-neutral dynamics](2026-12-18-alm-short-rate-models.md) | How do we model the evolution of interest rates consistently with no-arbitrage? |
+    | 4 | [Risk-neutral model calibration](2026-12-18-alm-model-calibration.md) | How do option quotes further constrain rate dynamics? |
+    | 5 | [Real-world dynamics](2026-12-19-alm-real-world-rate-dynamics.md) | How do we estimate future rate uncertainty from historical observations? |
+    | — | [Companion datasets and demos](2026-12-19-alm-companion-datasets.md) | Which datasets can we use to illustrate these methods? |

@@ -7,7 +7,7 @@ tags: [interest rate analytics, ALM, interest rates]
 slug: from-market-curves-to-short-rate-models
 ---
 
-# Interest rate analytics — From market curves to short-rate models
+# Interest rate analytics — Risk-neutral dynamics
 
 <!-- more -->
 

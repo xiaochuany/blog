@@ -15,7 +15,7 @@ slug: companion-datasets-and-demos
 
 **Objective:** a reusable data catalogue for the Interest Rate Analytics series. Each demo should start from an identifiable data object and show the transformation from data to financial or mathematical insight. Use only data whose published terms permit public educational display, including monetized videos, subject to the attribution and reuse conditions below. Generate and explicitly label synthetic teaching data where observed market quotes lack confirmed reuse rights.
 
-## Note 0 — The big picture
+## Note 0 — The interest rate ecosystem
 
 **USD: policy, overnight funding and Treasury yields.** Download daily data directly from the original providers: [IORB — Federal Reserve Board Policy Rates](https://www.federalreserve.gov/datadownload/Choose.aspx?rel=PRates) (daily CSV, all observations), [EFFR and SOFR — New York Fed reference rates](https://www.newyorkfed.org/markets/reference-rates), and [10-year Treasury constant-maturity yield — Board H.15](https://www.federalreserve.gov/datadownload/Choose.aspx?rel=H15). Start in August 2021 for the common IORB-era sample; add older SOFR and EFFR history separately. Board data are public domain under its [copyright policy](https://www.federalreserve.gov/disclaimer.htm); cite the Board.
 
@@ -25,13 +25,13 @@ slug: companion-datasets-and-demos
 
 **Demo:** plot policy rates as step functions, overlay realized overnight rates, and plot their spreads in basis points. Contrast the near-term anchor with a longer Treasury yield. Zoom into the September 2019 SOFR spike using SOFR and EFFR (before IORB was introduced). Do not impose the policy corridor as a hard bound.
 
-## Note 1 — From contracts to market quotes
+## Note 1 — Contracts, valuation and market quotations
 
 **US Treasury auction results:** [Fiscal Data — Treasury Securities Auctions Data](https://fiscaldata.treasury.gov/datasets/treasury-securities-auctions-data/). CSV and JSON access; select a bill, a fixed-rate note and a fixed-rate bond. Fields include CUSIP, security type, auction/issue/maturity dates, interest rate, price per amount, auction yield/discount rate and accrued interest. Choose completed auctions with populated values; exclude FRNs and TIPS. The [Fiscal Data licence](https://fiscaldata.treasury.gov/api-documentation/#license-and-authorization) permits copying, adaptation and commercial reuse; credit US Treasury Fiscal Data.
 
 **Demo:** construct coupon schedules and recover a bill discount rate, money-market yield or note YTM from auction prices. Change settlement date or yield interactively to illustrate accrued interest, clean/dirty price and pull to par. These are primary-market auction outcomes, not historical secondary-market quotes. For secondary-market valuation, use a clearly hypothetical price.
 
-## Note 2 — From market quotes to interest-rate curves
+## Note 2 — Curve construction
 
 **Market instruments (synthetic inputs to calibration):**
 
@@ -49,13 +49,13 @@ slug: companion-datasets-and-demos
 
 **Demo:** bootstrap from synthetic OIS quotes; deliberately add noisy/redundant quotes and compare exact fitting, least squares and smoothing. Compare recovery of the original discount curve with the known ground truth. Reconstruct zero/forward/par rates from a published government curve separately. A fit to already-smoothed rates illustrates representation, not independent construction from bond prices.
 
-## Note 3 — From market curves to short-rate models
+## Note 3 — Risk-neutral dynamics
 
 **Starting curve:** use the synthetic overnight discount curve calibrated in Note 2. Alternatively, take a single dated ECB or Federal Reserve government zero-rate snapshot and use it explicitly as an illustrative government-curve model input, not as an observed OIS discount curve. Convert zero rates to discount factors using the source compounding convention.
 
 **Demo:** simulate Vasicek and CIR under stipulated Q parameters; compare their model-implied bond prices and curves. Then use Hull–White with the initial discount curve and demonstrate how its time-dependent drift fits today's term structure. Change volatility/mean reversion to show that many dynamics can be consistent with the same initial curve. Parameters in this demo are illustrative until option calibration in Note 4.
 
-## Note 4 — From short-rate models to model calibration
+## Note 4 — Risk-neutral model calibration
 
 **Synthetic swaption dataset:** use the hypothetical discount curve from Note 2. Choose known Hull–White mean-reversion and volatility parameters, construct a panel of European swaptions across expiries and underlying swap tenors, and generate prices and implied volatilities under consistent exercise, settlement and quotation conventions. Record those assumptions and the random seed if noise is added.
 
@@ -63,7 +63,7 @@ slug: companion-datasets-and-demos
 
 **Demo:** use the synthetic swaption expiries/tenors and prices or vols to calibrate a Hull–White model, report model-versus-synthetic-quote differences, compare price and implied-volatility objectives, and explore sensitivity of the objective to mean reversion and volatility. Test parameter recovery with and without quote noise. This experiment evaluates calibration mechanics, not fit to a live market.
 
-## Note 5 — From historical curves to real-world interest rate dynamics
+## Note 5 — Real-world dynamics
 
 **Primary dataset:** ECB AAA government spot curves. Daily observations since 6 September 2004; select a fixed tenor grid (e.g. 3M, 6M, 1Y, 2Y, 3Y, 5Y, 7Y, 10Y, 15Y, 20Y, 30Y). Verified example series: [3M](https://data.ecb.europa.eu/data/datasets/YC/YC.B.U2.EUR.4F.G_N_A.SV_C_YM.SR_3M), [10Y](https://data.ecb.europa.eu/data/datasets/YC/YC.B.U2.EUR.4F.G_N_A.SV_C_YM.SR_10Y), [30Y](https://data.ecb.europa.eu/data/datasets/YC/YC.B.U2.EUR.4F.G_N_A.SV_C_YM.SR_30Y). Find all remaining series in the YC catalogue.
 

@@ -7,7 +7,7 @@ tags: [interest rate analytics, ALM, interest rates]
 slug: the-big-picture
 ---
 
-# Interest rate analytics — The big picture
+# Interest rate analytics — The interest rate ecosystem
 
 <!-- more -->
 

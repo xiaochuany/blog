@@ -7,7 +7,7 @@ tags: [interest rate analytics, ALM, interest rates]
 slug: from-market-quotes-to-interest-rate-curves
 ---
 
-# Interest rate analytics — From market quotes to interest-rate curves
+# Interest rate analytics — Curve construction
 
 <!-- more -->
 

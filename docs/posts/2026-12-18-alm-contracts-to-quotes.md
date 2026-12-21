@@ -7,7 +7,7 @@ tags: [interest rate analytics, ALM, interest rates]
 slug: from-contracts-to-market-quotes
 ---
 
-# Interest rate analytics — From contracts to market quotes
+# Interest rate analytics — Contracts, valuation and market quotations
 
 <!-- more -->
 

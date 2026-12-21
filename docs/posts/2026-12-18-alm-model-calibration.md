@@ -7,7 +7,7 @@ tags: [interest rate analytics, ALM, interest rates]
 slug: from-short-rate-models-to-model-calibration
 ---
 
-# Interest rate analytics — From short-rate models to model calibration
+# Interest rate analytics — Risk-neutral model calibration
 
 <!-- more -->
 

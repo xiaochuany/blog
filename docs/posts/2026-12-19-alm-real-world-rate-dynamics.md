@@ -7,13 +7,13 @@ tags: [interest rate analytics, ALM, interest rates]
 slug: from-historical-curves-to-real-world-interest-rate-dynamics
 ---
 
-# Interest rate analytics — From historical curves to real-world interest rate dynamics
+# Interest rate analytics — Real-world dynamics
 
 <!-- more -->
 
 --8<-- "snippets/interest-rate-analytics-series.md"
 
-**Motivation:** [Note 0 — The big picture](2026-12-19-alm-monetary-policy-analytics.md) distinguishes two modelling branches. Notes 1–4 establish contracts, market quotes and today's curves and develop risk-neutral (Q) dynamics for pricing. This note takes the other branch: real-world (P) dynamics for risk management. Today's curve supports today's valuation but does not determine the distribution of future portfolio values and interest income.
+**Motivation:** [Note 0 — The interest rate ecosystem](2026-12-19-alm-monetary-policy-analytics.md) distinguishes two modelling branches. Notes 1–4 establish contracts, market quotes and today's curves and develop risk-neutral (Q) dynamics for pricing. This note takes the other branch: real-world (P) dynamics for risk management. Today's curve supports today's valuation but does not determine the distribution of future portfolio values and interest income.
 
 **Objective:** estimate the conditional joint distribution of future interest rate curves under the real-world measure P, given historical observations and today's market state.
 
