@@ -16,9 +16,30 @@ slug: from-market-curves-to-short-rate-models
 
 **A stochastic interest rate model specifies a probability law for the evolution of interest rates.** [Note 2](2026-12-18-alm-quotes-to-curves.md) constructs today's curves from market quotes. Here we introduce risk-neutral dynamics to value instruments whose payoffs depend on future rates.
 
-## 1. Stochastic valuation
+## 1. Choice of modelling object
 
-Consider a single-curve setting. Let $r_t$ be the instantaneous short rate under the relevant discounting convention. The model values a cash flow $X_T$ payable at time $T$ by
+In a single-curve setting, discount factors $D(t,T)$, continuously compounded zero rates $R(t,T)$ and instantaneous forward rates $f(t,T)$ are equivalent representations of the same term structure:
+
+$$
+D(t,T)=e^{-(T-t)R(t,T)}
+=e^{-\int_t^T f(t,u)\,du}.
+$$
+
+The short rate is the instantaneous boundary of the forward curve, $r_t=f(t,t)$. It is a scalar, whereas $f(t,\cdot)$ represents an entire curve.
+
+The discrete-tenor simple forward rate introduced in Note 2 follows from the same discount curve: $1+\delta F(t;T_1,T_2)=D(t,T_1)/D(t,T_2)$, where $\delta$ is the accrual fraction. In a multi-curve setting, index-specific forward rates come from their respective projection curves.
+
+These quantities suggest different choices of modelling object:
+
+| Model family | Quantity modelled directly |
+|---|---|
+| Short-rate models | Short rate $r_t$ |
+| HJM framework | Instantaneous forward curve $f(t,T)$ |
+| Market models | Discrete-tenor forward rates $F(t;T_1,T_2)$ |
+
+## 2. Stochastic valuation
+
+Let $r_t$ be the instantaneous short rate under the relevant discounting convention. The model values a cash flow $X_T$ payable at time $T$ by
 
 $$
 V_t(X_T)=\mathbb E^{\mathbb Q}\!\left[
@@ -32,7 +53,7 @@ Taking $X_T=1$ gives the discount factor $D(t,T)$. A stochastic model is consist
 
 For a call option on a zero-coupon bond maturing at $S>T$, the payoff at expiry $T$ is $(D(T,S)-K)^+$, where $K$ is the strike. Valuation now depends on the joint distribution of the future bond price and the realized stochastic discount factor up to expiry. Different risk-neutral dynamics consistent with today's curve can therefore produce different option prices.
 
-## 2. Short-rate dynamics
+## 3. Short-rate dynamics
 
 A one-factor diffusion model specifies the drift and volatility of the short rate under $\mathbb Q$:
 
@@ -40,7 +61,7 @@ $$
 dr_t=\mu(t,r_t)\,dt+\sigma(t,r_t)\,dW_t^{\mathbb Q}.
 $$
 
-Given the initial state $r_0$ and suitable coefficients, the dynamics determine the law of future short rates and, through the valuation formula above, the discount curve at each future date.
+Given the initial state $r_0$ and suitable coefficients, a Markovian one-factor model determines the law of future short rates. The valuation formula then determines the entire discount curve at each future date as a function of the prevailing short rate.
 
 | Model | Drift $\mu(t,r)$ | Volatility $\sigma(t,r)$ | Main feature |
 |---|---|---|---|
@@ -58,11 +79,11 @@ $$
 
 with deterministic functions $A$ and $B$ determined by the model parameters. This structure makes curve valuation and many derivative pricing problems analytically tractable.
 
-## 3. Consistency with today's curve
+## 4. Consistency with today's curve
 
 With constant parameters, Vasicek and CIR generate particular families of initial curves. Hull–White introduces a time-dependent drift coefficient $\theta(t)$, providing enough flexibility to reproduce a sufficiently regular initial discount curve exactly.
 
-For constant $a>0$ and $\sigma$, let $f(0,T)=-\partial_T\log D(0,T)$ be today's instantaneous forward curve. The required drift coefficient is
+For constant $a>0$ and $\sigma$, the drift coefficient required to reproduce today's instantaneous forward curve $f(0,T)$ is
 
 $$
 \theta(t)=
@@ -73,7 +94,7 @@ $$
 
 For each choice of $a$ and $\sigma$, the drift coefficient is determined by the initial curve, with $r_0=f(0,0)$. Thus many different dynamics can reproduce the same curve. Option prices provide additional constraints on the remaining parameters.
 
-## 4. Beyond one-factor short-rate models
+## 5. Beyond one-factor short-rate models
 
 The choice of state variables and dynamics determines the range of curve movements and rate distributions that a model can represent.
 
@@ -91,7 +112,7 @@ df(t,T)=s(t,T)\left(\int_t^T s(t,u)\,du\right)dt
 +s(t,T)\,dW_t^{\mathbb Q}.
 $$
 
-The initial curve is given, and no-arbitrage determines the drift from the chosen volatility structure $s(t,T)$. Short-rate models induce particular forward-curve dynamics within this framework, with $r_t=f(t,t)$.
+The initial curve is given, and no-arbitrage determines the drift from the chosen volatility structure $s(t,T)$. Short-rate models induce particular forward-curve dynamics within this framework.
 
 ## Quality checks
 
