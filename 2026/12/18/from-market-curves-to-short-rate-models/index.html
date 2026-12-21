@@ -338,6 +338,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="3. Short-rate dynamics">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#affine-term-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Affine term structure
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -794,6 +811,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="3. Short-rate dynamics">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#affine-term-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Affine term structure
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1060,7 +1094,7 @@ dr_t=\mu(t,r_t)\,dt+\sigma(t,r_t)\,dW_t^{\mathbb Q}.
 <tr>
 <th>Model</th>
 <th>Drift <span class="arithmatex">\(\mu(t,r)\)</span></th>
-<th>Volatility <span class="arithmatex">\(\sigma(t,r)\)</span></th>
+<th>Instantaneous variance <span class="arithmatex">\(\sigma(t,r)^2\)</span></th>
 <th>Main feature</th>
 </tr>
 </thead>
@@ -1068,29 +1102,36 @@ dr_t=\mu(t,r_t)\,dt+\sigma(t,r_t)\,dW_t^{\mathbb Q}.
 <tr>
 <td>Vasicek</td>
 <td><span class="arithmatex">\(a(b-r)\)</span></td>
-<td><span class="arithmatex">\(\sigma\)</span></td>
+<td><span class="arithmatex">\(\sigma^2\)</span></td>
 <td>Gaussian mean reversion</td>
 </tr>
 <tr>
 <td>Hull–White</td>
 <td><span class="arithmatex">\(\theta(t)-ar\)</span></td>
-<td><span class="arithmatex">\(\sigma\)</span></td>
+<td><span class="arithmatex">\(\sigma^2\)</span></td>
 <td>Gaussian; flexible initial curve</td>
 </tr>
 <tr>
 <td>Cox–Ingersoll–Ross (CIR)</td>
 <td><span class="arithmatex">\(a(b-r)\)</span></td>
-<td><span class="arithmatex">\(\sigma\sqrt r\)</span></td>
+<td><span class="arithmatex">\(\sigma^2r\)</span></td>
 <td>Non-negative rates</td>
 </tr>
 </tbody>
 </table>
 <p>In Vasicek and CIR, <span class="arithmatex">\(a\)</span> controls mean-reversion speed and <span class="arithmatex">\(b\)</span> the long-run mean. Gaussian models allow negative rates. In CIR, square-root volatility preserves non-negativity for admissible parameters; the Feller condition <span class="arithmatex">\(2ab\geq\sigma^2\)</span> ensures that a strictly positive initial rate stays strictly positive.</p>
-<p>These three models belong to the affine term-structure family: bond prices are exponential-affine in the current short rate,</p>
+<h3 id="affine-term-structure">Affine term structure</h3>
+<p>All three models have affine drift and instantaneous variance: <span class="arithmatex">\(\mu(t,r)=b_0(t)+b_1(t)r\)</span> and <span class="arithmatex">\(\sigma(t,r)^2=a_0(t)+a_1(t)r\)</span>, with deterministic coefficients.</p>
+<p>Seek a bond price of the form</p>
 <div class="arithmatex">\[
 D(t,T)=\exp\big(A(t,T)-C(t,T)r_t\big),
 \]</div>
-<p>with deterministic functions <span class="arithmatex">\(A\)</span> and <span class="arithmatex">\(C\)</span> determined by the model parameters. This structure makes curve valuation and many derivative pricing problems analytically tractable.</p>
+<p>with deterministic functions <span class="arithmatex">\(A\)</span> and <span class="arithmatex">\(C\)</span>. The martingale condition from Section 2 requires the drift of <span class="arithmatex">\(D(t,T)/B_t\)</span> to vanish. Applying Itô's formula and dividing by its current value gives</p>
+<div class="arithmatex">\[
+0=\underbrace{\partial_t A-b_0C+\tfrac12a_0C^2}_{\text{constant}}
++\underbrace{\left(-\partial_t C-b_1C+\tfrac12a_1C^2-1\right)}_{\text{linear coefficient}}r_t.
+\]</div>
+<p>Setting both coefficients to zero gives two deterministic ODEs, with terminal conditions <span class="arithmatex">\(A(T,T)=C(T,T)=0\)</span>. Solving them and verifying that the discounted candidate is a true martingale establishes the exponential-affine formula for the bond price through Section 2's valuation relation.</p>
 <h2 id="4-consistency-with-todays-curve">4. Consistency with today's curve</h2>
 <p>With constant parameters, Vasicek and CIR generate particular families of initial curves. Hull–White introduces a time-dependent drift coefficient <span class="arithmatex">\(\theta(t)\)</span>, providing enough flexibility to reproduce a sufficiently regular initial discount curve exactly.</p>
 <p>For constant <span class="arithmatex">\(a&gt;0\)</span> and <span class="arithmatex">\(\sigma\)</span>, the drift coefficient required to reproduce today's instantaneous forward curve <span class="arithmatex">\(f(0,T)\)</span> is</p>
