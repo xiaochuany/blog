@@ -342,10 +342,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#floating-cash-flows" class="md-nav__link">
+  <a href="#floating-cash-flows-and-projection-curves" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Floating cash flows
+        Floating cash flows and projection curves
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#interest-rate-swaps" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Interest rate swaps
       </span>
     </span>
   </a>
@@ -887,10 +898,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#floating-cash-flows" class="md-nav__link">
+  <a href="#floating-cash-flows-and-projection-curves" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Floating cash flows
+        Floating cash flows and projection curves
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#interest-rate-swaps" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Interest rate swaps
       </span>
     </span>
   </a>
@@ -1102,7 +1124,7 @@
                           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 20a8 8 0 0 0 8-8 8 8 0 0 0-8-8 8 8 0 0 0-8 8 8 8 0 0 0 8 8m0-18a10 10 0 0 1 10 10 10 10 0 0 1-10 10C6.47 22 2 17.5 2 12A10 10 0 0 1 12 2m.5 5v5.25l4.5 2.67-.75 1.23L11 13V7z"/></svg>
                           <span class="md-ellipsis">
                             
-                              6 min read
+                              7 min read
                             
                           </span>
                         </div>
@@ -1219,9 +1241,53 @@
 <div class="arithmatex">\[
 V=\sum_j C_jD(T_j).
 \]</div>
-<p>For a zero-coupon security with a single payment <span class="arithmatex">\(F\)</span>, this reduces to <span class="arithmatex">\(V=FD(T)\)</span>.</p>
+<p>For a zero-coupon security with a single payment <span class="arithmatex">\(F\)</span>, this reduces to <span class="arithmatex">\(V=FD(T)\)</span>. For example, a payment of 100 in one year quoted at a price of 95 directly determines <span class="arithmatex">\(D(1)=0.95\)</span>.</p>
 <p>The calculated quotation, denoted by <span class="arithmatex">\(\hat q_i(D)\)</span> for instrument <span class="arithmatex">\(i\)</span>, might be a dirty price, a clean price after subtracting accrued interest, or a yield to maturity obtained using the appropriate rate convention.</p>
-<h3 id="floating-cash-flows">Floating cash flows</h3>
+<h3 id="floating-cash-flows-and-projection-curves">Floating cash flows and projection curves</h3>
+<p>A floating interest payment references a rate index, such as 3-month EURIBOR, whose future fixing is not yet known. For a given index and tenor, a <strong>projection curve</strong> assigns forward rates to future accrual periods. These are rates used for valuation, not necessarily forecasts of future fixings.</p>
+<p>The forward rate <span class="arithmatex">\(F\)</span> for a period <span class="arithmatex">\([T_1,T_2]\)</span> is the fair fixed rate for exchanging its floating interest payment against a fixed interest payment. If both payments occur at <span class="arithmatex">\(T_2\)</span>, a contract receiving floating and paying a fixed rate <span class="arithmatex">\(K\)</span>, with notional <span class="arithmatex">\(N\)</span> and accrual fraction <span class="arithmatex">\(\delta\)</span>, has value</p>
+<div class="arithmatex">\[
+V=N\delta D(T_2)(F-K).
+\]</div>
+<p>A quoted par rate <span class="arithmatex">\(K\)</span> makes <span class="arithmatex">\(V=0\)</span>; therefore <span class="arithmatex">\(F=K\)</span>. Just as a zero-coupon bond price directly constrains a discount factor, a forward rate contract directly constrains a forward rate under these payment conventions.</p>
+<p>For example, consider illustrative 3-month EURIBOR rates:</p>
+<table>
+<thead>
+<tr>
+<th>Accrual period</th>
+<th style="text-align: right;">Rate</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–3 months</td>
+<td style="text-align: right;">3.00%</td>
+<td>Known initial fixing</td>
+</tr>
+<tr>
+<td>3–6 months</td>
+<td style="text-align: right;">3.20%</td>
+<td>Forward rate contract quote</td>
+</tr>
+<tr>
+<td>6–9 months</td>
+<td style="text-align: right;">3.40%</td>
+<td>Forward rate contract quote</td>
+</tr>
+</tbody>
+</table>
+<p>We assume quarter-year accrual fractions, a known initial fixing and end-of-period settlement for the forward contracts. Actual FRA (forward rate agreement) settlement conventions must be accounted for; futures quotes may also require a convexity adjustment.</p>
+<p>The forward rates can be represented by a <strong>pseudo-discount curve</strong> <span class="arithmatex">\(\widetilde D\)</span>. For successive accrual periods with forward rates <span class="arithmatex">\(F_j\)</span> and fractions <span class="arithmatex">\(\delta_j\)</span>, normalize <span class="arithmatex">\(\widetilde D(0)=1\)</span> and define</p>
+<div class="arithmatex">\[
+\widetilde D(T_j)=\frac{\widetilde D(T_{j-1})}{1+\delta_jF_j}.
+\]</div>
+<p>In this example, the corresponding pseudo-discount factors at 3, 6 and 9 months are approximately 0.99256, 0.98468 and 0.97638. Conversely,</p>
+<div class="arithmatex">\[
+F_j=\frac{\widetilde D(T_{j-1})/\widetilde D(T_j)-1}{\delta_j}.
+\]</div>
+<p>These factors merely encode the index-specific forward rates. Unlike actual discount factors <span class="arithmatex">\(D(T_j)\)</span>, they do not in general represent the present value of a unit future payment.</p>
+<h3 id="interest-rate-swaps">Interest rate swaps</h3>
 <p>A standard interest rate swap exchanges fixed and floating interest payments. The <strong>par swap rate</strong> is the fixed rate that makes the present values of its two legs equal.</p>
 <p>For a swap with aligned fixed and floating payment dates <span class="arithmatex">\(T_1,\ldots,T_m\)</span>, matching accrual fractions <span class="arithmatex">\(\delta_j\)</span> and no payment lag, let <span class="arithmatex">\(F_j\)</span> be the projected floating rate for the period ending at <span class="arithmatex">\(T_j\)</span>. The par rate is</p>
 <div class="arithmatex">\[
@@ -1236,12 +1302,7 @@ F_j=\frac{D(T_{j-1})/D(T_j)-1}{\delta_j}.
 <div class="arithmatex">\[
 S=\frac{1-D(T_m)}{\sum_{j=1}^{m}\delta_j D(T_j)}.
 \]</div>
-<p>In a multi-curve setting, the projected rates come from a separate curve for the relevant reference index. A convenient representation is a projection pseudo-discount curve <span class="arithmatex">\(\widetilde D\)</span>, such that</p>
-<div class="arithmatex">\[
-F_j=\frac{\widetilde D(T_{j-1})/\widetilde D(T_j)-1}{\delta_j}.
-\]</div>
-<p>The pseudo-discount factors encode the forward rates; they are not the factors used to discount payments. These forwards are used for valuation, not necessarily as forecasts of realized future rates. The swap rate depends on both <span class="arithmatex">\(D\)</span> and <span class="arithmatex">\(\widetilde D\)</span>.</p>
-<p>An FRA quote similarly constrains a forward rate; a futures quote may require a convexity adjustment.</p>
+<p>In a multi-curve setting, the projected rates <span class="arithmatex">\(F_j\)</span> come from a separate projection curve for the relevant reference index, represented for example by <span class="arithmatex">\(\widetilde D\)</span>. The swap rate then depends on both the discount curve <span class="arithmatex">\(D\)</span> and the projection curve. Inverting swap quotations thus constrains a collection of forward rates, rather than a single forward rate.</p>
 <h3 id="the-inverse-problem">The inverse problem</h3>
 <p>For each instrument, compare its calculated quote with the observed market quote. In the single-curve case, we seek a curve satisfying</p>
 <div class="arithmatex">\[
