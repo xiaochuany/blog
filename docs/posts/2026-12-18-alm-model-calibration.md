@@ -14,73 +14,76 @@ slug: from-short-rate-models-to-model-calibration
 --8<-- "snippets/interest-rate-analytics-series.md"
 
 
-**Model calibration is the same inverse problem, now in model space:** identify the market quotes and the model parameters we want, parametrize the model-implied quotes, choose a fit objective, then solve. The framework has four decisions — unchanged from the curve-construction note; only the unknown changes from a curve to a model.
+**Today's curves constrain risk-neutral dynamics; option prices provide additional information about the distribution of future rates.** Calibrating these dynamics is an inverse problem, following the framework of [Note 2](2026-12-18-alm-quotes-to-curves.md) and using the stochastic valuation developed in [Note 3](2026-12-18-alm-short-rate-models.md).
 
-## The four decisions
+## 1. Market observations
 
-| Decision | Question | Examples |
+| Instrument | Contract | Main quote dimensions |
 |---|---|---|
-| **1. Identification** | What do we observe, and which model parameters do we want? | Initial curve or option prices; $\sigma$ in Hull–White, $a,b,\sigma$ in CIR, $\sigma(t,T)$ in HJM |
-| **2. Parametrization** | How do the unknown parameters generate observable quantities? | Model pricing formulas for bonds, caps/floors, swaptions; $\theta(t)$ fixed by today's curve |
-| **3. Objective** | What constitutes a good fit? | Exact repricing of liquid swaptions; weighted least squares on implied volatilities |
-| **4. Solver** | How do we find the optimal parameters? | One-dimensional root finding for $\sigma$; multivariable optimization for $\sigma(t)$ |
+| Cap / floor | Series of options on floating-rate fixings | Maturity, strike, reference index |
+| Swaption | Option to enter an interest rate swap | Option expiry, underlying swap tenor, strike |
+| Bond option | Option to buy or sell a bond | Option expiry, underlying bond, strike |
 
-## 1. Identification
+Interest rate options are often quoted in implied volatility rather than price, using a specified reference pricing formula (e.g. Black, shifted Black or Bachelier). A collection of quotes across expiries, tenors and strikes describes the market's implied volatility surface.
 
-Calibration is layered. Today's curve is an input, fixed by the curve-construction procedure: it pins the drift parameters, in particular $\theta(t)$ in Hull–White. What remains are the volatility parameters, pinned by instruments whose prices depend on volatility: caps and floors, swaptions, and to a lesser extent bond options.
+## 2. Unknown model parameters
 
-The same model therefore answers two different questions: "what does today's curve imply about the drift?" (a curve-fitting problem) and "what do option prices imply about volatility?" (a model-calibration problem). They are not the same inverse problem. Formally, the observable quotes are the market vector $q^{\mathrm{mkt}}$ (bond prices and option prices), and the model parameters are the vector $\theta$ once the drift parameters are fixed.
+A model must reconcile its dynamics with today's curves. In Hull–White, Note 3 derived the drift coefficient $\theta(t)$ from the initial forward curve for any choice of mean-reversion speed $a$ and volatility $\sigma$. The remaining parameter vector is $\eta=(a,\sigma)$; the drift is recalculated whenever these parameters change.
 
-## 2. Parametrization
+Other model families have different free parameters: for example, HJM requires a specification of the forward-curve volatility structure. Where the model has insufficient flexibility to reproduce the initial curves exactly, curve and option quotes may instead enter a joint fitting problem.
 
-The unknown parameters are mapped to observable quotes through the model pricing formulas of the short-rate-models note: for Hull–White, caps and floors are closed-form functions of $\theta(t)$ and $\sigma$; for CIR, of $a$, $b$ and $\sigma$; for HJM, of the volatility surface $\sigma(t,T)$.
+## 3. From model dynamics to market quotations
 
-Concretely, the pricing map $\mathcal{P}(\theta)$ collects the model-implied bond prices and option prices,
+The model and today's curves determine the value of an option through risk-neutral valuation. To compare it with a market implied volatility quote, express the calculated option price in the same quotation convention.
 
-$$
-\begin{aligned}
-\mathcal{P}(\theta)&=\bigl(P^{\mathrm{model}}(0,T;\theta),\;V^{\mathrm{model}}_j(0;\theta)\bigr),\\
-P^{\mathrm{model}}(0,T;\theta)&=\mathbb{E}^{\mathbb{Q}}\left[\exp\left(-\int_0^T r_s\,ds\right)\right],\\
-V^{\mathrm{model}}_j(0;\theta)&=\mathbb{E}^{\mathbb{Q}}\left[\exp\left(-\int_0^{T_j} r_s\,ds\right)\,\Phi_j(r)\right],
-\end{aligned}
-$$
+```mermaid
+graph LR
+    A["Model parameters"] --> B["Risk-neutral dynamics"]
+    B --> C["Option prices"]
+    C --> D["Implied volatility quotes"]
+```
 
-where $\Phi_j$ is the option payoff. For Hull–White (with $\theta(t)$ in the SDE notation, distinct from the parameter vector), the time-dependent drift is fixed by today's curve through the forward-rate condition
+For example, the calculated normal implied volatility of a swaption is the volatility input to the Bachelier formula that reproduces the model's swaption price, using the same expiry, strike, forward swap rate, annuity and other conventions as the market quote.
 
-$$
-\theta(t)=\frac{\partial f(0,t)}{\partial t}+a\,f(0,t)+\frac{\sigma^2}{2a}\left(1-e^{-2at}\right),
-$$
+The implied volatility is therefore a representation of an instrument price; the short-rate volatility $\sigma$ is a coefficient of the model dynamics.
 
-so the model implied by the curve is fully determined once $\sigma$ is given. The model family matters because it decides what can be matched exactly:
+## 4. Calibration
 
-- Hull–White fits the initial curve exactly (through $\theta(t)$) but has a single constant $\sigma$ — it cannot fit a volatility surface;
-- Vasicek and CIR have no time-dependent drift, so they cannot fit the initial curve at all unless parameters are time-dependent;
-- HJM is general enough to fit both, at the cost of a much larger parameter space.
+Once the model quotation $\hat q_i(\eta)$ can be calculated for each observed quote $q_i$, use the calibration framework of Note 2: exact repricing where possible, or weighted fitting when constraints conflict. Price errors and implied-volatility errors generally lead to different objectives; weights can account for bid–ask spreads, liquidity and option price sensitivity to implied volatility (vega).
 
-## 3. Objective
+### Example — Hull–White
 
-Prices or implied volatilities? Implied volatility is the market convention for caps/floors and swaptions, and it is more stable and more comparable across instruments than raw prices. Writing the market quote vector $q^{\mathrm{mkt}}$ in implied-volatility terms (the vector of market implied vols), the objective is the weighted least squares of the curve-construction note:
+Consider two at-the-money-forward European call options on zero-coupon bonds in a single-curve setting. Both options expire at $T=1$ year; their underlying bonds mature at different dates $S>T$.
+
+From the affine bond-pricing formula in Note 3, the forward bond price $D(s,S)/D(s,T)$ has deterministic relative diffusion coefficient $\sigma[C(s,T)-C(s,S)]$ under the $T$-forward measure (using the bond maturing at $T$ as numeraire). Its root mean square over $[0,T]$ is the annualized Black implied volatility:
 
 $$
-\text{Exact:}\quad \mathcal{P}(\hat\theta)=q^{\mathrm{mkt}},\qquad \text{Fitting:}\quad \hat\theta=\arg\min_\theta \bigl\{\|\mathcal{P}(\theta)-q^{\mathrm{mkt}}\|_W^2+\lambda R(\theta)\bigr\},
+\hat q(T,S;a,\sigma)=
+\sigma\,C(T,S)
+\sqrt{\frac{1-e^{-2aT}}{2aT}},
+\qquad C(T,S)=\frac{1-e^{-a(S-T)}}{a}.
 $$
 
-with $\mathcal{P}(\theta)$ the model-implied quotes and weights $W$ reflecting liquidity and bid–ask spreads. The same formula, in different coordinates: curve construction parametrizes $\mathcal{P}$ directly in curve points, model calibration parametrizes it through the model dynamics.
+Suppose we observe the following synthetic quotations:
 
-## 4. Solver
+| Option expiry $T$ | Bond maturity $S$ | Black implied volatility (annualized) |
+|---|---|---:|
+| 1 year | 2 years | 0.9060% |
+| 1 year | 6 years | 3.7459% |
 
-Once the curve is fixed, the remaining calibration is usually low-dimensional: a scalar $\sigma$ for Hull–White, the vector $(a,b,\sigma)$ for CIR. The solver is the one in the curve-construction note: a multivariate root finding for the exact case, least squares for the approximate case. HJM and extended models require bootstrapping or joint optimization over many maturities. Sensitivity of the calibrated parameters to the quotes is the inverse Jacobian $\partial\theta/\partial q^{\mathrm{mkt}}=J^{-1}$ ($J=\partial\mathcal{P}/\partial\theta$ at the solution), as in curve construction; that is what hedging uses.
+One quote provides a single constraint on $(a,\sigma)$. Taking the longer-maturity quote divided by the shorter-maturity quote eliminates $\sigma$: the ratio is $1+e^{-a}+\cdots+e^{-4a}$ (time measured in years), strictly decreasing in $a>0$. The level then determines $\sigma$. The recovered parameters are approximately $a=0.10$ and $\sigma=0.01$, with $\theta(t)$ determined by today's curve.
+
+This example illustrates **identifiability**: instruments with different rate sensitivities provide independent information. Practical calibration of caps and swaptions uses a broader set of expiries, tenors and strikes. A finite-dimensional model generally cannot match all observed quotes exactly.
 
 ## Quality checks
 
-- Reprice the instruments used in calibration against their quotes and bid–ask spreads.
-- Check the fit on instruments not used in calibration (out-of-sample).
-- Check stability: small quote changes should not produce large parameter changes.
-- Check economic consistency: non-negative rates where the model requires it (Feller condition for CIR).
+- Reprice the initial curves and option calibration instruments under their correct conventions.
+- Check the fit relative to bid–ask spreads, including on liquid instruments outside the calibration set.
+- Check the rank and conditioning of the calibration Jacobian and the stability of parameters and hedging sensitivities under quote perturbations.
+- Check admissibility and whether the model can represent the option-price patterns relevant to its intended use.
 
-**Memory rule:** identification → parametrization → objective → solver, applied to model parameters rather than curve points. Today's curve pins the drift; option prices pin the volatility.
+The resulting parameters describe risk-neutral dynamics. [Note 5](2026-12-19-alm-real-world-rate-dynamics.md) considers estimation of real-world dynamics from historical curves.
 
 ## References
 
-- [QuantLib Guide — Curve bootstrapping](https://www.quantlibguide.com/Curve%20bootstrapping.html)
-- [Brigo & Mercurio, Interest Rate Models — Theory and Practice](https://doi.org/10.1007/978-3-540-34604-3)
+- Brigo & Mercurio, [*Interest Rate Models — Theory and Practice*](https://doi.org/10.1007/978-3-540-34604-3).
