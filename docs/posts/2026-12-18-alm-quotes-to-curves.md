@@ -49,39 +49,34 @@ The calculated quotation, denoted by $\hat q_i(D)$ for instrument $i$, might be 
 
 ### Floating cash flows and projection curves
 
-A floating interest payment references a rate index, such as 3-month EURIBOR, whose future fixing is not yet known. For a given index and tenor, a **projection curve** assigns forward rates to future accrual periods. These are rates used for valuation, not necessarily forecasts of future fixings.
+**Forward rates.** A forward rate $F(t;T_1,T_2)$ is the annualized simple interest rate used at time $t$ to project a floating payment accruing from $T_1$ to $T_2$. For a fixed observation date, index and tenor, it is a function of $T_1$: the **projection curve**.
 
-The forward rate $F$ for a period $[T_1,T_2]$ is the fair fixed rate for exchanging its floating interest payment against a fixed interest payment. If both payments occur at $T_2$, a contract receiving floating and paying a fixed rate $K$, with notional $N$ and accrual fraction $\delta$, has value
+**Direct observation.** A forward rate contract receiving floating and paying fixed interest at rate $K$, both at $T_2$, with notional $N$ and accrual fraction $\delta$, has value
 
 $$
 V=N\delta D(T_2)(F-K).
 $$
 
-A quoted par rate $K$ makes $V=0$; therefore $F=K$. Just as a zero-coupon bond price directly constrains a discount factor, a forward rate contract directly constrains a forward rate under these payment conventions.
+The market-quoted par rate therefore directly determines the forward rate.
 
-For example, consider illustrative 3-month EURIBOR rates:
+Illustrative 3-month EURIBOR rates:
 
 | Accrual period | Rate | Source |
 |---|---:|---|
-| 0–3 months | 3.00% | Known initial fixing |
-| 3–6 months | 3.20% | Forward rate contract quote |
-| 6–9 months | 3.40% | Forward rate contract quote |
+| 0–3 months | 3.00% | Known fixing |
+| 3–6 months | 3.20% | Forward contract quote |
+| 6–9 months | 3.40% | Forward contract quote |
 
-We assume quarter-year accrual fractions, a known initial fixing and end-of-period settlement for the forward contracts. Actual FRA (forward rate agreement) settlement conventions must be accounted for; futures quotes may also require a convexity adjustment.
+Each forward contract quote identifies one curve point directly, whereas a coupon bond price combines cash flows at several dates. Interpolation determines the curve between observed points. Actual FRA (forward rate agreement) settlement conventions must be accounted for; futures quotes may require a convexity adjustment.
 
-The forward rates can be represented by a **pseudo-discount curve** $\widetilde D$. For successive accrual periods with forward rates $F_j$ and fractions $\delta_j$, normalize $\widetilde D(0)=1$ and define
-
-$$
-\widetilde D(T_j)=\frac{\widetilde D(T_{j-1})}{1+\delta_jF_j}.
-$$
-
-In this example, the corresponding pseudo-discount factors at 3, 6 and 9 months are approximately 0.99256, 0.98468 and 0.97638. Conversely,
+**Pseudo-discount representation.** Forward rates can equivalently be represented by a pseudo-discount curve:
 
 $$
-F_j=\frac{\widetilde D(T_{j-1})/\widetilde D(T_j)-1}{\delta_j}.
+\frac{\widetilde D(T_{j-1})}{\widetilde D(T_j)}
+=1+\delta_jF_j.
 $$
 
-These factors merely encode the index-specific forward rates. Unlike actual discount factors $D(T_j)$, they do not in general represent the present value of a unit future payment.
+Starting with $\widetilde D(0)=1$, the pseudo-discount factors are obtained recursively from consecutive forward rates $F_j$ and accrual fractions $\delta_j$. Their purpose is to encode the index-specific projection curve.
 
 ### Interest rate swaps
 
