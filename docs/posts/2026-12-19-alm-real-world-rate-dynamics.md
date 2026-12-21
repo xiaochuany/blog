@@ -94,6 +94,8 @@ $$
 \boxed{\mu^{\mathbb Q}(t,r_t)=\mu^{\mathbb P}(t,r_t)-\sigma(t,r_t)\lambda_t.}
 $$
 
+The market price of risk $\lambda_t$ is the expected excess return per unit of Brownian risk exposure, since a traded asset without intermediate payouts, with real-world return drift $\mu_S$ and exposure $\sigma_S$ to this factor, satisfies $\mu_S-r_t=\sigma_S\lambda_t$.
+
 The diffusion coefficient is unchanged, while the drift changes. Historical data inform the $\mathbb P$ dynamics; market prices constrain $\mathbb Q$ dynamics. Knowing one law alone generally does not identify the other: a specification of risk premia is also needed. The PCA–VAR example above is a standalone $\mathbb P$ model; it does not have to be embedded in the same model family as the $\mathbb Q$ pricing model.
 
 ## From rate scenarios to risk measures
