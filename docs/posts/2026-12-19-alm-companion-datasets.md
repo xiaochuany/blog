@@ -15,7 +15,7 @@ slug: companion-datasets-and-demos
 
 **Objective:** a reusable data catalogue for the Interest Rate Analytics series. Each demo should start from an identifiable data object and show the transformation from data to financial or mathematical insight. Use only data whose published terms permit public educational display, including monetized videos, subject to the attribution and reuse conditions below. Generate and explicitly label synthetic teaching data where observed market quotes lack confirmed reuse rights.
 
-## Note 0 — The interest rate ecosystem
+## Note 0 — The big picture
 
 **USD: policy, overnight funding and Treasury yields.** Download daily data directly from the original providers: [IORB — Federal Reserve Board Policy Rates](https://www.federalreserve.gov/datadownload/Choose.aspx?rel=PRates) (daily CSV, all observations), [EFFR and SOFR — New York Fed reference rates](https://www.newyorkfed.org/markets/reference-rates), and [10-year Treasury constant-maturity yield — Board H.15](https://www.federalreserve.gov/datadownload/Choose.aspx?rel=H15). Start in August 2021 for the common IORB-era sample; add older SOFR and EFFR history separately. Board data are public domain under its [copyright policy](https://www.federalreserve.gov/disclaimer.htm); cite the Board.
 

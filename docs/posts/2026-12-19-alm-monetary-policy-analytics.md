@@ -4,10 +4,10 @@ date:
 authors: [xy]
 categories: [Quant methods]
 tags: [interest rate analytics, ALM, interest rates]
-slug: the-interest-rate-ecosystem
+slug: the-big-picture
 ---
 
-# Interest rate analytics — The interest rate ecosystem
+# Interest rate analytics — The big picture
 
 <!-- more -->
 
