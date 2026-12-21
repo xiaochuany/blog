@@ -377,6 +377,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="5. Beyond one-factor short-rate models">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#forward-curve-dynamics" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Forward-curve dynamics
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -850,6 +867,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="5. Beyond one-factor short-rate models">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#forward-curve-dynamics" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Forward-curve dynamics
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -958,7 +992,7 @@
                           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 20a8 8 0 0 0 8-8 8 8 0 0 0-8-8 8 8 0 0 0-8 8 8 8 0 0 0 8 8m0-18a10 10 0 0 1 10 10 10 10 0 0 1-10 10C6.47 22 2 17.5 2 12A10 10 0 0 1 12 2m.5 5v5.25l4.5 2.67-.75 1.23L11 13V7z"/></svg>
                           <span class="md-ellipsis">
                             
-                              6 min read
+                              7 min read
                             
                           </span>
                         </div>
@@ -1178,12 +1212,26 @@ f(0,T)=r_0e^{-aT}
 </tr>
 </tbody>
 </table>
-<p>The <strong>Heath–Jarrow–Morton (HJM) framework</strong> takes the entire instantaneous forward curve <span class="arithmatex">\(f(t,T)\)</span> as the state. In its one-factor diffusion form under <span class="arithmatex">\(\mathbb Q\)</span>,</p>
+<h3 id="forward-curve-dynamics">Forward-curve dynamics</h3>
+<p>In the <strong>Heath–Jarrow–Morton (HJM) framework</strong>, today's discount curve supplies the initial condition <span class="arithmatex">\(f(0,T)=-\partial_T\log D(0,T)\)</span>. The unknown is the evolving instantaneous forward curve <span class="arithmatex">\(f(t,\cdot)\)</span>. For each fixed maturity <span class="arithmatex">\(T\)</span>, suppose that under <span class="arithmatex">\(\mathbb Q\)</span>,</p>
 <div class="arithmatex">\[
-df(t,T)=s(t,T)\left(\int_t^T s(t,u)\,du\right)dt
-+s(t,T)\,dW_t^{\mathbb Q}.
+df(t,T)=\alpha(t,T)\,dt+s(t,T)\,dW_t^{\mathbb Q},\qquad 0\le t\le T.
 \]</div>
-<p>The initial curve is given, and no-arbitrage determines the drift from the chosen volatility structure <span class="arithmatex">\(s(t,T)\)</span>. Short-rate models induce particular forward-curve dynamics within this framework.</p>
+<p>In this one-factor model, the same Brownian motion drives all maturities. We specify the volatility <span class="arithmatex">\(s(t,T)\)</span>, either as a deterministic function or as a rule that can depend on the evolving curve. What drift <span class="arithmatex">\(\alpha\)</span> is consistent with no-arbitrage?</p>
+<p><strong>Drift restriction.</strong> As in Section 3, the discounted bond price must have zero drift. In <span class="arithmatex">\(\log D(t,T)=-\int_t^T f(t,u)\,du\)</span>, the moving lower limit contributes <span class="arithmatex">\(f(t,t)\,dt=r_t\,dt\)</span>, which cancels <span class="arithmatex">\(d\log B_t\)</span>. Under sufficient regularity to integrate the dynamics across maturities, Itô's formula for <span class="arithmatex">\(D(t,T)/B_t\)</span> therefore gives</p>
+<div class="arithmatex">\[
+0=-\int_t^T\alpha(t,u)\,du
++\frac12\left(\int_t^T s(t,u)\,du\right)^2.
+\]</div>
+<p>Differentiating with respect to <span class="arithmatex">\(T\)</span> determines the drift for every maturity.</p>
+<div class="arithmatex">\[
+\boxed{\alpha(t,T)=s(t,T)\int_t^T s(t,u)\,du.}
+\]</div>
+<p><strong>Hull–White as a special case.</strong> From Section 3, <span class="arithmatex">\(f(t,T)=-\partial_T A(t,T)+\partial_T C(t,T)\,r_t\)</span>. Only <span class="arithmatex">\(r_t\)</span> contributes to the diffusion term. Using <span class="arithmatex">\(C\)</span> from Section 4 gives</p>
+<div class="arithmatex">\[
+s(t,T)=\sigma\,\partial_T C(t,T)=\sigma e^{-a(T-t)}.
+\]</div>
+<p>With the same initial curve, this volatility and the HJM drift restriction reproduce the Hull–White forward-rate dynamics.</p>
 <h2 id="quality-checks">Quality checks</h2>
 <ul>
 <li>Reproduce today's discount curve and check arbitrage consistency.</li>
