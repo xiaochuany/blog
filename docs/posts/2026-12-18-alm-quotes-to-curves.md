@@ -80,28 +80,20 @@ Starting with $\widetilde D(0)=1$, the pseudo-discount factors are obtained recu
 
 ### Interest rate swaps
 
-A standard interest rate swap exchanges fixed and floating interest payments. The **par swap rate** is the fixed rate that makes the present values of its two legs equal.
+**The contract.** An interest rate swap exchanges fixed and floating interest payments over successive accrual periods. The par swap rate $S$ is the fixed rate that makes the two legs equal in present value.
 
-For a swap with aligned fixed and floating payment dates $T_1,\ldots,T_m$, matching accrual fractions $\delta_j$ and no payment lag, let $F_j$ be the projected floating rate for the period ending at $T_j$. The par rate is
+For aligned payment dates $T_1,\ldots,T_m$, matching accrual fractions $\delta_j$ and no payment lag, the par rate is a discounted weighted average of the projected forward rates $F_j$:
 
 $$
 S=\frac{\sum_{j=1}^{m}\delta_j D(T_j)F_j}
 {\sum_{j=1}^{m}\delta_j D(T_j)}.
 $$
 
-Under single-curve assumptions, the projected rates are the forward rates implied by the discount curve:
+**From market quotes to forward rates.** A one-year swap exchanging quarterly fixed payments against 3-month EURIBOR involves four successive periods. In the example above, the first three rates are known. Given the discount curve, the observed one-year par swap rate determines the forward rate for months 9–12.
 
-$$
-F_j=\frac{D(T_{j-1})/D(T_j)-1}{\delta_j}.
-$$
+More generally, swap quotes at different maturities supply equations relating multiple forward rates.
 
-With $T_0=0$ and $D(0)=1$, the numerator telescopes, giving
-
-$$
-S=\frac{1-D(T_m)}{\sum_{j=1}^{m}\delta_j D(T_j)}.
-$$
-
-In a multi-curve setting, the projected rates $F_j$ come from a separate projection curve for the relevant reference index, represented for example by $\widetilde D$. The swap rate then depends on both the discount curve $D$ and the projection curve. Inverting swap quotations thus constrains a collection of forward rates, rather than a single forward rate.
+**Single- and multi-curve settings.** In a single-curve setting, the discount curve also determines the forward rates, and the numerator telescopes to $D(T_0)-D(T_m)$, where $T_0$ is the swap start date. In a multi-curve setting, the forward rates come from a separate projection curve for the reference index.
 
 ### The inverse problem
 
