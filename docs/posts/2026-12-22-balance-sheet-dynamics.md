@@ -62,7 +62,16 @@ Now change just one detail. The borrower makes the €3m prepayment out of a dep
 
 This distinction runs through the series. We first determine which events occur, when and for how much. We then work out which positions each event changes and when cash moves.
 
-Contracts, customers and management all play a role. A mortgage contract sets the scheduled instalments. A customer may repay early. The bank decides how to fund new lending. Today's funding decision in turn creates a repayment obligation for a future date.
+```mermaid
+graph TD
+    C["Contracts"] -->|Scheduled instalment| E["Financial events"]
+    B["Customers"] -->|Prepayment| E
+    M["Management"] -->|Credit line draw| E
+    E --> P["Which positions change?"]
+    E --> L["When does cash move?"]
+```
+
+One event can set up the next. Bank B's decision to draw €5m at 09:00 creates a contractual obligation to repay it.
 
 ## 4. What do we want to project?
 
