@@ -13,7 +13,7 @@ slug: real-world-dynamics
 
 --8<-- "snippets/interest-rate-analytics-series.md"
 
-**Motivation:** [Note 0 — The big picture](2026-12-19-alm-monetary-policy-analytics.md) distinguishes two modelling branches. Notes 1–4 establish contracts, market quotes and today's curves and develop risk-neutral ($\mathbb Q$) dynamics for pricing. This note takes the other branch: real-world ($\mathbb P$) dynamics for risk management. Today's curve supports today's valuation but does not determine the distribution of future portfolio values and interest income.
+**Motivation:** [Note 0 — The big picture](2026-12-18-alm-monetary-policy-analytics.md) distinguishes two modelling branches. Notes 1–4 establish contracts, market quotes and today's curves and develop risk-neutral ($\mathbb Q$) dynamics for pricing. This note takes the other branch: real-world ($\mathbb P$) dynamics for risk management. Today's curve supports today's valuation but does not determine the distribution of future portfolio values and interest income.
 
 **Objective.** Given the information $\mathcal F_t$ available today, estimate the joint distribution of zero rates at horizon $h$ under $\mathbb P$. Write $\psi$ for the model parameters and $\mathbf R_t$ for today's vector of zero rates.
 
