@@ -2,7 +2,7 @@
 date:
     created: 2026-12-20
 authors: [xy]
-categories: [Quant methods]
+categories: [Data & tools]
 tags: [interest rate analytics, ALM, interest rates]
 slug: companion-datasets-and-demos
 ---

@@ -2,7 +2,7 @@
 date: 
     created: 2025-12-10
 authors: [xy]
-categories: [Risk & regulation]
+categories: [Quant methods]
 tags: [credit risk, statistics]
 slug: a-tale-of-convexity-in-credit-rating-assignment-problem
 ---

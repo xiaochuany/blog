@@ -2,7 +2,7 @@
 date: 
     created: 2025-07-07
 authors: [xy]
-categories: [Quant methods]
+categories: [Data & tools]
 tags: [machine learning, performance]
 slug: random-forest-scaling-mini-benchmark
 ---

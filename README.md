@@ -34,7 +34,7 @@ date:
   created: 2026-11-04
 slug: my-next-article
 authors: [xy]
-categories: [TIL]
+categories: [Data & tools]
 tags: [python]
 ---
 ```

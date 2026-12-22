@@ -2,7 +2,7 @@
 date: 
     created: 2025-12-02
 authors: [xy]
-categories: [Quant methods]
+categories: [Data & tools]
 tags: [performance]
 slug: scalable-bootstrapping
 ---
