@@ -12,7 +12,7 @@
       
       
       
-        <link rel="canonical" href="https://xiaochuany.github.io/blog/2026/12/18/the-big-picture/">
+        <link rel="canonical" href="https://xiaochuany.github.io/blog/2026/12/17/the-big-picture/">
       
       
         
@@ -28,10 +28,10 @@
       
       
       
-        <link rel="prev" href="../curve-construction/">
+        <link rel="prev" href="../../13/functional-python-analytics-stack/">
       
       
-        <link rel="next" href="../risk-neutral-model-calibration/">
+        <link rel="next" href="../../18/risk-neutral-dynamics/">
       
       
         
@@ -944,7 +944,7 @@
                       <div class="md-nav__link">
                         
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 19H5V8h14m-3-7v2H8V1H6v2H5c-1.11 0-2 .89-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-1V1m-1 11h-5v5h5z"/></svg>
-                        <time datetime="2026-12-18 00:00:00+00:00" class="md-ellipsis">December 18, 2026</time>
+                        <time datetime="2026-12-17 00:00:00+00:00" class="md-ellipsis">December 17, 2026</time>
                       </div>
                     </li>
                     
@@ -1041,7 +1041,7 @@
 </table>
 <p>Overnight near-risk-free reference rates (RFRs) summarize eligible funding transactions. For example, €STR measures unsecured bank funding costs, while SOFR measures borrowing secured by US Treasury securities. An overnight indexed swap (OIS) exchanges fixed interest payments for payments linked to compounded overnight RFR realizations.</p>
 <p>Government bonds form another source of market information through issuance and secondary-market trading. Their yields are influenced by expected short-term rates, term premia and supply-demand conditions; they are not administered rates or mechanically bounded by the overnight corridor.</p>
-<p>Policy rates are administered; traded prices and quotations are market observations; reference rates are published benchmarks derived from eligible transactions. These quantities have meaning only together with the relevant institutional, contractual and quotation conventions. <a href="../contracts-valuation-and-market-quotations/">Note 1</a> develops this distinction.</p>
+<p>Policy rates are administered; traded prices and quotations are market observations; reference rates are published benchmarks derived from eligible transactions. These quantities have meaning only together with the relevant institutional, contractual and quotation conventions. <a href="../../18/contracts-valuation-and-market-quotations/">Note 1</a> develops this distinction.</p>
 <h2 id="3-static-representation-how-do-we-construct-todays-market-state">3. Static representation — how do we construct today's market state?</h2>
 <p>At a fixed observation date <span class="arithmatex">\(t\)</span>, today's discount curve is a function of future maturity <span class="arithmatex">\(T\)</span>. The discount factor <span class="arithmatex">\(D(t,T)\)</span> represents the present value of receiving one unit of currency at <span class="arithmatex">\(T\)</span> under the relevant discounting convention. Today's projection curves similarly represent reference-index forward rates across maturities.</p>
 <p>Curve construction is an inverse problem: infer these term structures from observed instrument prices and quotes.</p>
@@ -1068,7 +1068,7 @@
 </tbody>
 </table>
 <p>Discount factors, zero rates and instantaneous forward rates are equivalent representations of a sufficiently regular discount curve, given the appropriate conventions. A sovereign curve and an OIS curve have different economic identities and need not coincide. The choice of curve depends on the instrument, currency, reference index and collateral convention.</p>
-<p><a href="../curve-construction/">Note 2</a> treats curve construction as an inverse problem.</p>
+<p><a href="../../18/curve-construction/">Note 2</a> treats curve construction as an inverse problem.</p>
 <h2 id="4-dynamic-representation-how-might-the-market-evolve">4. Dynamic representation — how might the market evolve?</h2>
 <p>Today's curves describe the current market state; they do not specify a probability law for future curves. Standard bonds and linear swaps can generally be valued from the relevant discounting and projection curves, even though floating-rate payments are stochastic. Nonlinear payoffs, such as options, generally require additional information about the distribution of future rates.</p>
 <table>
@@ -1097,7 +1097,7 @@
 </tr>
 </tbody>
 </table>
-<p>Risk-neutral models specify arbitrage-consistent rate dynamics and are fitted to today's curves and, where relevant, to option prices (e.g. caps and swaptions). <a href="../risk-neutral-dynamics/">Note 3</a> introduces such dynamics and <a href="../risk-neutral-model-calibration/">Note 4</a> develops their calibration.</p>
+<p>Risk-neutral models specify arbitrage-consistent rate dynamics and are fitted to today's curves and, where relevant, to option prices (e.g. caps and swaptions). <a href="../../18/risk-neutral-dynamics/">Note 3</a> introduces such dynamics and <a href="../../18/risk-neutral-model-calibration/">Note 4</a> develops their calibration.</p>
 <p>Real-world models estimate how curves evolve under the real-world probability measure, using historical observations and modelling assumptions. <a href="../../19/real-world-dynamics/">Note 5</a> develops this statistical problem. Market-implied forward rates and option-implied distributions need not equal real-world forecasts.</p>
 <h2 id="5-applications-what-problem-are-we-solving">5. Applications — what problem are we solving?</h2>
 <ul>
@@ -1139,22 +1139,22 @@
 </tr>
 <tr>
 <td>1</td>
-<td><a href="../contracts-valuation-and-market-quotations/">Contracts, valuation and market quotations</a></td>
+<td><a href="../../18/contracts-valuation-and-market-quotations/">Contracts, valuation and market quotations</a></td>
 <td>How do contractual cash flows translate into market prices and rates?</td>
 </tr>
 <tr>
 <td>2</td>
-<td><a href="../curve-construction/">Curve construction</a></td>
+<td><a href="../../18/curve-construction/">Curve construction</a></td>
 <td>How do we recover discounting and projection curves from market quotes?</td>
 </tr>
 <tr>
 <td>3</td>
-<td><a href="../risk-neutral-dynamics/">Risk-neutral dynamics</a></td>
+<td><a href="../../18/risk-neutral-dynamics/">Risk-neutral dynamics</a></td>
 <td>How do we model the evolution of interest rates consistently with no-arbitrage?</td>
 </tr>
 <tr>
 <td>4</td>
-<td><a href="../risk-neutral-model-calibration/">Risk-neutral model calibration</a></td>
+<td><a href="../../18/risk-neutral-model-calibration/">Risk-neutral model calibration</a></td>
 <td>How do option quotes further constrain rate dynamics?</td>
 </tr>
 <tr>
