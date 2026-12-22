@@ -1,6 +1,6 @@
 ---
 date:
-    created: 2026-12-18
+    created: 2026-12-17
 authors: [xy]
 categories: [Quant methods]
 tags: [interest rate analytics, ALM, interest rates]

@@ -210,7 +210,7 @@ giving $y\approx5.511\%$. Using the official Treasury simple-interest treatment 
 
 ## Why market valuations change
 
-The Fed sets a target range for the overnight federal funds rate; it does not directly set Treasury yields. Short maturities are strongly influenced by current and expected near-term policy. Longer-maturity zero-coupon yields reflect the expected average path of future short-term rates plus a term premium. See [Note 0](2026-12-18-alm-monetary-policy-analytics.md) for the broader picture.
+The Fed sets a target range for the overnight federal funds rate; it does not directly set Treasury yields. Short maturities are strongly influenced by current and expected near-term policy. Longer-maturity zero-coupon yields reflect the expected average path of future short-term rates plus a term premium. See [Note 0](2026-12-17-alm-monetary-policy-analytics.md) for the broader picture.
 
 ## References
 

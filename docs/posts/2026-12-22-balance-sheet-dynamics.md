@@ -86,7 +86,7 @@ The liquidity question dictated the detail we needed in our example. Other quest
 
 We write $X_t$ for the state of the institution at time $t$. What goes into $X_t$ depends on the question. For example, the €90m mortgage balance alone tells us neither how much principal falls due today nor which borrowers have an incentive to refinance.
 
-The [interest rate analytics series](2026-12-18-alm-monetary-policy-analytics.md) describes how to construct today's curves and model their evolution. Here we take an economic scenario as given and ask how the institution evolves within it. A fall in rates may prompt borrowers to refinance, changing the very cash flows we want to value.
+The [interest rate analytics series](2026-12-17-alm-monetary-policy-analytics.md) describes how to construct today's curves and model their evolution. Here we take an economic scenario as given and ask how the institution evolves within it. A fall in rates may prompt borrowers to refinance, changing the very cash flows we want to value.
 
 ## 5. The series
 
