@@ -11,8 +11,6 @@ slug: the-big-picture
 
 <!-- more -->
 
---8<-- "snippets/interest-rate-analytics-series.md"
-
 **Interest rate analytics connects economic mechanisms to financial decisions.** Markets produce prices and rates; quantitative models turn those observations into representations of today's market and its possible future evolution.
 
 ## The overarching framework
@@ -108,3 +106,7 @@ The two modelling perspectives are complementary. For example, generate future i
 - [New York Fed — SOFR](https://www.newyorkfed.org/markets/reference-rates/sofr)
 - [TreasuryDirect — About auctions](https://www.treasurydirect.gov/auctions/)
 - [New York Fed — Treasury Term Premia](https://www.newyorkfed.org/research/data_indicators/term-premia-tabs)
+
+## The series
+
+--8<-- "snippets/interest-rate-analytics-series.md"
