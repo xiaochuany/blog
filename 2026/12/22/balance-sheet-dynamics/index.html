@@ -994,7 +994,13 @@
 <p>Start with the €8m repayment. Suppose €5m is due today under the mortgage contracts and a borrower will prepay another €3m. Once received, both amounts reduce outstanding principal in exactly the same way. To project them, we need to read a repayment schedule for one and model a customer decision for the other.</p>
 <p>Now change just one detail. The borrower makes the €3m prepayment out of a deposit at the lending bank. The bank reduces the mortgage and the customer's deposit by €3m each. All other payments stay the same. <strong>How much cash arrives from outside?</strong> Only €5m. Bank A now needs a €5m line.</p>
 <p>This distinction runs through the series. We first determine which events occur, when and for how much. We then work out which positions each event changes and when cash moves.</p>
-<p>Contracts, customers and management all play a role. A mortgage contract sets the scheduled instalments. A customer may repay early. The bank decides how to fund new lending. Today's funding decision in turn creates a repayment obligation for a future date.</p>
+<pre class="mermaid"><code>graph TD
+    C["Contracts"] --&gt;|Scheduled instalment| E["Financial events"]
+    B["Customers"] --&gt;|Prepayment| E
+    M["Management"] --&gt;|Credit line draw| E
+    E --&gt; P["Which positions change?"]
+    E --&gt; L["When does cash move?"]</code></pre>
+<p>One event can set up the next. Bank B's decision to draw €5m at 09:00 creates a contractual obligation to repay it.</p>
 <h2 id="4-what-do-we-want-to-project">4. What do we want to project?</h2>
 <p>The liquidity question dictated the detail we needed in our example. Other questions require different information about the same bank.</p>
 <table>
