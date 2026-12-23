@@ -13,7 +13,9 @@ slug: companion-datasets-and-demos
 
 --8<-- "snippets/interest-rate-analytics-series.md"
 
-**Objective:** a reusable data catalogue for the Interest Rate Analytics series. Each demo should start from an identifiable data object and show the transformation from data to financial or mathematical insight. Use only data whose published terms permit public educational display, including monetized videos, subject to the attribution and reuse conditions below. Generate and explicitly label synthetic teaching data where observed market quotes lack confirmed reuse rights.
+The examples below use public data for overnight funding, Treasury auctions and historical yield curves. The OIS and swaption quotes are synthetic so we can measure how closely a model recovers the curve or parameters that generated them.
+
+**Reproduce the nine figures below** with [demos.py and us-par.csv](https://github.com/xiaochuany/blog/tree/main/docs/posts/assets/ir-demos) in the same directory. Run `python demos.py` with NumPy, pandas, SciPy and Matplotlib installed. The separate ECB chart has its own daily dataset.
 
 ## Note 0 — The big picture
 
@@ -23,7 +25,15 @@ slug: companion-datasets-and-demos
 
 **Extension:** [New York Fed markets data APIs](https://markets.newyorkfed.org/static/docs/markets-api.html) provide benchmark rates and associated published volume and distribution statistics. These are aggregate statistics, not raw transaction-level records. Reuse is permitted under the [New York Fed Terms of Use](https://www.newyorkfed.org/privacy/termsofuse.html), subject to its conditions: include the prescribed reference-rate notice and disclaimer alongside the presentation, retain source identifiers, label modifications, and do not imply endorsement. Copy the full notice from the Reference Rates subsection of the terms before publishing.
 
-**Demo:** plot policy rates as step functions, overlay realized overnight rates, and plot their spreads in basis points. Contrast the near-term anchor with a longer Treasury yield. Zoom into the September 2019 SOFR spike using SOFR and EFFR (before IORB was introduced). Do not impose the policy corridor as a hard bound.
+### How far apart can two overnight rates move?
+
+![SOFR minus EFFR rose to 295 bp on 17 September 2019. The 10-year Treasury yield moved ahead of IORB in 2022.](assets/ir-demos/funding.svg)
+
+On 17 September 2019, the cost of borrowing overnight against Treasury collateral jumped well above the unsecured federal funds rate. The spread widened from 18 to 295 bp in one trading day. Treasury settlements and corporate tax payments put pressure on cash balances just as dealers needed to finance more securities. See the Federal Reserve Board’s [account of the episode](https://www.federalreserve.gov/econres/notes/feds-notes/what-happened-in-money-markets-in-september-2019-accessible-20200227.htm) and [FOMC staff memo](https://www.federalreserve.gov/monetarypolicy/files/FOMC20191008memo02.pdf#page=4).
+
+The right panel shows a different horizon. The 10-year Treasury yield had already risen before the first IORB increase in March 2022. A long yield reflects expectations of future short rates and a term premium.
+
+### Does the ECB corridor contain €STR?
 
 
 ![ECB policy corridor and €STR, with the spread to the deposit facility rate in basis points](assets/ecb-policy-corridor.svg)
@@ -36,7 +46,22 @@ slug: companion-datasets-and-demos
 
 **US Treasury auction results:** [Fiscal Data — Treasury Securities Auctions Data](https://fiscaldata.treasury.gov/datasets/treasury-securities-auctions-data/). CSV and JSON access; select a bill, a fixed-rate note and a fixed-rate bond. Fields include CUSIP, security type, auction/issue/maturity dates, interest rate, price per amount, auction yield/discount rate and accrued interest. Choose completed auctions with populated values; exclude FRNs and TIPS. The [Fiscal Data licence](https://fiscaldata.treasury.gov/api-documentation/#license-and-authorization) permits copying, adaptation and commercial reuse; credit US Treasury Fiscal Data.
 
-**Demo:** construct coupon schedules and recover a bill discount rate, money-market yield or note YTM from auction prices. Change settlement date or yield interactively to illustrate accrued interest, clean/dirty price and pull to par. These are primary-market auction outcomes, not historical secondary-market quotes. For secondary-market valuation, use a clearly hypothetical price.
+### What does an auction price tell us?
+
+The [91-day bill](https://www.treasurydirect.gov/instit/annceresult/press/preanre/2025/R_20251201_1.pdf) sold for 99.058403 per 100 of face value. Divide the discount by face value and annualize on a 360-day basis to recover **3.725%**. Divide by the cash invested instead and the rate becomes **3.760%**. Changing the year to 365 days gives the published investment rate of **3.813%**.
+
+For coupon securities, solve for the yield that discounts every semiannual payment back to the issue price.
+
+| Treasury auction | Coupon | Price per 100 | Recovered YTM | Price change at +100 bp |
+|---|---:|---:|---:|---:|
+| [2-year note](https://www.treasurydirect.gov/instit/annceresult/press/preanre/2025/R_20251222_3.pdf) | 3.375% | 99.762479 | 3.499% | −1.89 |
+| [30-year bond](https://www.treasurydirect.gov/instit/annceresult/press/preanre/2025/R_20250807_3.pdf) | 4.750% | 99.005294 | 4.813% | −14.01 |
+
+![The longer bond reacts more to a yield shock. Dirty price builds up between coupons while clean price approaches par.](assets/ir-demos/bonds.svg)
+
+The longer bond has more of its value tied up in distant payments. The same yield shock therefore has a much larger effect on its price. Both shocks and the subsequent settlement path are hypothetical.
+
+[Change the settlement date and yield](assets/ir-demos/settlement.html). Compare 29 and 30 June 2026. The coupon payment resets accrued interest to zero, while the clean price barely moves.
 
 ## Note 2 — Curve construction
 
@@ -54,13 +79,43 @@ slug: companion-datasets-and-demos
 
 - [Federal Reserve — Nominal yield curve data](https://www.federalreserve.gov/data/nominal-yield-curve.htm): daily estimated US Treasury curve parameters and smoothed yields (CSV). The fitted off-the-run nominal curve is distinct from constant-maturity par yields. Cite the Federal Reserve Board.
 
-**Demo:** bootstrap from synthetic OIS quotes; deliberately add noisy/redundant quotes and compare exact fitting, least squares and smoothing. Compare recovery of the original discount curve with the known ground truth. Reconstruct zero/forward/par rates from a published government curve separately. A fit to already-smoothed rates illustrates representation, not independent construction from bond prices.
+### Can an exact fit recover the wrong curve?
+
+![Synthetic OIS quotes and zero rates with recovery errors for exact fitting, least squares and smoothing.](assets/ir-demos/ois.svg)
+
+Start with the [synthetic panel](assets/ir-demos/ois.csv) dated 20 December 2026. Assume a single curve, annual fixed payments, a single simple accrual below one year and no payment lag. Bootstrapping the clean par quotes recovers the input discount factors to numerical precision. The same curve gives a three-month rate starting in three months of 2.731%, or **97.269** on a futures price scale if we ignore convexity.
+
+Now add independent Gaussian noise with a standard deviation of 2.5 bp to two copies of each quote. The error below is measured against the **known zero rates**.
+
+| Fit | Zero-rate RMSE |
+|---|---:|
+| Bootstrap set A exactly | 2.36 bp |
+| Least squares on A and B | 1.22 bp |
+| Add a curvature penalty | 3.79 bp |
+
+In this draw, combining quotes helps. Penalizing second differences of annual zero rates with a residual multiplier of 1.5 flattens the hump too much. The largest error appears near the two-year point.
+
+### How much curvature comes from interpolation?
+
+![US Treasury par yields, continuous zero yields and six-month forward rates on 29 December 2023.](assets/ir-demos/representations.svg)
+
+Take the [Treasury par curve](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives) on 29 December 2023. Interpolate par yields linearly to semiannual coupon dates, bootstrap discount factors and take log ratios over six-month intervals. The forward curve makes the changes in slope at the input maturities conspicuous. Those kinks depend on our interpolation choice. The Treasury already fitted the starting curve.
 
 ## Note 3 — Risk-neutral dynamics
 
 **Starting curve:** use the synthetic overnight discount curve calibrated in Note 2. Alternatively, take a single dated ECB or Federal Reserve government zero-rate snapshot and use it explicitly as an illustrative government-curve model input, not as an observed OIS discount curve. Convert zero rates to discount factors using the source compounding convention.
 
-**Demo:** simulate Vasicek and CIR under stipulated Q parameters; compare their model-implied bond prices and curves. Then use Hull–White with the initial discount curve and demonstrate how its time-dependent drift fits today's term structure. Change volatility/mean reversion to show that many dynamics can be consistent with the same initial curve. Parameters in this demo are illustrative until option calibration in Note 4.
+### Can two models agree on today’s prices and disagree about future rates?
+
+![Vasicek and CIR zero yields alongside the input curve and two Hull–White short-rate distributions under Q.](assets/ir-demos/dynamics.svg)
+
+Start both Vasicek and CIR at 1.9% with mean reversion 0.25 per year and a long-run mean of 3.8%. Their ten-year zero-coupon prices per 100 are **73.72** and **74.36**. The smooth synthetic curve from Note 2 gives **71.59**.
+
+For each Hull–White parameter pair, adjust the deterministic shift to reproduce that entire input curve. Both models now price the ten-year claim at 71.59, yet the slower mean reversion and higher volatility produce a much wider range of future short rates. The shaded bands are risk-neutral percentiles.
+
+![Ten-year simulated short rates under Vasicek and CIR, with negative draws only under Vasicek.](assets/ir-demos/support.svg)
+
+Using exact monthly transitions for 20,000 paths, **1.62%** of Vasicek terminal rates fall below zero. CIR stays nonnegative. The diffusion coefficients are 0.012 for Vasicek and 0.12 times the square root of the short rate for CIR, so the two starting volatilities differ.
 
 ## Note 4 — Risk-neutral model calibration
 
@@ -68,7 +123,21 @@ slug: companion-datasets-and-demos
 
 **Optional implementation:** use [QuantLib](https://www.quantlib.org/) to calculate prices and implied volatilities from your own synthetic inputs. Its [BSD-3-Clause licence](https://www.quantlib.org/license.shtml) permits commercial software use; retain required notices if redistributing code. Do not copy third-party market quote panels.
 
-**Demo:** use the synthetic swaption expiries/tenors and prices or vols to calibrate a Hull–White model, report model-versus-synthetic-quote differences, compare price and implied-volatility objectives, and explore sensitivity of the objective to mean reversion and volatility. Test parameter recovery with and without quote noise. This experiment evaluates calibration mechanics, not fit to a live market.
+### Which parameter pair best fits the quotes?
+
+Generate 16 synthetic at-the-money European payer swaptions with physical settlement and annual fixed payments. Cross 1, 2, 3 and 5 years for both expiry and swap tenor. With clean normal volatilities the fit recovers the generating parameters. Then add Gaussian noise of 1.5 bp per square root of a year to each volatility (seed 42) and convert back to premiums.
+
+![Noisy normal volatility quotes and fitted lines by swap tenor, with the error profile over mean reversion.](assets/ir-demos/swaptions.svg)
+
+| Objective | Mean reversion per year | Volatility | Premium RMSE (bp of notional) | Normal vol RMSE (bp/√year) |
+|---|---:|---:|---:|---:|
+| Generating parameters vs noisy quotes | 0.1200 | 1.000% | 1.95 | 1.33 |
+| Fit premiums | 0.1245 | 1.015% | 1.90 | 1.54 |
+| Fit normal vols | 0.1130 | 0.983% | 2.19 | 1.25 |
+
+A one-basis-point volatility error costs more in premium for a swaption with a larger annuity or longer expiry. That changes the weights in the fit. The right panel refits volatility at each fixed mean reversion. Near the minimum, one parameter can partly offset a change in the other.
+
+[Inspect all quotes and fitted values](assets/ir-demos/swaptions.csv).
 
 ## Note 5 — Real-world dynamics
 
@@ -76,7 +145,25 @@ slug: companion-datasets-and-demos
 
 **Alternative:** [Federal Reserve nominal yield curve CSV (USD)](https://www.federalreserve.gov/data/nominal-yield-curve.htm). Use a consistent economic curve identity across the historical sample. A government curve is not an OIS curve.
 
-**Demo:** build a date × maturity matrix; visualize curve evolution, PCA loadings and explained variance. Estimate a VAR or other joint time-series model on past curves only, generate 21-business-day scenarios, and compare predictive coverage with historical simulation. Revalue a hypothetical fixed-income portfolio across scenarios to obtain a P&L distribution.
+### How many factors explain daily changes?
+
+For this example, use the [U.S. Treasury archive](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives). The [daily matrix](assets/ir-demos/us-par.csv) contains 2,501 USD par curves from 2014 through 2023, each with ten maturities from three months to 30 years. Yields are in percent.
+
+![Daily Treasury yields from 2014 to 2023 and PCA loadings estimated on 2014–18 changes.](assets/ir-demos/factors.svg)
+
+On 2014–18 daily changes in basis points, the first three principal components explain **94.7%** of total variance. The first moves maturities mostly together. The second tilts the curve. The third moves the middle against the ends.
+
+### Does a 90% interval cover 90% of outcomes?
+
+At each forecast date, invest 500,000 dollars at par in each of two hypothetical Treasury bonds with two and ten years to maturity. Hold the cash flows and maturities fixed and reprice under each shocked curve using the semiannual bootstrap from Note 2. This isolates the effect of yield changes and excludes carry and roll-down.
+
+![Realized hypothetical portfolio P&L versus two 90% prediction intervals, and the final forecast distributions.](assets/ir-demos/backtest.svg)
+
+Starting at the end of 2018, refit a VAR(1) to daily changes across all ten maturities using only observations available at each forecast date. Simulate 2,000 paths with Gaussian innovations. For comparison, apply every historical 21-trading-day change available at the same date. Use the 5th and 95th percentiles of each P&L distribution.
+
+Across **59 non-overlapping periods**, the VAR covered **48 (81%)** and historical simulation covered **49 (83%)**. Both missed the final gain of about **19,457 dollars**. One extra covered outcome is weak evidence for choosing between models.
+
+[Download the forecast dates, intervals and realized shock P&L](assets/ir-demos/backtest.csv).
 
 ## Minimal reproducible data workflow
 
