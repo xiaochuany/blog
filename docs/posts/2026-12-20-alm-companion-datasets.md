@@ -25,6 +25,13 @@ slug: companion-datasets-and-demos
 
 **Demo:** plot policy rates as step functions, overlay realized overnight rates, and plot their spreads in basis points. Contrast the near-term anchor with a longer Treasury yield. Zoom into the September 2019 SOFR spike using SOFR and EFFR (before IORB was introduced). Do not impose the policy corridor as a hard bound.
 
+
+![ECB policy corridor and €STR, with the spread to the deposit facility rate in basis points](assets/ecb-policy-corridor.svg)
+
+**Observation.** From 1 October 2019 to 18 December 2026, €STR was below the deposit facility rate on all 1,850 observation dates, by 7.5 bp on average. The policy corridor anchors overnight rates without strictly bounding them: some wholesale counterparties do not have direct access to the Eurosystem's facilities ([ECB explanation](https://www.ecb.europa.eu/stats/financial_markets_and_interest_rates/euro_short-term_rate/html/eurostr_qa.en.html)).
+
+[Download the daily dataset (CSV)](assets/ecb-policy-corridor.csv). Source: ECB Data Portal (series linked above) and the [official policy-rate effective dates](https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html), retrieved 21 December 2026. Policy rates are carried forward from their effective dates to €STR trade dates; spreads are own calculations. Rates are in percent per annum, spreads in basis points.
+
 ## Note 1 — Contracts, valuation and market quotations
 
 **US Treasury auction results:** [Fiscal Data — Treasury Securities Auctions Data](https://fiscaldata.treasury.gov/datasets/treasury-securities-auctions-data/). CSV and JSON access; select a bill, a fixed-rate note and a fixed-rate bond. Fields include CUSIP, security type, auction/issue/maturity dates, interest rate, price per amount, auction yield/discount rate and accrued interest. Choose completed auctions with populated values; exclude FRNs and TIPS. The [Fiscal Data licence](https://fiscaldata.treasury.gov/api-documentation/#license-and-authorization) permits copying, adaptation and commercial reuse; credit US Treasury Fiscal Data.
