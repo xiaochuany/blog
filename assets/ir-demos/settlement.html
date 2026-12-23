@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clean and dirty prices · Treasury note</title>
+<style>
+body{max-width:680px;margin:6vh auto;padding:0 5%;font:17px/1.5 system-ui;color:#233849}
+h1{font-size:1.75rem;line-height:1.2}label{display:block;margin:1.4em 0}input,button{accent-color:#008477;font:inherit;padding:.35em}
+input[type=range]{width:100%;padding:0}output{font-variant-numeric:tabular-nums}strong,a{color:#13567d}
+section{background:#edf5f6;padding:1em;border-left:4px solid #008477}button{background:white;border:1px solid #13567d;color:#13567d;border-radius:.3em;cursor:pointer}
+</style>
+<h1>What changes between coupon dates?</h1>
+<p>Two-year U.S. Treasury note · 3.375% coupon · $100 face value · 31 December 2027 maturity</p>
+<form>
+<label>Settlement <input type="date" id="day" min="2025-12-31" max="2027-12-30" value="2025-12-31" required></label>
+<label>Annual yield <strong id="rate"></strong><input id="yieldRate" type="range" min="0" max="8000" value="3499" step="1"></label>
+<section><output id="result" aria-live="polite"></output></section>
+<p><button type="reset">Reset to issue date</button></p>
+</form>
+<p>Try 29 and 30 June 2026 at the same yield. Accrued interest resets when the coupon is paid. Set the yield to 3.375% on a coupon date to see the note trade at par.</p>
+<small>Hypothetical settlements on nominal calendar dates. Actual days within each semiannual coupon period, no holiday adjustment. Settlement on a coupon date is after payment. Source for initial terms and yield — <a href="https://www.treasurydirect.gov/instit/annceresult/press/preanre/2025/R_20251222_3.pdf">U.S. Treasury auction results</a>.</small>
+<script>
+const dates=['2025-12-31','2026-06-30','2026-12-31','2027-06-30','2027-12-31'].map(s=>Date.parse(s));
+const get=id=>document.getElementById(id);
+function update(){
+ const day=get('day'), t=day.valueAsNumber, y=get('yieldRate').value/100000;
+ get('rate').textContent=(y*100).toFixed(3)+'%';
+ if(!day.validity.valid){get('result').textContent='Choose a settlement between issue and the day before maturity.';return}
+ const j=dates.findIndex(d=>d>t), elapsed=(t-dates[j-1])/86400000, days=(dates[j]-dates[j-1])/86400000;
+ const f=elapsed/days, ai=1.6875*f;
+ let dirty=0;
+ for(let k=j;k<=4;k++)dirty+=(1.6875+(k===4?100:0))/(1+y/2)**(1+k-j-f);
+ get('result').textContent='Clean $'+(dirty-ai).toFixed(5)+' + accrued $'+ai.toFixed(5)+' = dirty $'+dirty.toFixed(5)+'.  '+elapsed+' of '+days+' days elapsed. '+(5-j)+' coupon payments remain.';
+}
+document.querySelector('form').oninput=update;
+document.querySelector('form').onreset=()=>queueMicrotask(update);
+update();
+</script></html>
