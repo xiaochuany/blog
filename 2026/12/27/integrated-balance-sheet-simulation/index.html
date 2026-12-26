@@ -1,0 +1,1356 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="life is short">
+      
+      
+      
+        <link rel="canonical" href="https://xiaochuany.github.io/blog/2026/12/27/integrated-balance-sheet-simulation/">
+      
+      
+        
+          
+            <link rel="alternate" type="application/rss+xml" title="RSS feed" href="../../../../feed_rss_created.xml">
+            <link rel="alternate" type="application/rss+xml" title="RSS feed of updated content" href="../../../../feed_rss_updated.xml">
+          
+          
+            <link rel="alternate" type="application/feed+json" title="JSON feed" href="../../../../feed_json_created.json">
+            <link rel="alternate" type="application/feed+json" title="JSON feed of updated content" href="../../../../feed_json_updated.json">
+          
+        
+      
+      
+      
+        <link rel="prev" href="../../26/financial-events-and-accounting-transformations/">
+      
+      
+        <link rel="next" href="../management-decisions/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.8">
+    
+    
+      
+        <title>Balance sheet dynamics — Integrated balance sheet simulation - Xiaochuan's blog</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../../../assets/stylesheets/classic/main.87aac699.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/classic/palette.813d4b3f.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Serif+4:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Source Serif 4";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../stylesheets/post-list.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+  
+
+
+  
+  
+
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-VQFRTKQCML"),document.addEventListener("DOMContentLoaded",function(){document.forms.search&&document.forms.search.query.addEventListener("blur",function(){this.value&&e("event","search",{search_term:this.value})});document$.subscribe(function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)}),t.hidden=!1}),location$.subscribe(function(t){e("config","G-VQFRTKQCML",{page_path:t.pathname})})});var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-VQFRTKQCML",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+  
+    <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
+  
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../.." title="Xiaochuan&#x27;s blog" class="md-header__button md-logo" aria-label="Xiaochuan's blog" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Xiaochuan's blog
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Balance sheet dynamics — Integrated balance sheet simulation
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+  
+    
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" hidden>
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../.." title="Xiaochuan&#x27;s blog" class="md-nav__button md-logo" aria-label="Xiaochuan's blog" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Xiaochuan's blog
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+        <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Blog
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="../../../.." class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Blog
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-twelve-possible-days" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. Twelve possible days
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-run-one-day-at-a-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. Run one day at a time
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-choose-the-line-at-0800" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. Choose the line at 08:00
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Choose the line at 08:00">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-if-large-withdrawals-and-delays-coincide" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What if large withdrawals and delays coincide?
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-not-use-the-average-timetable" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Why not use the average timetable?
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-what-does-the-bank-earn-overnight" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4. What does the bank earn overnight?
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-what-are-the-remaining-positions-worth" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5. What are the remaining positions worth?
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-reproduce-the-calculation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        6. Reproduce the calculation
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Archive
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Archive
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../archive/2026/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  2026
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../archive/2025/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  2025
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../archive/2024/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  2024
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Categories
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Categories
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../category/data--tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Data &amp; tools
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../category/misc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Misc
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../category/quant-methods/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Quant methods
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../category/risk--regulation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Risk &amp; regulation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../tags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tags
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-twelve-possible-days" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. Twelve possible days
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-run-one-day-at-a-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. Run one day at a time
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-choose-the-line-at-0800" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. Choose the line at 08:00
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Choose the line at 08:00">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-if-large-withdrawals-and-delays-coincide" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What if large withdrawals and delays coincide?
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-not-use-the-average-timetable" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Why not use the average timetable?
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-what-does-the-bank-earn-overnight" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4. What does the bank earn overnight?
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-what-are-the-remaining-positions-worth" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5. What are the remaining positions worth?
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-reproduce-the-calculation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        6. Reproduce the calculation
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+  
+
+          
+  <div class="md-content md-content--post" data-md-component="content">
+    <div class="md-sidebar md-sidebar--post" data-md-component="sidebar" data-md-type="navigation">
+      <div class="md-sidebar__scrollwrap">
+        <div class="md-sidebar__inner md-post">
+          <nav class="md-nav md-nav--primary">
+            <div class="md-post__back">
+              <div class="md-nav__title md-nav__container">
+                <a href="../../../.." class="md-nav__link">
+                  
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+                  <span class="md-ellipsis">
+                    Back to index
+                  </span>
+                </a>
+              </div>
+            </div>
+            
+              <div class="md-post__authors md-typeset">
+                
+                  <div class="md-profile md-post__profile">
+                    <span class="md-author md-author--long">
+                      <img src="https://avatars.githubusercontent.com/u/63112811?v=4" alt="Xiaochuan Yang">
+                    </span>
+                    <span class="md-profile__description">
+                      <strong>
+                        
+                          Xiaochuan Yang
+                        
+                      </strong>
+                      <br>
+                      Author
+                    </span>
+                  </div>
+                
+              </div>
+            
+            <ul class="md-post__meta md-nav__list">
+              <li class="md-nav__item md-nav__item--section">
+                <div class="md-post__title">
+                  <span class="md-ellipsis">
+                    Metadata
+                  </span>
+                </div>
+                <nav class="md-nav">
+                  <ul class="md-nav__list">
+                    <li class="md-nav__item">
+                      <div class="md-nav__link">
+                        
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 19H5V8h14m-3-7v2H8V1H6v2H5c-1.11 0-2 .89-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-1V1m-1 11h-5v5h5z"/></svg>
+                        <time datetime="2026-12-27 00:00:00+00:00" class="md-ellipsis">December 27, 2026</time>
+                      </div>
+                    </li>
+                    
+                    
+                      <li class="md-nav__item">
+                        <div class="md-nav__link">
+                          
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 3v15h3V3zm3 2 4 13 3-1-4-13zM5 5v13h3V5zM3 19v2h18v-2z"/></svg>
+                          <span class="md-ellipsis">
+                            in
+                            
+                              <a href="../../../../category/quant-methods/">Quant methods</a></span>
+                        </div>
+                      </li>
+                    
+                    
+                      
+                      <li class="md-nav__item">
+                        <div class="md-nav__link">
+                          
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 20a8 8 0 0 0 8-8 8 8 0 0 0-8-8 8 8 0 0 0-8 8 8 8 0 0 0 8 8m0-18a10 10 0 0 1 10 10 10 10 0 0 1-10 10C6.47 22 2 17.5 2 12A10 10 0 0 1 12 2m.5 5v5.25l4.5 2.67-.75 1.23L11 13V7z"/></svg>
+                          <span class="md-ellipsis">
+                            
+                              6 min read
+                            
+                          </span>
+                        </div>
+                      </li>
+                    
+                  </ul>
+                </nav>
+              </li>
+            </ul>
+            
+          </nav>
+          
+        </div>
+      </div>
+    </div>
+    <article class="md-content__inner md-typeset">
+      <a id="__skip" tabindex="-1"></a>
+      
+        
+
+
+<h1 id="balance-sheet-dynamics-integrated-balance-sheet-simulation">Balance sheet dynamics — Integrated balance sheet simulation</h1>
+<p>It is 08:00. Bank A has €10m in cash and must choose a credit line before it knows the day's payments. The desk wants to settle every payment on time on at least 95% of days. How large a line should it arrange?</p>
+<!-- more -->
+
+<div class="admonition abstract">
+<p class="admonition-title">Balance sheet dynamics series</p>
+<table>
+<thead>
+<tr>
+<th>No.</th>
+<th>Note</th>
+<th>Central question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td><a href="../../22/balance-sheet-dynamics/">The big picture</a></td>
+<td>Why can identical closing balances conceal different funding needs?</td>
+</tr>
+<tr>
+<td>1</td>
+<td><a href="../../26/financial-events-and-accounting-transformations/">Financial events and accounting transformations</a></td>
+<td>Which positions change when a transaction takes place?</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="../contractual-obligations/">Contractual obligations</a></td>
+<td>Which payments can we schedule from the contracts alone?</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="../customer-behaviour/">Customer behaviour</a></td>
+<td>How do customer decisions change the timing and amounts of payments?</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="../payment-flows-and-settlement/">Payment flows and settlement</a></td>
+<td>What happens between initiating a payment and settling it?</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="../management-decisions/">Management decisions</a></td>
+<td>How does the bank price, replace and fund its business?</td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="./">Integrated balance sheet simulation</a></td>
+<td>How do we project positions, liquidity, earnings and economic value together?</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="1-twelve-possible-days">1. Twelve possible days</h2>
+<p>We start with the balance sheet of <a href="../../22/balance-sheet-dynamics/">Note 0</a>. Cash and mortgages are €10m and €90m. Deposits and equity are €80m and €20m. There is no opening borrowing. We continue to set aside interest and fees during the day.</p>
+<p>The <a href="../contractual-obligations/">contracts</a> give us €5m of principal due today. The bank will also disburse €5m to other banks at 15:00. Three questions remain.</p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Possible outcomes</th>
+<th>Probabilities</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Does the long loan prepay?</td>
+<td>No / from a deposit at Bank A / from another bank</td>
+<td>75% / 5% / 20%</td>
+</tr>
+<tr>
+<td>How much leaves at noon?</td>
+<td>€12m / €15m</td>
+<td>60% / 40%</td>
+</tr>
+<tr>
+<td>When do external mortgage receipts settle?</td>
+<td>09:00 / 16:00</td>
+<td>90% / 10%</td>
+</tr>
+</tbody>
+</table>
+<p>These are the illustrative assumptions of <a href="../customer-behaviour/">Note 3</a> and <a href="../payment-flows-and-settlement/">Note 4</a>. External receipts settle together. An internal prepayment is booked at 09:00. Initially we assume the three answers are independent.</p>
+<p>There are only <span class="arithmatex">\(3 \times 2 \times 2 = 12\)</span> combinations. We can enumerate them all. For example, Bank A's day in Note 0 required an external prepayment, a €15m withdrawal and early settlement. Its probability is <span class="arithmatex">\(0.20 \times 0.40 \times 0.90 = 7.2\%\)</span>.</p>
+<h2 id="2-run-one-day-at-a-time">2. Run one day at a time</h2>
+<p>Consider the same payments with late settlement. The desk follows the <a href="../management-decisions/">funding rule</a> from Note 5. For now, allow every necessary draw so that we can measure how much capacity the desk would use.</p>
+<p>Each row shows the balances <strong>after</strong> the event, in millions of euros. Equity stays at €20m.</p>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Event</th>
+<th style="text-align: right;">Cash</th>
+<th style="text-align: right;">Mortgages</th>
+<th style="text-align: right;">Deposits</th>
+<th style="text-align: right;">Borrowing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>08:00</td>
+<td>Opening</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">90</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>12:00</td>
+<td>Draw 5 and pay 15</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">90</td>
+<td style="text-align: right;">65</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>15:00</td>
+<td>Draw 5 and lend 5</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">95</td>
+<td style="text-align: right;">65</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>16:00</td>
+<td>Receive 8 and repay 8</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">87</td>
+<td style="text-align: right;">65</td>
+<td style="text-align: right;">2</td>
+</tr>
+</tbody>
+</table>
+<p>At each step we check the <a href="../../26/financial-events-and-accounting-transformations/">accounting identity</a>. We also update the contracts behind the balances. At 15:00 we add the new mortgages. At 16:00 we reduce the amortising loan from €15m to €10m and remove the €3m loan due in ten years.</p>
+<p>The state <span class="arithmatex">\(X_t\)</span> must retain enough information to do both jobs. To report closing borrowing we need only the last row. To measure the required line <span class="arithmatex">\(K\)</span> we keep the largest amount outstanding along the way. Here <span class="arithmatex">\(K=10\)</span> even though the bank closes owing €2m.</p>
+<h2 id="3-choose-the-line-at-0800">3. Choose the line at 08:00</h2>
+<p>Repeat the calculation for each day and add the probabilities of days requiring the same line. We seek the smallest limit <span class="arithmatex">\(b\)</span> satisfying</p>
+<div class="arithmatex">\[
+\Pr(K \leq b \mid \text{information at 08:00}) \geq 95\%.
+\]</div>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Required line <span class="arithmatex">\(K\)</span></th>
+<th style="text-align: right;">Probability</th>
+<th style="text-align: right;">Days covered by a line of this size</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">€0m</td>
+<td style="text-align: right;">10.8%</td>
+<td style="text-align: right;">10.8%</td>
+</tr>
+<tr>
+<td style="text-align: right;">€2m</td>
+<td style="text-align: right;">50.4%</td>
+<td style="text-align: right;">61.2%</td>
+</tr>
+<tr>
+<td style="text-align: right;">€5m</td>
+<td style="text-align: right;">28.8%</td>
+<td style="text-align: right;">90.0%</td>
+</tr>
+<tr>
+<td style="text-align: right;">€7m</td>
+<td style="text-align: right;">6.0%</td>
+<td style="text-align: right;">96.0%</td>
+</tr>
+<tr>
+<td style="text-align: right;">€10m</td>
+<td style="text-align: right;">4.0%</td>
+<td style="text-align: right;">100.0%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>A €7m line covers 96% of the modelled days.</strong> We can see why by looking at the two bottom rows. Whenever receipts are late, the bank must cover the withdrawal and the new lending with its €10m of opening cash. A €12m withdrawal leaves a €7m gap. A €15m withdrawal leaves a €10m gap.</p>
+<p>The €7m line fails precisely when the €15m withdrawal coincides with late settlement. Under independence this happens on <span class="arithmatex">\(40\% \times 10\% = 4\%\)</span> of days. To cover 99% of days the bank needs the full €10m. These targets are choices for the example.</p>
+<h3 id="what-if-large-withdrawals-and-delays-coincide">What if large withdrawals and delays coincide?</h3>
+<p>Keep the frequency of large withdrawals at 40% and late receipts at 10%. Suppose every late receipt now occurs on a day with a large withdrawal. All three rows of the input table in Section 1 remain correct.</p>
+<p>The €7m line now fails on 10% of days. <strong>Even at the original 95% target, the bank needs €10m.</strong> When checking the model against settlement records, we should count how often these events occurred together. Separate backtests of withdrawal amounts and receipt times would miss the difference.</p>
+<h3 id="why-not-use-the-average-timetable">Why not use the average timetable?</h3>
+<p>On average €5.6m comes from outside, of which €5.04m arrives early. The mean withdrawal is €13.2m. At 15:00 the shortfall on this timetable is €13.2m + €5m − €10m − €5.04m = €3.16m. A line of that size covers only 61.2% of days under independence.</p>
+<h2 id="4-what-does-the-bank-earn-overnight">4. What does the bank earn overnight?</h2>
+<p>Take the closing positions from Section 2. Assume all mortgages earn 4%, deposits cost 2%, borrowing costs 5% and cash earns zero. Begin fresh accrual periods at the close and use a 360-day year. With balances in millions, the net interest income for the next day in euros is</p>
+<div class="arithmatex">\[
+\frac{10^6}{360}(87 \times 0.04 - 65 \times 0.02 - 2 \times 0.05)
+\approx 5{,}777.78.
+\]</div>
+<p>Change just the source of the €3m prepayment. If the borrower uses a deposit at Bank A, the bank closes with €62m of deposits and €5m of borrowing. Mortgage income stays the same. Replacing €3m of deposits with borrowing costs an extra €250 overnight, bringing net interest income down to €5,527.78.</p>
+<p>This is one day's accrual. For a year of earnings we would repeat the calculation over successive intervals, letting repayments, rate resets and new lending change the balances and rates.</p>
+<h2 id="5-what-are-the-remaining-positions-worth">5. What are the remaining positions worth?</h2>
+<p>Return to the external prepayment in Section 2. Suppose market rates rise immediately after the close. Which future payments should we discount?</p>
+<p>Of the €87m in mortgages, €3m matures tomorrow and €10m remains on the amortising loan from Note 2. For simplicity, let the other €74m, including today's new €5m, pay principal and one year's interest in a year. Assume the line is repaid tomorrow with interest. Value demand deposits at par and allow the remaining loans to run off as scheduled.</p>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th style="text-align: right;">Mortgage receipts (€m)</th>
+<th style="text-align: right;">Funding payments (€m)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>On demand</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">65 at par</td>
+</tr>
+<tr>
+<td>Tomorrow</td>
+<td style="text-align: right;">3 × (1 + 0.04/360)</td>
+<td style="text-align: right;">2 × (1 + 0.05/360)</td>
+</tr>
+<tr>
+<td>In 3 months</td>
+<td style="text-align: right;">5.10</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>In 6 months</td>
+<td style="text-align: right;">5.05</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>In 1 year</td>
+<td style="text-align: right;">74 × 1.04</td>
+<td style="text-align: right;">—</td>
+</tr>
+</tbody>
+</table>
+<p>Use the simple discount factor <span class="arithmatex">\(1/(1+yt)\)</span> for each maturity <span class="arithmatex">\(t\)</span> in years. Subtract the present value of funding payments from that of asset receipts to obtain the <strong>economic value of equity</strong>. Under these assumptions it falls from €20.0004m at <span class="arithmatex">\(y=4\%\)</span> to €19.2590m at <span class="arithmatex">\(y=5\%\)</span>, a loss of about €741,400.</p>
+<p>The one-year payment alone explains about €704,800 of the loss. It is worth €74m at 4% and €76.96m divided by 1.05 at 5%. The rate shock changes today's value even though the borrower owes exactly the same amount.</p>
+<p>The two calculations use the same positions for different questions. For earnings we assumed that deposits stay overnight. For valuation we allow depositors to withdraw at par immediately. We hold the remaining loan payments fixed to isolate discounting. If higher rates also change prepayment incentives, the projected payments themselves must be reconsidered. The <a href="../../19/real-world-dynamics/">interest rate series</a> discusses the distinction between projecting real-world outcomes and valuing positions within a scenario.</p>
+<h2 id="6-reproduce-the-calculation">6. Reproduce the calculation</h2>
+<p>Run <a href="../../../../assets/bsd/simulation.py">simulation.py</a> with Python 3.10 or later. It uses only the standard library. The <a href="../../../../assets/bsd/paths.csv">twelve scenarios</a> include closing balances, peak borrowing, overnight interest income and both valuations. If the long loan survives, the example gives it a 4% annual coupon and repays principal in ten years.</p>
+<p>Compare the two rows with an external prepayment and a €15m withdrawal. They agree on every closing balance, on overnight income and on both valuations. One day needs a €2m line and the other needs €10m. At 08:00 the question is how often the second day can happen.</p>
+
+  
+
+
+  <nav class="md-tags" >
+    
+      
+      
+      
+      
+        <a href="../../../../tags/#tag:alm" class="md-tag">ALM</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../../../tags/#tag:balance-sheet-dynamics" class="md-tag">balance sheet dynamics</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../../../tags/#tag:liquidity" class="md-tag">liquidity</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../../../tags/#tag:python" class="md-tag">python</a>
+      
+    
+  </nav>
+
+
+
+
+
+
+
+
+  
+  
+
+
+
+  
+
+
+  
+
+
+
+      
+    </article>
+  </div>
+
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://www.linkedin.com/in/xiaochuan-yang-088975188/" target="_blank" rel="noopener" title="xiaochuan on LinkedIn" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://www.youtube.com/@xiaochuanyang" target="_blank" rel="noopener" title="xiaochuan on Youtube" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M549.7 124.1c-6.2-23.7-24.8-42.3-48.3-48.6C458.9 64 288.1 64 288.1 64S117.3 64 74.7 75.5c-23.5 6.3-42 24.9-48.3 48.6C15 167 15 256.4 15 256.4s0 89.4 11.4 132.3c6.3 23.6 24.8 41.5 48.3 47.8C117.3 448 288.1 448 288.1 448s170.8 0 213.4-11.5c23.5-6.3 42-24.2 48.3-47.8 11.4-42.9 11.4-132.3 11.4-132.3s0-89.4-11.4-132.3zM232.2 337.6V175.2l142.7 81.2z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://x.com/xiaochuandev" target="_blank" rel="noopener" title="xiaochuan on X" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M357.2 48h70.6L273.6 224.2 455 464H313L201.7 318.6 74.5 464H3.8l164.9-188.5L-5.2 48h145.6l100.5 132.9zm-24.8 373.8h39.1L119.1 88h-42z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../../../..","features":["navigation.indexes","navigation.instant","content.code.copy"],"redirect":null,"search":"../../../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.3509a7a6.min.js"></script>
+      
+      
+        <script src="../../../../js/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
