@@ -38,7 +38,7 @@
       
       
       <link rel="icon" href="../../../../assets/images/favicon.png">
-      <meta name="generator" content="zensical-0.1.7">
+      <meta name="generator" content="zensical-0.1.8">
     
     
       
@@ -49,7 +49,7 @@
       
         
       
-      <link rel="stylesheet" href="../../../../assets/stylesheets/classic/main.8121bb91.min.css">
+      <link rel="stylesheet" href="../../../../assets/stylesheets/classic/main.87aac699.min.css">
       
         
           
@@ -456,17 +456,6 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         6. What today's curves cannot tell us
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#quality-checks" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Quality checks
       </span>
     </span>
   </a>
@@ -1019,17 +1008,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#quality-checks" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Quality checks
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#references" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1201,7 +1179,7 @@
 <p><strong>Curve construction is the inverse of the valuation and quotation mechanism developed in <a href="../contracts-valuation-and-market-quotations/">Note 1</a>.</strong> Given the relevant curves, we can calculate instrument quotations. The problem is to recover curves that reproduce the quotations observed in the market.</p>
 <h2 id="1-observations-and-unknowns">1. Observations and unknowns</h2>
 <p>We know the instruments, their contract specifications and their observed market quotations <span class="arithmatex">\(q_i\)</span>, for <span class="arithmatex">\(i=1,\ldots,n\)</span>.</p>
-<p>The unknowns are today's discounting and, where needed, projection curves. At a fixed observation date <span class="arithmatex">\(t\)</span>, write <span class="arithmatex">\(D(T)\)</span> for the discount factor to a payment <span class="arithmatex">\(T\)</span> years after <span class="arithmatex">\(t\)</span>. For simplicity we use a common valuation and settlement reference date in the equations below; actual instrument-specific settlement conventions must be accounted for.</p>
+<p>The unknowns are today's discounting and, where needed, projection curves. At the observation date, relabel time so that today is <span class="arithmatex">\(t=0\)</span>. Write <span class="arithmatex">\(D(T)=D(0,T)\)</span> for the discount factor to a payment at maturity <span class="arithmatex">\(T\)</span> (years from today). For simplicity we use a common valuation and settlement reference date in the equations below; actual instrument-specific settlement conventions must be accounted for.</p>
 <table>
 <thead>
 <tr>
@@ -1241,10 +1219,10 @@
 <div class="arithmatex">\[
 V=\sum_j C_jD(T_j).
 \]</div>
-<p>For a zero-coupon security with a single payment <span class="arithmatex">\(F\)</span>, this reduces to <span class="arithmatex">\(V=FD(T)\)</span>. For example, a payment of 100 in one year quoted at a price of 95 directly determines <span class="arithmatex">\(D(1)=0.95\)</span>.</p>
+<p>For a zero-coupon security with a single payment <span class="arithmatex">\(C_T\)</span>, this reduces to <span class="arithmatex">\(V=C_TD(T)\)</span>. For example, a payment of 100 in one year quoted at a price of 95 directly determines <span class="arithmatex">\(D(1)=0.95\)</span>.</p>
 <p>The calculated quotation, denoted by <span class="arithmatex">\(\hat q_i(D)\)</span> for instrument <span class="arithmatex">\(i\)</span>, might be a dirty price, a clean price after subtracting accrued interest, or a yield to maturity obtained using the appropriate rate convention.</p>
 <h3 id="floating-cash-flows-and-projection-curves">Floating cash flows and projection curves</h3>
-<p><strong>Forward rates.</strong> A forward rate <span class="arithmatex">\(F(t;T_1,T_2)\)</span> is the annualized simple interest rate used at time <span class="arithmatex">\(t\)</span> to project a floating payment accruing from <span class="arithmatex">\(T_1\)</span> to <span class="arithmatex">\(T_2\)</span>. For a fixed observation date, index and tenor, it is a function of <span class="arithmatex">\(T_1\)</span>: the <strong>projection curve</strong>.</p>
+<p><strong>Forward rates.</strong> At the fixed observation date <span class="arithmatex">\(t=0\)</span>, a forward rate <span class="arithmatex">\(F(0;T_1,T_2)\)</span> is the annualized simple interest rate used to project a floating payment accruing from <span class="arithmatex">\(T_1\)</span> to <span class="arithmatex">\(T_2\)</span>. For a fixed index and tenor, it is a function of <span class="arithmatex">\(T_1\)</span>: the <strong>projection curve</strong>.</p>
 <p><strong>Direct observation.</strong> A forward rate contract receiving floating and paying fixed interest at rate <span class="arithmatex">\(K\)</span>, both at <span class="arithmatex">\(T_2\)</span>, with notional <span class="arithmatex">\(N\)</span> and accrual fraction <span class="arithmatex">\(\delta\)</span>, has value</p>
 <div class="arithmatex">\[
 V=N\delta D(T_2)(F-K).
@@ -1285,10 +1263,10 @@ V=N\delta D(T_2)(F-K).
 \]</div>
 <p>Starting with <span class="arithmatex">\(\widetilde D(0)=1\)</span>, the pseudo-discount factors are obtained recursively from consecutive forward rates <span class="arithmatex">\(F_j\)</span> and accrual fractions <span class="arithmatex">\(\delta_j\)</span>. Their purpose is to encode the index-specific projection curve.</p>
 <h3 id="interest-rate-swaps">Interest rate swaps</h3>
-<p><strong>The contract.</strong> An interest rate swap exchanges fixed and floating interest payments over successive accrual periods. The par swap rate <span class="arithmatex">\(S\)</span> is the fixed rate that makes the two legs equal in present value.</p>
+<p><strong>The contract.</strong> An interest rate swap exchanges fixed and floating interest payments over successive accrual periods. The par swap rate <span class="arithmatex">\(R_{\mathrm{swap}}\)</span> is the fixed rate that makes the two legs equal in present value.</p>
 <p>For aligned payment dates <span class="arithmatex">\(T_1,\ldots,T_m\)</span>, matching accrual fractions <span class="arithmatex">\(\delta_j\)</span> and no payment lag, the par rate is a discounted weighted average of the projected forward rates <span class="arithmatex">\(F_j\)</span>:</p>
 <div class="arithmatex">\[
-S=\frac{\sum_{j=1}^{m}\delta_j D(T_j)F_j}
+R_{\mathrm{swap}}=\frac{\sum_{j=1}^{m}\delta_j D(T_j)F_j}
 {\sum_{j=1}^{m}\delta_j D(T_j)}.
 \]</div>
 <p><strong>From market quotes to forward rates.</strong> A one-year swap exchanging quarterly fixed payments against 3-month EURIBOR involves four successive periods. In the example above, the first three rates are known. Given the discount curve, the observed one-year par swap rate determines the forward rate for months 9–12.</p>
@@ -1306,31 +1284,31 @@ S=\frac{\sum_{j=1}^{m}\delta_j D(T_j)F_j}
 <p>The interpolation choice matters: even when two curves agree at the maturity pillars, interpolating <span class="arithmatex">\(D(T)\)</span>, <span class="arithmatex">\(\log D(T)\)</span> or zero rates generally produces different discount factors and forward rates between them. This can affect the valuation of instruments with off-pillar cash flows.</p>
 <p>For example, if discount factors at <span class="arithmatex">\(p\)</span> pillars are the free parameters, write</p>
 <div class="arithmatex">\[
-\theta=(D(T_1),\ldots,D(T_p)).
+\boldsymbol{\xi}=(D(T_1),\ldots,D(T_p)).
 \]</div>
-<p>Denote the corresponding interpolated curve by <span class="arithmatex">\(D_\theta\)</span>. For a multi-curve problem, <span class="arithmatex">\(\theta\)</span> includes the parameters of all curves being calibrated.</p>
+<p>Denote the corresponding interpolated curve by <span class="arithmatex">\(D_{\boldsymbol{\xi}}\)</span>. For a multi-curve problem, <span class="arithmatex">\(\boldsymbol{\xi}\)</span> includes the parameters of all curves being calibrated.</p>
 <h2 id="4-calibration">4. Calibration</h2>
 <p>Once we have a parametrization, the problem becomes finite-dimensional: find the parameters that reconcile calculated and observed quotes.</p>
 <h3 id="calibration-objective">Calibration objective</h3>
 <p>For selected instruments, exact repricing means</p>
 <div class="arithmatex">\[
-\hat q_i(D_{\hat\theta})=q_i,\qquad i=1,\ldots,n.
+\hat q_i(D_{\hat{\boldsymbol{\xi}}})=q_i,\qquad i=1,\ldots,n.
 \]</div>
 <p>Alternatively, use an approximate fitting objective:</p>
 <div class="arithmatex">\[
-\hat\theta=\arg\min_\theta
+\hat{\boldsymbol{\xi}}=\arg\min_{\boldsymbol{\xi}}
 \left\{
-\sum_{i=1}^{n} w_i\big[\hat q_i(D_\theta)-q_i\big]^2
-+\lambda R(\theta)
+\sum_{i=1}^{n} w_i\big[\hat q_i(D_{\boldsymbol{\xi}})-q_i\big]^2
++\rho\,\Omega(\boldsymbol{\xi})
 \right\}.
 \]</div>
-<p>The non-negative weights <span class="arithmatex">\(w_i\)</span> account for differences in quotation units, reliability and liquidity (e.g. bid–ask spreads); <span class="arithmatex">\(R\)</span> can penalize undesirable curve features such as lack of smoothness, with strength <span class="arithmatex">\(\lambda\geq0\)</span>.</p>
+<p>The non-negative weights <span class="arithmatex">\(w_i\)</span> account for differences in quotation units, reliability and liquidity (e.g. bid–ask spreads); <span class="arithmatex">\(\Omega\)</span> can penalize undesirable curve features such as lack of smoothness, with strength <span class="arithmatex">\(\rho\geq0\)</span>.</p>
 <p>Exact repricing, when attainable, gives the global minimum of the unregularized squared-error objective (zero). Regularization or additional constraints can change the calibration target.</p>
 <h3 id="identifiability-and-stability">Identifiability and stability</h3>
 <p>The number of observations alone does not establish that the parameters are identifiable. The instruments must provide enough independent information about the unknown curves.</p>
 <p>Consider the pricing Jacobian</p>
 <div class="arithmatex">\[
-J_{ik}=\frac{\partial\hat q_i(D_\theta)}{\partial\theta_k}.
+J_{ik}=\frac{\partial\hat q_i(D_{\boldsymbol{\xi}})}{\partial\xi_k}.
 \]</div>
 <p>At a regular solution, full column rank establishes local identifiability. Poor conditioning indicates that small changes in quotes may produce large changes in calibrated parameters.</p>
 <h3 id="numerical-method">Numerical method</h3>
@@ -1382,12 +1360,6 @@ D_2=\frac{P_2-4D_1}{104}.
 <p>Today's curves are sufficient valuation inputs for many instruments, including standard swaps with linear stochastic cash flows. A projected forward rate determines the value of a corresponding linear floating payment under the appropriate valuation convention.</p>
 <p>Nonlinear payoffs, such as options, depend on additional properties of the future rate distribution. Two stochastic models can be consistent with exactly the same initial curves yet produce different option prices.</p>
 <p>Today's curves describe the current market state; they are constraints on a stochastic model, not a law for its evolution. <a href="../risk-neutral-dynamics/">Note 3</a> introduces such dynamics, and <a href="../risk-neutral-model-calibration/">Note 4</a> uses additional market information to calibrate them.</p>
-<h2 id="quality-checks">Quality checks</h2>
-<ul>
-<li>Recalculate instrument quotations under the correct quotation and settlement conventions; compare with market quotes and bid–ask spreads.</li>
-<li>Check identifiability, conditioning, economic consistency, and the effects of interpolation and extrapolation.</li>
-<li>Check market-quote sensitivities and hedging behaviour. For an invertible exact pricing Jacobian, <span class="arithmatex">\(\partial\hat\theta/\partial q=J^{-1}\)</span>.</li>
-</ul>
 <h2 id="references">References</h2>
 <ul>
 <li><a href="https://www.quantlibguide.com/Curve%20bootstrapping.html">QuantLib Guide — Curve bootstrapping</a></li>
@@ -1515,7 +1487,7 @@ D_2=\frac{P_2-4D_1}{104}.
       <script id="__config" type="application/json">{"annotate":null,"base":"../../../..","features":["navigation.indexes","navigation.instant","content.code.copy"],"redirect":null,"search":"../../../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../../../../assets/javascripts/bundle.40ef154a.min.js"></script>
+      <script src="../../../../assets/javascripts/bundle.3509a7a6.min.js"></script>
       
       
         <script src="../../../../js/mathjax.js"></script>

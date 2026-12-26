@@ -38,7 +38,7 @@
       
       
       <link rel="icon" href="../../../../assets/images/favicon.png">
-      <meta name="generator" content="zensical-0.1.7">
+      <meta name="generator" content="zensical-0.1.8">
     
     
       
@@ -49,7 +49,7 @@
       
         
       
-      <link rel="stylesheet" href="../../../../assets/stylesheets/classic/main.8121bb91.min.css">
+      <link rel="stylesheet" href="../../../../assets/stylesheets/classic/main.87aac699.min.css">
       
         
           
@@ -393,17 +393,6 @@
         
       </ul>
     </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#quality-checks" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Quality checks
-      </span>
-    </span>
-  </a>
   
 </li>
       
@@ -887,17 +876,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#quality-checks" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Quality checks
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#references" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1105,12 +1083,12 @@ D(t,T)=e^{-(T-t)R(t,T)}
 <div class="arithmatex">\[
 B_t=\exp\left(\int_0^t r_s\,ds\right).
 \]</div>
-<p><strong>No-arbitrage valuation.</strong> Let <span class="arithmatex">\(\mathbb Q\)</span> be a risk-neutral measure associated with the numeraire <span class="arithmatex">\(B_t\)</span>, and <span class="arithmatex">\(\mathcal F_t\)</span> the information available at time <span class="arithmatex">\(t\)</span>. For a traded claim with a single payoff <span class="arithmatex">\(X_T\)</span>, its value in units of the numeraire is a martingale under <span class="arithmatex">\(\mathbb Q\)</span> (assuming integrability). Its terminal value in these units is <span class="arithmatex">\(X_T/B_T\)</span>. Therefore</p>
+<p><strong>No-arbitrage valuation.</strong> Let <span class="arithmatex">\(\mathbb Q\)</span> be a risk-neutral measure associated with the numeraire <span class="arithmatex">\(B_t\)</span>, and <span class="arithmatex">\(\mathcal F_t\)</span> the information available at time <span class="arithmatex">\(t\)</span>. For a traded claim with a single payoff <span class="arithmatex">\(H_T\)</span>, its value in units of the numeraire is a martingale under <span class="arithmatex">\(\mathbb Q\)</span> (assuming integrability). Its terminal value in these units is <span class="arithmatex">\(H_T/B_T\)</span>. Therefore</p>
 <div class="arithmatex">\[
-V_t(X_T)=B_t\,\mathbb E^{\mathbb Q}\!\left[\frac{X_T}{B_T}\mid\mathcal F_t\right]
-=\mathbb E^{\mathbb Q}\!\left[e^{-\int_t^T r_s\,ds}X_T\mid\mathcal F_t\right].
+V_t(H_T)=B_t\,\mathbb E^{\mathbb Q}\!\left[\frac{H_T}{B_T}\mid\mathcal F_t\right]
+=\mathbb E^{\mathbb Q}\!\left[e^{-\int_t^T r_s\,ds}H_T\mid\mathcal F_t\right].
 \]</div>
-<p><strong>Consistency between short-rate and forward-curve dynamics.</strong> For a zero-coupon bond, <span class="arithmatex">\(X_T=1\)</span> and <span class="arithmatex">\(V_t(1)=D(t,T)\)</span>. Substituting the forward-curve representation from Section 1 yields</p>
+<p><strong>Consistency between short-rate and forward-curve dynamics.</strong> For a zero-coupon bond, <span class="arithmatex">\(H_T=1\)</span> and <span class="arithmatex">\(V_t(1)=D(t,T)\)</span>. Substituting the forward-curve representation from Section 1 yields</p>
 <div class="arithmatex">\[
 \boxed{
 e^{-\int_t^T f(t,s)\,ds}
@@ -1137,54 +1115,54 @@ dr_t=\mu(t,r_t)\,dt+\sigma(t,r_t)\,dW_t^{\mathbb Q}.
 <tbody>
 <tr>
 <td>Vasicek</td>
-<td><span class="arithmatex">\(a(b-r)\)</span></td>
+<td><span class="arithmatex">\(k(\theta-r)\)</span></td>
 <td><span class="arithmatex">\(\sigma^2\)</span></td>
 <td>Gaussian mean reversion</td>
 </tr>
 <tr>
 <td>Hull–White</td>
-<td><span class="arithmatex">\(\theta(t)-ar\)</span></td>
+<td><span class="arithmatex">\(k(\theta_t-r)\)</span></td>
 <td><span class="arithmatex">\(\sigma^2\)</span></td>
 <td>Gaussian; flexible initial curve</td>
 </tr>
 <tr>
 <td>Cox–Ingersoll–Ross (CIR)</td>
-<td><span class="arithmatex">\(a(b-r)\)</span></td>
+<td><span class="arithmatex">\(k(\theta-r)\)</span></td>
 <td><span class="arithmatex">\(\sigma^2r\)</span></td>
 <td>Non-negative rates</td>
 </tr>
 </tbody>
 </table>
-<p>In Vasicek and CIR, <span class="arithmatex">\(a\)</span> controls mean-reversion speed and <span class="arithmatex">\(b\)</span> the long-run mean. Gaussian models allow negative rates. In CIR, square-root volatility preserves non-negativity for admissible parameters; the Feller condition <span class="arithmatex">\(2ab\geq\sigma^2\)</span> ensures that a strictly positive initial rate stays strictly positive.</p>
+<p>In Vasicek and CIR, <span class="arithmatex">\(k\)</span> controls mean-reversion speed and <span class="arithmatex">\(\theta\)</span> the long-run mean. Gaussian models allow negative rates. In CIR, square-root volatility preserves non-negativity for admissible parameters; the Feller condition <span class="arithmatex">\(2k\theta\geq\sigma^2\)</span> ensures that a strictly positive initial rate stays strictly positive.</p>
 <h3 id="affine-term-structure">Affine term structure</h3>
-<p>All three models have affine drift and instantaneous variance: <span class="arithmatex">\(\mu(t,r)=b_0(t)+b_1(t)r\)</span> and <span class="arithmatex">\(\sigma(t,r)^2=a_0(t)+a_1(t)r\)</span>, with deterministic coefficients.</p>
+<p>All three models have affine drift and instantaneous variance: <span class="arithmatex">\(\mu(t,r)=\mu_0(t)+\mu_1(t)r\)</span> and <span class="arithmatex">\(v(t,r)=\sigma(t,r)^2=v_0(t)+v_1(t)r\)</span>, with deterministic coefficients.</p>
 <p>Seek a bond price of the form</p>
 <div class="arithmatex">\[
 D(t,T)=\exp\big(A(t,T)-C(t,T)r_t\big),
 \]</div>
 <p>with deterministic functions <span class="arithmatex">\(A\)</span> and <span class="arithmatex">\(C\)</span>. The martingale condition from Section 2 requires the drift of <span class="arithmatex">\(D(t,T)/B_t\)</span> to vanish. Applying Itô's formula and dividing by its current value gives</p>
 <div class="arithmatex">\[
-0=\underbrace{\partial_t A-b_0C+\tfrac12a_0C^2}_{\text{constant}}
-+\underbrace{\left(-\partial_t C-b_1C+\tfrac12a_1C^2-1\right)}_{\text{linear coefficient}}r_t.
+0=\underbrace{\partial_t A-\mu_0C+\tfrac12v_0C^2}_{\text{constant}}
++\underbrace{\left(-\partial_t C-\mu_1C+\tfrac12v_1C^2-1\right)}_{\text{linear coefficient}}r_t.
 \]</div>
 <p>Setting both coefficients to zero gives two deterministic ODEs, with terminal conditions <span class="arithmatex">\(A(T,T)=C(T,T)=0\)</span>. Solving them and verifying that the discounted candidate is a true martingale establishes the exponential-affine formula for the bond price through Section 2's valuation relation.</p>
 <h2 id="4-consistency-with-todays-curve">4. Consistency with today's curve</h2>
-<p>With constant parameters, Vasicek and CIR generate particular families of initial curves. Hull–White introduces a time-dependent drift coefficient <span class="arithmatex">\(\theta(t)\)</span>, providing enough flexibility to reproduce a sufficiently regular initial discount curve exactly.</p>
-<p>For Hull–White with constant <span class="arithmatex">\(a&gt;0\)</span> and <span class="arithmatex">\(\sigma\)</span>, the affine ODEs from Section 3 reduce to <span class="arithmatex">\(\partial_s C=aC-1\)</span> and <span class="arithmatex">\(\partial_s A=\theta(s)C-\frac12\sigma^2 C^2\)</span>. The first equation, with <span class="arithmatex">\(C(T,T)=0\)</span>, yields <span class="arithmatex">\(C(s,T)=(1-e^{-a(T-s)})/a\)</span>.</p>
+<p>With constant parameters, Vasicek and CIR generate particular families of initial curves. Hull–White introduces a time-dependent reversion level <span class="arithmatex">\(\theta_t\)</span> through the drift <span class="arithmatex">\(k(\theta_t-r_t)\)</span>, providing enough flexibility to reproduce a sufficiently regular initial discount curve exactly.</p>
+<p>For Hull–White with constant <span class="arithmatex">\(k&gt;0\)</span> and <span class="arithmatex">\(\sigma\)</span>, the affine ODEs from Section 3 reduce to <span class="arithmatex">\(\partial_s C=kC-1\)</span> and <span class="arithmatex">\(\partial_s A=k\theta_s C-\frac12\sigma^2 C^2\)</span>. The first equation, with <span class="arithmatex">\(C(T,T)=0\)</span>, yields <span class="arithmatex">\(C(s,T)=(1-e^{-k(T-s)})/k\)</span>.</p>
 <p>Integrating the second ODE with <span class="arithmatex">\(A(T,T)=0\)</span> and differentiating <span class="arithmatex">\(-\log D(0,T)\)</span> with respect to maturity gives</p>
 <div class="arithmatex">\[
-f(0,T)=r_0e^{-aT}
-+\int_0^T\theta(s)e^{-a(T-s)}\,ds
--\frac{\sigma^2}{2a^2}(1-e^{-aT})^2.
+f(0,T)=r_0e^{-kT}
++\int_0^T k\theta_s e^{-k(T-s)}\,ds
+-\frac{\sigma^2}{2k^2}(1-e^{-kT})^2.
 \]</div>
-<p>This is an integral equation for the unknown drift coefficient. Applying the differential operator <span class="arithmatex">\(\partial_T+a\)</span> to both sides yields</p>
+<p>This is an integral equation for the unknown reversion level <span class="arithmatex">\(\theta_s\)</span>. Applying the differential operator <span class="arithmatex">\(\partial_T+k\)</span> to both sides yields</p>
 <div class="arithmatex">\[
-\theta(T)=
+k\theta_T=
 \frac{\partial f(0,T)}{\partial T}
-+af(0,T)
-+\frac{\sigma^2}{2a}(1-e^{-2aT}).
++kf(0,T)
++\frac{\sigma^2}{2k}(1-e^{-2kT}).
 \]</div>
-<p>For each choice of <span class="arithmatex">\(a\)</span> and <span class="arithmatex">\(\sigma\)</span>, the drift coefficient is determined by the initial curve, with <span class="arithmatex">\(r_0=f(0,0)\)</span>. Thus many different dynamics can reproduce the same curve. Option prices provide additional constraints on the remaining parameters.</p>
+<p>For each choice of <span class="arithmatex">\(k\)</span> and <span class="arithmatex">\(\sigma\)</span>, the reversion level is determined by the initial curve, with <span class="arithmatex">\(r_0=f(0,0)\)</span>. Thus many different dynamics can reproduce the same curve. Option prices provide additional constraints on the remaining parameters.</p>
 <h2 id="5-beyond-one-factor-short-rate-models">5. Beyond one-factor short-rate models</h2>
 <p>The choice of state variables and dynamics determines the range of curve movements and rate distributions that a model can represent.</p>
 <table>
@@ -1216,29 +1194,23 @@ f(0,T)=r_0e^{-aT}
 <h3 id="forward-curve-dynamics">Forward-curve dynamics</h3>
 <p>In the <strong>Heath–Jarrow–Morton (HJM) framework</strong>, today's discount curve supplies the initial condition <span class="arithmatex">\(f(0,T)=-\partial_T\log D(0,T)\)</span>. The unknown is the evolving instantaneous forward curve <span class="arithmatex">\(f(t,\cdot)\)</span>. For each fixed maturity <span class="arithmatex">\(T\)</span>, suppose that under <span class="arithmatex">\(\mathbb Q\)</span>,</p>
 <div class="arithmatex">\[
-df(t,T)=\alpha(t,T)\,dt+s(t,T)\,dW_t^{\mathbb Q},\qquad 0\le t\le T.
+df(t,T)=\alpha(t,T)\,dt+\sigma(t,T)\,dW_t^{\mathbb Q},\qquad 0\le t\le T.
 \]</div>
-<p>In this one-factor model, the same Brownian motion drives all maturities. We specify the volatility <span class="arithmatex">\(s(t,T)\)</span>, either as a deterministic function or as a rule that can depend on the evolving curve. What drift <span class="arithmatex">\(\alpha\)</span> is consistent with no-arbitrage?</p>
+<p>In this one-factor model, the same Brownian motion drives all maturities. We specify the volatility <span class="arithmatex">\(\sigma(t,T)\)</span>, either as a deterministic function or as a rule that can depend on the evolving curve. What drift <span class="arithmatex">\(\alpha\)</span> is consistent with no-arbitrage?</p>
 <p><strong>Drift restriction.</strong> As in Section 3, the discounted bond price must have zero drift. In <span class="arithmatex">\(\log D(t,T)=-\int_t^T f(t,u)\,du\)</span>, the moving lower limit contributes <span class="arithmatex">\(f(t,t)\,dt=r_t\,dt\)</span>, which cancels <span class="arithmatex">\(d\log B_t\)</span>. Under sufficient regularity to integrate the dynamics across maturities, Itô's formula for <span class="arithmatex">\(D(t,T)/B_t\)</span> therefore gives</p>
 <div class="arithmatex">\[
 0=-\int_t^T\alpha(t,u)\,du
-+\frac12\left(\int_t^T s(t,u)\,du\right)^2.
++\frac12\left(\int_t^T \sigma(t,u)\,du\right)^2.
 \]</div>
 <p>Differentiating with respect to <span class="arithmatex">\(T\)</span> determines the drift for every maturity.</p>
 <div class="arithmatex">\[
-\boxed{\alpha(t,T)=s(t,T)\int_t^T s(t,u)\,du.}
+\boxed{\alpha(t,T)=\sigma(t,T)\int_t^T\sigma(t,u)\,du.}
 \]</div>
-<p><strong>Hull–White as a special case.</strong> Starting from the Hull–White SDE for <span class="arithmatex">\(r_t\)</span>, we derive the SDE for <span class="arithmatex">\(f(t,T)\)</span> at fixed maturity <span class="arithmatex">\(T\)</span> to identify its diffusion coefficient <span class="arithmatex">\(s(t,T)\)</span>. From Section 3, <span class="arithmatex">\(f(t,T)=-\partial_T A(t,T)+\partial_T C(t,T)\,r_t\)</span>. Only <span class="arithmatex">\(r_t\)</span> contributes to the diffusion term. Using <span class="arithmatex">\(C\)</span> from Section 4 gives</p>
+<p><strong>Hull–White as a special case.</strong> Starting from the Hull–White SDE for <span class="arithmatex">\(r_t\)</span>, we derive the SDE for <span class="arithmatex">\(f(t,T)\)</span> at fixed maturity <span class="arithmatex">\(T\)</span> to identify its diffusion coefficient <span class="arithmatex">\(\sigma(t,T)\)</span>. From Section 3, <span class="arithmatex">\(f(t,T)=-\partial_T A(t,T)+\partial_T C(t,T)\,r_t\)</span>. Only <span class="arithmatex">\(r_t\)</span> contributes to the diffusion term. Using <span class="arithmatex">\(C\)</span> from Section 4 gives</p>
 <div class="arithmatex">\[
-s(t,T)=\sigma\,\partial_T C(t,T)=\sigma e^{-a(T-t)}.
+\sigma(t,T)=\sigma\,\partial_T C(t,T)=\sigma e^{-k(T-t)}.
 \]</div>
 <p>With the same initial curve, this volatility and the HJM drift restriction reproduce the Hull–White forward-rate dynamics.</p>
-<h2 id="quality-checks">Quality checks</h2>
-<ul>
-<li>Reproduce today's discount curve and check arbitrage consistency.</li>
-<li>Check the admissibility and economic behaviour of the rate dynamics.</li>
-<li>Assess whether the model can represent the curve movements and rate distributions relevant to the instruments being valued.</li>
-</ul>
 <p><a href="../risk-neutral-model-calibration/">Note 4</a> develops the inverse problem of calibrating risk-neutral dynamics to market quotes, including caps, floors and swaptions. <a href="../../19/real-world-dynamics/">Note 5</a> studies future curve distributions under the real-world measure <span class="arithmatex">\(\mathbb P\)</span>.</p>
 <h2 id="references">References</h2>
 <ul>
@@ -1365,7 +1337,7 @@ s(t,T)=\sigma\,\partial_T C(t,T)=\sigma e^{-a(T-t)}.
       <script id="__config" type="application/json">{"annotate":null,"base":"../../../..","features":["navigation.indexes","navigation.instant","content.code.copy"],"redirect":null,"search":"../../../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../../../../assets/javascripts/bundle.40ef154a.min.js"></script>
+      <script src="../../../../assets/javascripts/bundle.3509a7a6.min.js"></script>
       
       
         <script src="../../../../js/mathjax.js"></script>

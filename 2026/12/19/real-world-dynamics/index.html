@@ -38,7 +38,7 @@
       
       
       <link rel="icon" href="../../../../assets/images/favicon.png">
-      <meta name="generator" content="zensical-0.1.7">
+      <meta name="generator" content="zensical-0.1.8">
     
     
       
@@ -49,7 +49,7 @@
       
         
       
-      <link rel="stylesheet" href="../../../../assets/stylesheets/classic/main.8121bb91.min.css">
+      <link rel="stylesheet" href="../../../../assets/stylesheets/classic/main.87aac699.min.css">
       
         
           
@@ -378,17 +378,6 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         From rate scenarios to risk measures
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#quality-checks" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Quality checks
       </span>
     </span>
   </a>
@@ -863,17 +852,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#quality-checks" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Quality checks
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#references" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1045,7 +1023,7 @@
 <p><strong>Motivation:</strong> <a href="../../17/the-big-picture/">Note 0 — The big picture</a> distinguishes two modelling branches. Notes 1–4 establish contracts, market quotes and today's curves and develop risk-neutral (<span class="arithmatex">\(\mathbb Q\)</span>) dynamics for pricing. This note takes the other branch: real-world (<span class="arithmatex">\(\mathbb P\)</span>) dynamics for risk management. Today's curve supports today's valuation but does not determine the distribution of future portfolio values and interest income.</p>
 <p><strong>Objective.</strong> Given the information <span class="arithmatex">\(\mathcal F_t\)</span> available today, estimate the joint distribution of zero rates at horizon <span class="arithmatex">\(h\)</span> under <span class="arithmatex">\(\mathbb P\)</span>. Write <span class="arithmatex">\(\psi\)</span> for the model parameters and <span class="arithmatex">\(\mathbf R_t\)</span> for today's vector of zero rates.</p>
 <div class="arithmatex">\[
-\mathcal L^{\mathbb P}_{\psi}(\mathbf R_{t+h}\mid\mathcal F_t).
+\operatorname{Law}^{\mathbb P}_{\psi}(\mathbf R_{t+h}\mid\mathcal F_t).
 \]</div>
 <p>The inputs differ from the <span class="arithmatex">\(\mathbb Q\)</span> branch: a time series of market curves and potentially economic state variables, rather than a cross-section of option prices as calibration targets. The output is a predictive distribution, not an arbitrage-free pricing law.</p>
 <p><strong>Running example:</strong> daily euro-area government zero-coupon yield curves from the <a href="https://data.ecb.europa.eu/methodology/yield-curves">ECB Data Portal</a>, available from September 2004. Select maturities from 3 months to 30 years; predict the joint distribution 21 business days ahead.</p>
@@ -1095,12 +1073,12 @@
 <h2 id="2-dynamics">2. Dynamics</h2>
 <p>Specify a conditional law for the factors. A baseline joint model is VAR(1):</p>
 <div class="arithmatex">\[
-\mathbf X_{t+1}=\mathbf c+A\mathbf X_t+\mathbf u_{t+1},\qquad \mathbf u_{t+1}\sim\mathcal N(\mathbf 0,\Sigma).
+\mathbf X_{t+1}=\mathbf c+\Phi\mathbf X_t+\mathbf u_{t+1},\qquad \mathbf u_{t+1}\sim\mathcal N(\mathbf 0,\Sigma).
 \]</div>
-<p>PCA scores are contemporaneously uncorrelated in the estimation sample, not necessarily independent. Off-diagonal entries of <span class="arithmatex">\(A\)</span> capture cross-lag effects; <span class="arithmatex">\(\Sigma\)</span> captures innovation dependence. Independent factor models impose additional restrictions.</p>
+<p>PCA scores are contemporaneously uncorrelated in the estimation sample, not necessarily independent. Off-diagonal entries of <span class="arithmatex">\(\Phi\)</span> capture cross-lag effects; <span class="arithmatex">\(\Sigma\)</span> captures innovation dependence. Independent factor models impose additional restrictions.</p>
 <p>Simulate the fitted dynamics for 21 business days, then reconstruct each simulated yield curve. Alternatives include mean-reverting processes, time-varying volatility and regime-switching models.</p>
 <h2 id="3-estimation">3. Estimation</h2>
-<p>Estimate the PCA loadings using the training sample, then fit <span class="arithmatex">\(\mathbf c\)</span>, <span class="arithmatex">\(A\)</span> and <span class="arithmatex">\(\Sigma\)</span> by OLS and residual covariance (or Gaussian MLE). Check whether modelling levels is appropriate; persistent or nonstationary factors may require differences or a different specification.</p>
+<p>Estimate the PCA loadings using the training sample, then fit <span class="arithmatex">\(\mathbf c\)</span>, <span class="arithmatex">\(\Phi\)</span> and <span class="arithmatex">\(\Sigma\)</span> by OLS and residual covariance (or Gaussian MLE). Check whether modelling levels is appropriate; persistent or nonstationary factors may require differences or a different specification.</p>
 <h2 id="4-validation">4. Validation</h2>
 <ul>
 <li>Walk forward in time, re-estimating only with data available at each forecast date.</li>
@@ -1112,7 +1090,7 @@
 <div class="arithmatex">\[
 dr_t=\mu^{\mathbb P}(t,r_t)\,dt+\sigma(t,r_t)\,dW_t^{\mathbb P}.
 \]</div>
-<p>Under a valid equivalent change of measure, define the market price of risk <span class="arithmatex">\(\lambda\)</span> by</p>
+<p>Under a valid equivalent change of measure, define the market price of risk <span class="arithmatex">\(\lambda_t\)</span> by</p>
 <div class="arithmatex">\[
 dW_t^{\mathbb Q}=dW_t^{\mathbb P}+\lambda_t\,dt.
 \]</div>
@@ -1126,12 +1104,6 @@ dW_t^{\mathbb Q}=dW_t^{\mathbb P}+\lambda_t\,dt.
 <ul>
 <li><strong>Economic value / P&amp;L:</strong> simulate future curves under <span class="arithmatex">\(\mathbb P\)</span>; at each horizon, revalue the portfolio using the appropriate pricing map (<span class="arithmatex">\(\mathbb Q\)</span> valuation for derivatives where needed). The resulting distribution supports measures such as VaR and Expected Shortfall.</li>
 <li><strong>Interest income:</strong> simulate entire rate paths under <span class="arithmatex">\(\mathbb P\)</span> and combine them with balance-sheet, repricing and behavioural cash-flow assumptions to obtain an earnings distribution.</li>
-</ul>
-<h2 id="quality-checks">Quality checks</h2>
-<ul>
-<li>Validate walk-forward skill against a simple benchmark.</li>
-<li>Check marginal and joint distributional calibration (quantile coverage, energy score) and account for overlapping horizons.</li>
-<li>Check that the model is used for its purpose: <span class="arithmatex">\(\mathbb P\)</span> scenarios and risk measures, not <span class="arithmatex">\(\mathbb Q\)</span> pricing without an explicit risk-premium specification.</li>
 </ul>
 <h2 id="references">References</h2>
 <ul>
@@ -1259,7 +1231,7 @@ dW_t^{\mathbb Q}=dW_t^{\mathbb P}+\lambda_t\,dt.
       <script id="__config" type="application/json">{"annotate":null,"base":"../../../..","features":["navigation.indexes","navigation.instant","content.code.copy"],"redirect":null,"search":"../../../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../../../../assets/javascripts/bundle.40ef154a.min.js"></script>
+      <script src="../../../../assets/javascripts/bundle.3509a7a6.min.js"></script>
       
       
         <script src="../../../../js/mathjax.js"></script>

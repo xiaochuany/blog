@@ -38,7 +38,7 @@
       
       
       <link rel="icon" href="../../../../assets/images/favicon.png">
-      <meta name="generator" content="zensical-0.1.7">
+      <meta name="generator" content="zensical-0.1.8">
     
     
       
@@ -49,7 +49,7 @@
       
         
       
-      <link rel="stylesheet" href="../../../../assets/stylesheets/classic/main.8121bb91.min.css">
+      <link rel="stylesheet" href="../../../../assets/stylesheets/classic/main.87aac699.min.css">
       
         
           
@@ -365,17 +365,6 @@
         
       </ul>
     </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#quality-checks" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Quality checks
-      </span>
-    </span>
-  </a>
   
 </li>
       
@@ -831,17 +820,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#quality-checks" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Quality checks
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#references" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1040,7 +1018,7 @@
 </table>
 <p>Interest rate options are often quoted in implied volatility rather than price, using a specified reference pricing formula (e.g. Black, shifted Black or Bachelier). A collection of quotes across expiries, tenors and strikes describes the market's implied volatility surface.</p>
 <h2 id="2-unknown-model-parameters">2. Unknown model parameters</h2>
-<p>A model must reconcile its dynamics with today's curves. In Hull–White, Note 3 derived the drift coefficient <span class="arithmatex">\(\theta(t)\)</span> from the initial forward curve for any choice of mean-reversion speed <span class="arithmatex">\(a\)</span> and volatility <span class="arithmatex">\(\sigma\)</span>. The remaining parameter vector is <span class="arithmatex">\(\eta=(a,\sigma)\)</span>; the drift is recalculated whenever these parameters change.</p>
+<p>A model must reconcile its dynamics with today's curves. In Hull–White, Note 3 derived the time-dependent reversion level <span class="arithmatex">\(\theta_t\)</span> (equivalently the drift <span class="arithmatex">\(k\theta_t\)</span>) from the initial forward curve for any choice of mean-reversion speed <span class="arithmatex">\(k\)</span> and volatility <span class="arithmatex">\(\sigma\)</span>. The remaining parameter vector is <span class="arithmatex">\(\eta=(k,\sigma)\)</span>; the reversion level is recalculated whenever these parameters change.</p>
 <p>Other model families have different free parameters: for example, HJM requires a specification of the forward-curve volatility structure. Where the model has insufficient flexibility to reproduce the initial curves exactly, curve and option quotes may instead enter a joint fitting problem.</p>
 <h2 id="3-from-model-dynamics-to-market-quotations">3. From model dynamics to market quotations</h2>
 <p>The model and today's curves determine the value of an option through risk-neutral valuation. To compare it with a market implied volatility quote, express the calculated option price in the same quotation convention.</p>
@@ -1056,10 +1034,10 @@
 <p>Consider two at-the-money-forward European call options on zero-coupon bonds in a single-curve setting. Both options expire at <span class="arithmatex">\(T=1\)</span> year; their underlying bonds mature at different dates <span class="arithmatex">\(S&gt;T\)</span>.</p>
 <p>From the affine bond-pricing formula in Note 3, the forward bond price <span class="arithmatex">\(D(s,S)/D(s,T)\)</span> has deterministic relative diffusion coefficient <span class="arithmatex">\(\sigma[C(s,T)-C(s,S)]\)</span> under the <span class="arithmatex">\(T\)</span>-forward measure (using the bond maturing at <span class="arithmatex">\(T\)</span> as numeraire). Its root mean square over <span class="arithmatex">\([0,T]\)</span> is the annualized Black implied volatility:</p>
 <div class="arithmatex">\[
-\hat q(T,S;a,\sigma)=
+\hat q(T,S;k,\sigma)=
 \sigma\,C(T,S)
-\sqrt{\frac{1-e^{-2aT}}{2aT}},
-\qquad C(T,S)=\frac{1-e^{-a(S-T)}}{a}.
+\sqrt{\frac{1-e^{-2kT}}{2kT}},
+\qquad C(T,S)=\frac{1-e^{-k(S-T)}}{k}.
 \]</div>
 <p>Suppose we observe the following synthetic quotations:</p>
 <table>
@@ -1083,15 +1061,8 @@
 </tr>
 </tbody>
 </table>
-<p>One quote provides a single constraint on <span class="arithmatex">\((a,\sigma)\)</span>. Taking the longer-maturity quote divided by the shorter-maturity quote eliminates <span class="arithmatex">\(\sigma\)</span>: the ratio is <span class="arithmatex">\(1+e^{-a}+\cdots+e^{-4a}\)</span> (time measured in years), strictly decreasing in <span class="arithmatex">\(a&gt;0\)</span>. The level then determines <span class="arithmatex">\(\sigma\)</span>. The recovered parameters are approximately <span class="arithmatex">\(a=0.10\)</span> and <span class="arithmatex">\(\sigma=0.01\)</span>, with <span class="arithmatex">\(\theta(t)\)</span> determined by today's curve.</p>
+<p>One quote provides a single constraint on <span class="arithmatex">\((k,\sigma)\)</span>. Taking the longer-maturity quote divided by the shorter-maturity quote eliminates <span class="arithmatex">\(\sigma\)</span>: the ratio is <span class="arithmatex">\(1+e^{-k}+\cdots+e^{-4k}\)</span> (time measured in years), strictly decreasing in <span class="arithmatex">\(k&gt;0\)</span>. The level then determines <span class="arithmatex">\(\sigma\)</span>. The recovered parameters are approximately <span class="arithmatex">\(k=0.10\)</span> and <span class="arithmatex">\(\sigma=0.01\)</span>, with the reversion level <span class="arithmatex">\(\theta_t\)</span> determined by today's curve.</p>
 <p>This example illustrates <strong>identifiability</strong>: instruments with different rate sensitivities provide independent information. Practical calibration of caps and swaptions uses a broader set of expiries, tenors and strikes. A finite-dimensional model generally cannot match all observed quotes exactly.</p>
-<h2 id="quality-checks">Quality checks</h2>
-<ul>
-<li>Reprice the initial curves and option calibration instruments under their correct conventions.</li>
-<li>Check the fit relative to bid–ask spreads, including on liquid instruments outside the calibration set.</li>
-<li>Check the rank and conditioning of the calibration Jacobian and the stability of parameters and hedging sensitivities under quote perturbations.</li>
-<li>Check admissibility and whether the model can represent the option-price patterns relevant to its intended use.</li>
-</ul>
 <p>The resulting parameters describe risk-neutral dynamics. <a href="../../19/real-world-dynamics/">Note 5</a> considers estimation of real-world dynamics from historical curves.</p>
 <h2 id="references">References</h2>
 <ul>
@@ -1218,7 +1189,7 @@
       <script id="__config" type="application/json">{"annotate":null,"base":"../../../..","features":["navigation.indexes","navigation.instant","content.code.copy"],"redirect":null,"search":"../../../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../../../../assets/javascripts/bundle.40ef154a.min.js"></script>
+      <script src="../../../../assets/javascripts/bundle.3509a7a6.min.js"></script>
       
       
         <script src="../../../../js/mathjax.js"></script>
