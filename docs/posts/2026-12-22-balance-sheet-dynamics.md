@@ -27,18 +27,14 @@ During the day, borrowers repay €8m of principal, depositors withdraw €15m a
 
 Each bank has €10m available to meet €12m of net outflows. Would a €2m line suffice? That depends on when the repayments arrive.
 
-| Time | Bank | Event | Cash flow | Cash before funding | Line outstanding |
-|---|---|---|---:|---:|---:|
-| 08:00 | A | Opening | — | 10 | 0 |
-| 08:00 | B | Opening | — | 10 | 0 |
-| 09:00 | A | Repayment | +8 | 18 | 0 |
-| 09:00 | B | Withdrawal | −15 | −5 | 5 |
-| 12:00 | A | Withdrawal | −15 | 3 | 0 |
-| 12:00 | B | New lending | −5 | −10 | 10 |
-| 15:00 | A | New lending | −5 | −2 | 2 |
-| 15:00 | B | Repayment | +8 | −2 | 2 |
+| Time | Bank A | Cash before funding | Bank B | Cash before funding |
+|---|---|---:|---|---:|
+| 08:00 | Opening | 10 | Opening | 10 |
+| 09:00 | Repayment | 18 | Withdrawal | −5 |
+| 12:00 | Withdrawal | 3 | New lending | −10 |
+| 15:00 | New lending | −2 | Repayment | −2 |
 
-Cash flow is the event's effect on cash. Negative entries in **Cash before funding** show how much cash is missing before the line is used. **Line outstanding** is the cumulative amount borrowed net of repayments after any draw or repayment at that time. Suppose each bank can draw on a credit line whenever needed and uses incoming cash to repay it as soon as possible.
+Negative entries show how much cash is missing. Suppose each bank can draw on a credit line whenever needed and uses incoming cash to repay it as soon as possible.
 
 Bank A draws €2m at 15:00. Bank B draws €5m at 09:00 and another €5m at noon. The €8m received at 15:00 brings its borrowing back to €2m.
 
