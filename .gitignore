@@ -2,5 +2,7 @@
 __pycache__/
 .sesskey
 .hypothesis
+.playwright-mcp/
+.dsh-two-users-review/
 site/
 .venv/
