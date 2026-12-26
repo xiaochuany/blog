@@ -77,7 +77,7 @@ Discount factors, zero rates and instantaneous forward rates are equivalent repr
 
 Today's curves describe the current market state; they do not specify a probability law for future curves. Standard bonds and linear swaps can generally be valued from the relevant discounting and projection curves, even though floating-rate payments are stochastic. Nonlinear payoffs, such as options, generally require additional information about the distribution of future rates.
 
-| | Risk-neutral dynamics ($Q$) | Real-world dynamics ($P$) |
+| | Risk-neutral dynamics ($\mathbb Q$) | Real-world dynamics ($\mathbb P$) |
 |---|---|---|
 | Objective | Arbitrage-consistent valuation | Estimate future market uncertainty |
 | Inputs | Today's curves and traded option quotes | Historical curves and today's market state |
@@ -93,13 +93,7 @@ Real-world models estimate how curves evolve under the real-world probability me
 - **Risk measurement:** quantify sensitivities and the uncertainty of future economic value and interest income.
 - **Hedging:** identify exposures and use instruments to manage them.
 
-The two modelling perspectives are complementary. For example, generate future interest rate scenarios under $P$ and revalue the portfolio in each scenario using market-consistent pricing (including a $Q$ model where necessary). This links real-world uncertainty to valuation and risk management.
-
-## Quality checks
-
-- Distinguish administered rates, market observations and model-implied quantities.
-- Check that curves match the instrument, currency, index and collateral convention, and reprice the calibration instruments.
-- Check that the modelling objective and data match the intended application.
+The two modelling perspectives are complementary. For example, generate future interest rate scenarios under $\mathbb P$ and revalue the portfolio in each scenario using market-consistent pricing (including a $\mathbb Q$ model where necessary). This links real-world uncertainty to valuation and risk management.
 
 ## References
 

@@ -18,7 +18,7 @@ slug: real-world-dynamics
 **Objective.** Given the information $\mathcal F_t$ available today, estimate the joint distribution of zero rates at horizon $h$ under $\mathbb P$. Write $\psi$ for the model parameters and $\mathbf R_t$ for today's vector of zero rates.
 
 $$
-\mathcal L^{\mathbb P}_{\psi}(\mathbf R_{t+h}\mid\mathcal F_t).
+\operatorname{Law}^{\mathbb P}_{\psi}(\mathbf R_{t+h}\mid\mathcal F_t).
 $$
 
 The inputs differ from the $\mathbb Q$ branch: a time series of market curves and potentially economic state variables, rather than a cross-section of option prices as calibration targets. The output is a predictive distribution, not an arbitrage-free pricing law.
@@ -57,16 +57,16 @@ Estimate the loading matrix $L$ by PCA and retain three factors in $\mathbf X_t$
 Specify a conditional law for the factors. A baseline joint model is VAR(1):
 
 $$
-\mathbf X_{t+1}=\mathbf c+A\mathbf X_t+\mathbf u_{t+1},\qquad \mathbf u_{t+1}\sim\mathcal N(\mathbf 0,\Sigma).
+\mathbf X_{t+1}=\mathbf c+\Phi\mathbf X_t+\mathbf u_{t+1},\qquad \mathbf u_{t+1}\sim\mathcal N(\mathbf 0,\Sigma).
 $$
 
-PCA scores are contemporaneously uncorrelated in the estimation sample, not necessarily independent. Off-diagonal entries of $A$ capture cross-lag effects; $\Sigma$ captures innovation dependence. Independent factor models impose additional restrictions.
+PCA scores are contemporaneously uncorrelated in the estimation sample, not necessarily independent. Off-diagonal entries of $\Phi$ capture cross-lag effects; $\Sigma$ captures innovation dependence. Independent factor models impose additional restrictions.
 
 Simulate the fitted dynamics for 21 business days, then reconstruct each simulated yield curve. Alternatives include mean-reverting processes, time-varying volatility and regime-switching models.
 
 ## 3. Estimation
 
-Estimate the PCA loadings using the training sample, then fit $\mathbf c$, $A$ and $\Sigma$ by OLS and residual covariance (or Gaussian MLE). Check whether modelling levels is appropriate; persistent or nonstationary factors may require differences or a different specification.
+Estimate the PCA loadings using the training sample, then fit $\mathbf c$, $\Phi$ and $\Sigma$ by OLS and residual covariance (or Gaussian MLE). Check whether modelling levels is appropriate; persistent or nonstationary factors may require differences or a different specification.
 
 ## 4. Validation
 
@@ -82,7 +82,7 @@ $$
 dr_t=\mu^{\mathbb P}(t,r_t)\,dt+\sigma(t,r_t)\,dW_t^{\mathbb P}.
 $$
 
-Under a valid equivalent change of measure, define the market price of risk $\lambda$ by
+Under a valid equivalent change of measure, define the market price of risk $\lambda_t$ by
 
 $$
 dW_t^{\mathbb Q}=dW_t^{\mathbb P}+\lambda_t\,dt.
@@ -102,12 +102,6 @@ The diffusion coefficient is unchanged, while the drift changes. Historical data
 
 - **Economic value / P&L:** simulate future curves under $\mathbb P$; at each horizon, revalue the portfolio using the appropriate pricing map ($\mathbb Q$ valuation for derivatives where needed). The resulting distribution supports measures such as VaR and Expected Shortfall.
 - **Interest income:** simulate entire rate paths under $\mathbb P$ and combine them with balance-sheet, repricing and behavioural cash-flow assumptions to obtain an earnings distribution.
-
-## Quality checks
-
-- Validate walk-forward skill against a simple benchmark.
-- Check marginal and joint distributional calibration (quantile coverage, energy score) and account for overlapping horizons.
-- Check that the model is used for its purpose: $\mathbb P$ scenarios and risk measures, not $\mathbb Q$ pricing without an explicit risk-premium specification.
 
 ## References
 

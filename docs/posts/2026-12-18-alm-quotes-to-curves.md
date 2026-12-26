@@ -20,7 +20,7 @@ slug: curve-construction
 
 We know the instruments, their contract specifications and their observed market quotations $q_i$, for $i=1,\ldots,n$.
 
-The unknowns are today's discounting and, where needed, projection curves. At a fixed observation date $t$, write $D(T)$ for the discount factor to a payment $T$ years after $t$. For simplicity we use a common valuation and settlement reference date in the equations below; actual instrument-specific settlement conventions must be accounted for.
+The unknowns are today's discounting and, where needed, projection curves. At the observation date, relabel time so that today is $t=0$. Write $D(T)=D(0,T)$ for the discount factor to a payment at maturity $T$ (years from today). For simplicity we use a common valuation and settlement reference date in the equations below; actual instrument-specific settlement conventions must be accounted for.
 
 | Curve | Economic role | Illustrative market inputs |
 |---|---|---|
@@ -43,13 +43,13 @@ $$
 V=\sum_j C_jD(T_j).
 $$
 
-For a zero-coupon security with a single payment $F$, this reduces to $V=FD(T)$. For example, a payment of 100 in one year quoted at a price of 95 directly determines $D(1)=0.95$.
+For a zero-coupon security with a single payment $C_T$, this reduces to $V=C_TD(T)$. For example, a payment of 100 in one year quoted at a price of 95 directly determines $D(1)=0.95$.
 
 The calculated quotation, denoted by $\hat q_i(D)$ for instrument $i$, might be a dirty price, a clean price after subtracting accrued interest, or a yield to maturity obtained using the appropriate rate convention.
 
 ### Floating cash flows and projection curves
 
-**Forward rates.** A forward rate $F(t;T_1,T_2)$ is the annualized simple interest rate used at time $t$ to project a floating payment accruing from $T_1$ to $T_2$. For a fixed observation date, index and tenor, it is a function of $T_1$: the **projection curve**.
+**Forward rates.** At the fixed observation date $t=0$, a forward rate $F(0;T_1,T_2)$ is the annualized simple interest rate used to project a floating payment accruing from $T_1$ to $T_2$. For a fixed index and tenor, it is a function of $T_1$: the **projection curve**.
 
 **Direct observation.** A forward rate contract receiving floating and paying fixed interest at rate $K$, both at $T_2$, with notional $N$ and accrual fraction $\delta$, has value
 
@@ -80,12 +80,12 @@ Starting with $\widetilde D(0)=1$, the pseudo-discount factors are obtained recu
 
 ### Interest rate swaps
 
-**The contract.** An interest rate swap exchanges fixed and floating interest payments over successive accrual periods. The par swap rate $S$ is the fixed rate that makes the two legs equal in present value.
+**The contract.** An interest rate swap exchanges fixed and floating interest payments over successive accrual periods. The par swap rate $R_{\mathrm{swap}}$ is the fixed rate that makes the two legs equal in present value.
 
 For aligned payment dates $T_1,\ldots,T_m$, matching accrual fractions $\delta_j$ and no payment lag, the par rate is a discounted weighted average of the projected forward rates $F_j$:
 
 $$
-S=\frac{\sum_{j=1}^{m}\delta_j D(T_j)F_j}
+R_{\mathrm{swap}}=\frac{\sum_{j=1}^{m}\delta_j D(T_j)F_j}
 {\sum_{j=1}^{m}\delta_j D(T_j)}.
 $$
 
@@ -116,10 +116,10 @@ The interpolation choice matters: even when two curves agree at the maturity pil
 For example, if discount factors at $p$ pillars are the free parameters, write
 
 $$
-\theta=(D(T_1),\ldots,D(T_p)).
+\boldsymbol{\xi}=(D(T_1),\ldots,D(T_p)).
 $$
 
-Denote the corresponding interpolated curve by $D_\theta$. For a multi-curve problem, $\theta$ includes the parameters of all curves being calibrated.
+Denote the corresponding interpolated curve by $D_{\boldsymbol{\xi}}$. For a multi-curve problem, $\boldsymbol{\xi}$ includes the parameters of all curves being calibrated.
 
 ## 4. Calibration
 
@@ -130,20 +130,20 @@ Once we have a parametrization, the problem becomes finite-dimensional: find the
 For selected instruments, exact repricing means
 
 $$
-\hat q_i(D_{\hat\theta})=q_i,\qquad i=1,\ldots,n.
+\hat q_i(D_{\hat{\boldsymbol{\xi}}})=q_i,\qquad i=1,\ldots,n.
 $$
 
 Alternatively, use an approximate fitting objective:
 
 $$
-\hat\theta=\arg\min_\theta
+\hat{\boldsymbol{\xi}}=\arg\min_{\boldsymbol{\xi}}
 \left\{
-\sum_{i=1}^{n} w_i\big[\hat q_i(D_\theta)-q_i\big]^2
-+\lambda R(\theta)
+\sum_{i=1}^{n} w_i\big[\hat q_i(D_{\boldsymbol{\xi}})-q_i\big]^2
++\rho\,\Omega(\boldsymbol{\xi})
 \right\}.
 $$
 
-The non-negative weights $w_i$ account for differences in quotation units, reliability and liquidity (e.g. bid–ask spreads); $R$ can penalize undesirable curve features such as lack of smoothness, with strength $\lambda\geq0$.
+The non-negative weights $w_i$ account for differences in quotation units, reliability and liquidity (e.g. bid–ask spreads); $\Omega$ can penalize undesirable curve features such as lack of smoothness, with strength $\rho\geq0$.
 
 Exact repricing, when attainable, gives the global minimum of the unregularized squared-error objective (zero). Regularization or additional constraints can change the calibration target.
 
@@ -154,7 +154,7 @@ The number of observations alone does not establish that the parameters are iden
 Consider the pricing Jacobian
 
 $$
-J_{ik}=\frac{\partial\hat q_i(D_\theta)}{\partial\theta_k}.
+J_{ik}=\frac{\partial\hat q_i(D_{\boldsymbol{\xi}})}{\partial\xi_k}.
 $$
 
 At a regular solution, full column rank establishes local identifiability. Poor conditioning indicates that small changes in quotes may produce large changes in calibrated parameters.
@@ -206,12 +206,6 @@ Today's curves are sufficient valuation inputs for many instruments, including s
 Nonlinear payoffs, such as options, depend on additional properties of the future rate distribution. Two stochastic models can be consistent with exactly the same initial curves yet produce different option prices.
 
 Today's curves describe the current market state; they are constraints on a stochastic model, not a law for its evolution. [Note 3](2026-12-18-alm-short-rate-models.md) introduces such dynamics, and [Note 4](2026-12-18-alm-model-calibration.md) uses additional market information to calibrate them.
-
-## Quality checks
-
-- Recalculate instrument quotations under the correct quotation and settlement conventions; compare with market quotes and bid–ask spreads.
-- Check identifiability, conditioning, economic consistency, and the effects of interpolation and extrapolation.
-- Check market-quote sensitivities and hedging behaviour. For an invertible exact pricing Jacobian, $\partial\hat\theta/\partial q=J^{-1}$.
 
 ## References
 

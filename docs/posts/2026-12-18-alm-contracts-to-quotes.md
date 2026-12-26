@@ -49,10 +49,10 @@ The coupon rate is a contractual parameter, not a market yield. Original maturit
 
 ## 2. Valuation
 
-Given a settlement date $s$ and appropriate discount factors $D(s,T_i)$, the value of the remaining deterministic cash flows is
+Given a settlement date $t$ and appropriate discount factors $D(t,T_i)$, the value of the remaining deterministic cash flows is
 
 $$
-P_{\mathrm{dirty}}(s)=\sum_{T_i>s} C_iD(s,T_i).
+P_{\mathrm{dirty}}(t)=\sum_{T_i>t} C_iD(t,T_i).
 $$
 
 The value above is the **dirty price**: the full settlement amount before fees.
@@ -62,7 +62,7 @@ When a bond changes hands between coupon dates, the buyer receives the entire ne
 For a regular coupon period with coupon payment $c$, previous coupon date $T_-$ and next coupon date $T_+$, US Treasury notes and bonds use
 
 $$
-AI(s)=c\frac{\operatorname{days}(T_-,s)}{\operatorname{days}(T_-,T_+)}.
+AI(t)=c\frac{\operatorname{days}(T_-,t)}{\operatorname{days}(T_-,T_+)}.
 $$
 
 The **clean price** excludes this mechanical accrual:
@@ -85,15 +85,15 @@ Three choices need to be distinguished:
 
 ### Single cash flow
 
-For a security with price $P$ and a single future cash flow $F$, the implied discount factor is $P/F$ and the accumulation factor is its reciprocal, $F/P$.
+For a security with price $P$ and a single future cash flow $C_T$, the implied discount factor is $P/C_T$ and the accumulation factor is its reciprocal, $C_T/P$.
 
-For a year fraction $t$, common ways to express a discount factor as a rate are
+For a year fraction $\tau$ from the settlement date $t$, common ways to express the discount factor $D(t,t+\tau)$ as a rate are
 
 $$
 \begin{aligned}
-\text{Discount basis:}\quad &D(t)=1-dt\\
-\text{Simple interest:}\quad &D(t)=(1+rt)^{-1}\\
-\text{Compounding:}\quad &D(t)=(1+y/m)^{-mt}.
+\text{Discount basis:}\quad &D(t,t+\tau)=1-d\tau\\
+\text{Simple interest:}\quad &D(t,t+\tau)=(1+r\tau)^{-1}\\
+\text{Compounding:}\quad &D(t,t+\tau)=(1+y/m)^{-m\tau}.
 \end{aligned}
 $$
 
@@ -103,9 +103,9 @@ The money market is the market for short-term borrowing and lending, typically u
 
 $$
 \begin{aligned}
-d_{\mathrm{bank}}&=\frac{F-P}{F}\frac{360}{n}\\
-r_{\mathrm{MM}}&=\frac{F-P}{P}\frac{360}{n}\\
-y_{\mathrm{BEY}}&=\frac{F-P}{P}\frac{365}{n}.
+d_{\mathrm{bank}}&=\frac{N-P}{N}\frac{360}{n}\\
+r_{\mathrm{MM}}&=\frac{N-P}{P}\frac{360}{n}\\
+y_{\mathrm{BEY}}&=\frac{N-P}{P}\frac{365}{n}.
 \end{aligned}
 $$
 
@@ -116,24 +116,24 @@ The bank discount rate uses face value; the money-market yield (MMY) and bond-eq
 Yield to maturity (YTM) is a single rate that reproduces the observed dirty price under a specified discounting convention:
 
 $$
-P_{\mathrm{dirty}}=\sum_i C_iD_y(s,T_i).
+P_{\mathrm{dirty}}=\sum_i C_iD_y(t,T_i).
 $$
 
 The yield-implied factors $D_y$ need not be the market discount curve used to value each cash flow.
 
-For a regular semiannual bond, denote by $\alpha$ the fraction of a coupon period from settlement to the next unpaid coupon. For Treasuries, use actual days over actual days in the coupon period. Number the remaining cash flows $C_1,\ldots,C_N$, including principal at maturity. Then
+For a regular semiannual bond, denote by $\nu$ the fraction of a coupon period from settlement to the next unpaid coupon. For Treasuries, use actual days over actual days in the coupon period. Number the remaining cash flows $C_1,\ldots,C_N$, including principal at maturity. Then
 
 $$
 P_{\mathrm{dirty}}=
-f_\alpha(y)\sum_{k=1}^{N}\frac{C_k}{(1+y/2)^{k-1}}.
+f_\nu(y)\sum_{k=1}^{N}\frac{C_k}{(1+y/2)^{k-1}}.
 $$
 
 Full coupon periods use semiannual compounding. The initial fractional period admits different conventions:
 
-| Convention | Fractional-period factor $f_\alpha(y)$ |
+| Convention | Fractional-period factor $f_\nu(y)$ |
 |---|---|
-| Fractional compounding (street formula) | $(1+y/2)^{-\alpha}$ |
-| Official US Treasury convention | $(1+\alpha y/2)^{-1}$ |
+| Fractional compounding (street formula) | $(1+y/2)^{-\nu}$ |
+| Official US Treasury convention | $(1+\nu y/2)^{-1}$ |
 
 Both agree for a full coupon period and on coupon dates. Fractional compounding satisfies the multiplicative property for a constant yield; simple discounting within the fractional period does not. This makes the treatment of fractional periods an additional convention, not a contractual feature. Market data providers may use fractional compounding even when the official Treasury formula uses simple interest; verify the convention applicable to the quote.
 
@@ -200,13 +200,6 @@ $$
 $$
 
 giving $y\approx5.511\%$. Using the official Treasury simple-interest treatment instead gives $y\approx5.449\%$. The price and cash flows are identical; only the convention differs.
-
-## Quality checks
-
-- Identify the actual security, cash-flow schedule and settlement date.
-- Decode the quotation correctly (price vs yield, bid vs ask, decimal vs fractional notation).
-- Reconcile clean price, accrued interest and dirty price.
-- Reproduce the quoted yield under the provider's stated or empirically verified convention.
 
 ## Why market valuations change
 

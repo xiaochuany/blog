@@ -49,14 +49,14 @@ $$
 B_t=\exp\left(\int_0^t r_s\,ds\right).
 $$
 
-**No-arbitrage valuation.** Let $\mathbb Q$ be a risk-neutral measure associated with the numeraire $B_t$, and $\mathcal F_t$ the information available at time $t$. For a traded claim with a single payoff $X_T$, its value in units of the numeraire is a martingale under $\mathbb Q$ (assuming integrability). Its terminal value in these units is $X_T/B_T$. Therefore
+**No-arbitrage valuation.** Let $\mathbb Q$ be a risk-neutral measure associated with the numeraire $B_t$, and $\mathcal F_t$ the information available at time $t$. For a traded claim with a single payoff $H_T$, its value in units of the numeraire is a martingale under $\mathbb Q$ (assuming integrability). Its terminal value in these units is $H_T/B_T$. Therefore
 
 $$
-V_t(X_T)=B_t\,\mathbb E^{\mathbb Q}\!\left[\frac{X_T}{B_T}\mid\mathcal F_t\right]
-=\mathbb E^{\mathbb Q}\!\left[e^{-\int_t^T r_s\,ds}X_T\mid\mathcal F_t\right].
+V_t(H_T)=B_t\,\mathbb E^{\mathbb Q}\!\left[\frac{H_T}{B_T}\mid\mathcal F_t\right]
+=\mathbb E^{\mathbb Q}\!\left[e^{-\int_t^T r_s\,ds}H_T\mid\mathcal F_t\right].
 $$
 
-**Consistency between short-rate and forward-curve dynamics.** For a zero-coupon bond, $X_T=1$ and $V_t(1)=D(t,T)$. Substituting the forward-curve representation from Section 1 yields
+**Consistency between short-rate and forward-curve dynamics.** For a zero-coupon bond, $H_T=1$ and $V_t(1)=D(t,T)$. Substituting the forward-curve representation from Section 1 yields
 
 $$
 \boxed{
@@ -81,15 +81,15 @@ For a Markovian one-factor model, the conditional law of future short rates depe
 
 | Model | Drift $\mu(t,r)$ | Instantaneous variance $\sigma(t,r)^2$ | Main feature |
 |---|---|---|---|
-| Vasicek | $a(b-r)$ | $\sigma^2$ | Gaussian mean reversion |
-| Hull–White | $\theta(t)-ar$ | $\sigma^2$ | Gaussian; flexible initial curve |
-| Cox–Ingersoll–Ross (CIR) | $a(b-r)$ | $\sigma^2r$ | Non-negative rates |
+| Vasicek | $k(\theta-r)$ | $\sigma^2$ | Gaussian mean reversion |
+| Hull–White | $k(\theta_t-r)$ | $\sigma^2$ | Gaussian; flexible initial curve |
+| Cox–Ingersoll–Ross (CIR) | $k(\theta-r)$ | $\sigma^2r$ | Non-negative rates |
 
-In Vasicek and CIR, $a$ controls mean-reversion speed and $b$ the long-run mean. Gaussian models allow negative rates. In CIR, square-root volatility preserves non-negativity for admissible parameters; the Feller condition $2ab\geq\sigma^2$ ensures that a strictly positive initial rate stays strictly positive.
+In Vasicek and CIR, $k$ controls mean-reversion speed and $\theta$ the long-run mean. Gaussian models allow negative rates. In CIR, square-root volatility preserves non-negativity for admissible parameters; the Feller condition $2k\theta\geq\sigma^2$ ensures that a strictly positive initial rate stays strictly positive.
 
 ### Affine term structure
 
-All three models have affine drift and instantaneous variance: $\mu(t,r)=b_0(t)+b_1(t)r$ and $\sigma(t,r)^2=a_0(t)+a_1(t)r$, with deterministic coefficients.
+All three models have affine drift and instantaneous variance: $\mu(t,r)=\mu_0(t)+\mu_1(t)r$ and $v(t,r)=\sigma(t,r)^2=v_0(t)+v_1(t)r$, with deterministic coefficients.
 
 Seek a bond price of the form
 
@@ -100,36 +100,36 @@ $$
 with deterministic functions $A$ and $C$. The martingale condition from Section 2 requires the drift of $D(t,T)/B_t$ to vanish. Applying Itô's formula and dividing by its current value gives
 
 $$
-0=\underbrace{\partial_t A-b_0C+\tfrac12a_0C^2}_{\text{constant}}
-+\underbrace{\left(-\partial_t C-b_1C+\tfrac12a_1C^2-1\right)}_{\text{linear coefficient}}r_t.
+0=\underbrace{\partial_t A-\mu_0C+\tfrac12v_0C^2}_{\text{constant}}
++\underbrace{\left(-\partial_t C-\mu_1C+\tfrac12v_1C^2-1\right)}_{\text{linear coefficient}}r_t.
 $$
 
 Setting both coefficients to zero gives two deterministic ODEs, with terminal conditions $A(T,T)=C(T,T)=0$. Solving them and verifying that the discounted candidate is a true martingale establishes the exponential-affine formula for the bond price through Section 2's valuation relation.
 
 ## 4. Consistency with today's curve
 
-With constant parameters, Vasicek and CIR generate particular families of initial curves. Hull–White introduces a time-dependent drift coefficient $\theta(t)$, providing enough flexibility to reproduce a sufficiently regular initial discount curve exactly.
+With constant parameters, Vasicek and CIR generate particular families of initial curves. Hull–White introduces a time-dependent reversion level $\theta_t$ through the drift $k(\theta_t-r_t)$, providing enough flexibility to reproduce a sufficiently regular initial discount curve exactly.
 
-For Hull–White with constant $a>0$ and $\sigma$, the affine ODEs from Section 3 reduce to $\partial_s C=aC-1$ and $\partial_s A=\theta(s)C-\frac12\sigma^2 C^2$. The first equation, with $C(T,T)=0$, yields $C(s,T)=(1-e^{-a(T-s)})/a$.
+For Hull–White with constant $k>0$ and $\sigma$, the affine ODEs from Section 3 reduce to $\partial_s C=kC-1$ and $\partial_s A=k\theta_s C-\frac12\sigma^2 C^2$. The first equation, with $C(T,T)=0$, yields $C(s,T)=(1-e^{-k(T-s)})/k$.
 
 Integrating the second ODE with $A(T,T)=0$ and differentiating $-\log D(0,T)$ with respect to maturity gives
 
 $$
-f(0,T)=r_0e^{-aT}
-+\int_0^T\theta(s)e^{-a(T-s)}\,ds
--\frac{\sigma^2}{2a^2}(1-e^{-aT})^2.
+f(0,T)=r_0e^{-kT}
++\int_0^T k\theta_s e^{-k(T-s)}\,ds
+-\frac{\sigma^2}{2k^2}(1-e^{-kT})^2.
 $$
 
-This is an integral equation for the unknown drift coefficient. Applying the differential operator $\partial_T+a$ to both sides yields
+This is an integral equation for the unknown reversion level $\theta_s$. Applying the differential operator $\partial_T+k$ to both sides yields
 
 $$
-\theta(T)=
+k\theta_T=
 \frac{\partial f(0,T)}{\partial T}
-+af(0,T)
-+\frac{\sigma^2}{2a}(1-e^{-2aT}).
++kf(0,T)
++\frac{\sigma^2}{2k}(1-e^{-2kT}).
 $$
 
-For each choice of $a$ and $\sigma$, the drift coefficient is determined by the initial curve, with $r_0=f(0,0)$. Thus many different dynamics can reproduce the same curve. Option prices provide additional constraints on the remaining parameters.
+For each choice of $k$ and $\sigma$, the reversion level is determined by the initial curve, with $r_0=f(0,0)$. Thus many different dynamics can reproduce the same curve. Option prices provide additional constraints on the remaining parameters.
 
 ## 5. Beyond one-factor short-rate models
 
@@ -147,37 +147,31 @@ The choice of state variables and dynamics determines the range of curve movemen
 In the **Heath–Jarrow–Morton (HJM) framework**, today's discount curve supplies the initial condition $f(0,T)=-\partial_T\log D(0,T)$. The unknown is the evolving instantaneous forward curve $f(t,\cdot)$. For each fixed maturity $T$, suppose that under $\mathbb Q$,
 
 $$
-df(t,T)=\alpha(t,T)\,dt+s(t,T)\,dW_t^{\mathbb Q},\qquad 0\le t\le T.
+df(t,T)=\alpha(t,T)\,dt+\sigma(t,T)\,dW_t^{\mathbb Q},\qquad 0\le t\le T.
 $$
 
-In this one-factor model, the same Brownian motion drives all maturities. We specify the volatility $s(t,T)$, either as a deterministic function or as a rule that can depend on the evolving curve. What drift $\alpha$ is consistent with no-arbitrage?
+In this one-factor model, the same Brownian motion drives all maturities. We specify the volatility $\sigma(t,T)$, either as a deterministic function or as a rule that can depend on the evolving curve. What drift $\alpha$ is consistent with no-arbitrage?
 
 **Drift restriction.** As in Section 3, the discounted bond price must have zero drift. In $\log D(t,T)=-\int_t^T f(t,u)\,du$, the moving lower limit contributes $f(t,t)\,dt=r_t\,dt$, which cancels $d\log B_t$. Under sufficient regularity to integrate the dynamics across maturities, Itô's formula for $D(t,T)/B_t$ therefore gives
 
 $$
 0=-\int_t^T\alpha(t,u)\,du
-+\frac12\left(\int_t^T s(t,u)\,du\right)^2.
++\frac12\left(\int_t^T \sigma(t,u)\,du\right)^2.
 $$
 
 Differentiating with respect to $T$ determines the drift for every maturity.
 
 $$
-\boxed{\alpha(t,T)=s(t,T)\int_t^T s(t,u)\,du.}
+\boxed{\alpha(t,T)=\sigma(t,T)\int_t^T\sigma(t,u)\,du.}
 $$
 
-**Hull–White as a special case.** Starting from the Hull–White SDE for $r_t$, we derive the SDE for $f(t,T)$ at fixed maturity $T$ to identify its diffusion coefficient $s(t,T)$. From Section 3, $f(t,T)=-\partial_T A(t,T)+\partial_T C(t,T)\,r_t$. Only $r_t$ contributes to the diffusion term. Using $C$ from Section 4 gives
+**Hull–White as a special case.** Starting from the Hull–White SDE for $r_t$, we derive the SDE for $f(t,T)$ at fixed maturity $T$ to identify its diffusion coefficient $\sigma(t,T)$. From Section 3, $f(t,T)=-\partial_T A(t,T)+\partial_T C(t,T)\,r_t$. Only $r_t$ contributes to the diffusion term. Using $C$ from Section 4 gives
 
 $$
-s(t,T)=\sigma\,\partial_T C(t,T)=\sigma e^{-a(T-t)}.
+\sigma(t,T)=\sigma\,\partial_T C(t,T)=\sigma e^{-k(T-t)}.
 $$
 
 With the same initial curve, this volatility and the HJM drift restriction reproduce the Hull–White forward-rate dynamics.
-
-## Quality checks
-
-- Reproduce today's discount curve and check arbitrage consistency.
-- Check the admissibility and economic behaviour of the rate dynamics.
-- Assess whether the model can represent the curve movements and rate distributions relevant to the instruments being valued.
 
 [Note 4](2026-12-18-alm-model-calibration.md) develops the inverse problem of calibrating risk-neutral dynamics to market quotes, including caps, floors and swaptions. [Note 5](2026-12-19-alm-real-world-rate-dynamics.md) studies future curve distributions under the real-world measure $\mathbb P$.
 

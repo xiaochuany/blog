@@ -28,7 +28,7 @@ Interest rate options are often quoted in implied volatility rather than price, 
 
 ## 2. Unknown model parameters
 
-A model must reconcile its dynamics with today's curves. In Hull–White, Note 3 derived the drift coefficient $\theta(t)$ from the initial forward curve for any choice of mean-reversion speed $a$ and volatility $\sigma$. The remaining parameter vector is $\eta=(a,\sigma)$; the drift is recalculated whenever these parameters change.
+A model must reconcile its dynamics with today's curves. In Hull–White, Note 3 derived the time-dependent reversion level $\theta_t$ (equivalently the drift $k\theta_t$) from the initial forward curve for any choice of mean-reversion speed $k$ and volatility $\sigma$. The remaining parameter vector is $\eta=(k,\sigma)$; the reversion level is recalculated whenever these parameters change.
 
 Other model families have different free parameters: for example, HJM requires a specification of the forward-curve volatility structure. Where the model has insufficient flexibility to reproduce the initial curves exactly, curve and option quotes may instead enter a joint fitting problem.
 
@@ -58,10 +58,10 @@ Consider two at-the-money-forward European call options on zero-coupon bonds in 
 From the affine bond-pricing formula in Note 3, the forward bond price $D(s,S)/D(s,T)$ has deterministic relative diffusion coefficient $\sigma[C(s,T)-C(s,S)]$ under the $T$-forward measure (using the bond maturing at $T$ as numeraire). Its root mean square over $[0,T]$ is the annualized Black implied volatility:
 
 $$
-\hat q(T,S;a,\sigma)=
+\hat q(T,S;k,\sigma)=
 \sigma\,C(T,S)
-\sqrt{\frac{1-e^{-2aT}}{2aT}},
-\qquad C(T,S)=\frac{1-e^{-a(S-T)}}{a}.
+\sqrt{\frac{1-e^{-2kT}}{2kT}},
+\qquad C(T,S)=\frac{1-e^{-k(S-T)}}{k}.
 $$
 
 Suppose we observe the following synthetic quotations:
@@ -71,16 +71,9 @@ Suppose we observe the following synthetic quotations:
 | 1 year | 2 years | 0.9060% |
 | 1 year | 6 years | 3.7459% |
 
-One quote provides a single constraint on $(a,\sigma)$. Taking the longer-maturity quote divided by the shorter-maturity quote eliminates $\sigma$: the ratio is $1+e^{-a}+\cdots+e^{-4a}$ (time measured in years), strictly decreasing in $a>0$. The level then determines $\sigma$. The recovered parameters are approximately $a=0.10$ and $\sigma=0.01$, with $\theta(t)$ determined by today's curve.
+One quote provides a single constraint on $(k,\sigma)$. Taking the longer-maturity quote divided by the shorter-maturity quote eliminates $\sigma$: the ratio is $1+e^{-k}+\cdots+e^{-4k}$ (time measured in years), strictly decreasing in $k>0$. The level then determines $\sigma$. The recovered parameters are approximately $k=0.10$ and $\sigma=0.01$, with the reversion level $\theta_t$ determined by today's curve.
 
 This example illustrates **identifiability**: instruments with different rate sensitivities provide independent information. Practical calibration of caps and swaptions uses a broader set of expiries, tenors and strikes. A finite-dimensional model generally cannot match all observed quotes exactly.
-
-## Quality checks
-
-- Reprice the initial curves and option calibration instruments under their correct conventions.
-- Check the fit relative to bid–ask spreads, including on liquid instruments outside the calibration set.
-- Check the rank and conditioning of the calibration Jacobian and the stability of parameters and hedging sensitivities under quote perturbations.
-- Check admissibility and whether the model can represent the option-price patterns relevant to its intended use.
 
 The resulting parameters describe risk-neutral dynamics. [Note 5](2026-12-19-alm-real-world-rate-dynamics.md) considers estimation of real-world dynamics from historical curves.
 
