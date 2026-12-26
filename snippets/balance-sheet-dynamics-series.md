@@ -3,7 +3,7 @@
     | No. | Note | Central question |
     |---|---|---|
     | 0 | [The big picture](2026-12-22-balance-sheet-dynamics.md) | Why can identical closing balances conceal different funding needs? |
-    | 1 | Financial events and accounting transformations | Which positions change when a transaction takes place? |
+    | 1 | [Financial events and accounting transformations](2026-12-26-bsd-financial-events.md) | Which positions change when a transaction takes place? |
     | 2 | Contractual obligations | Which payments can we schedule from the contracts alone? |
     | 3 | Customer behaviour | How do customer decisions change the timing and amounts of payments? |
     | 4 | Payment flows and settlement | What happens between initiating a payment and settling it? |
