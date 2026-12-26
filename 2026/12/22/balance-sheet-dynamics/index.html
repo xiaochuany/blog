@@ -942,81 +942,44 @@
 <thead>
 <tr>
 <th>Time</th>
-<th>Bank</th>
-<th>Event</th>
-<th style="text-align: right;">Cash flow</th>
+<th>Bank A</th>
 <th style="text-align: right;">Cash before funding</th>
-<th style="text-align: right;">Line outstanding</th>
+<th>Bank B</th>
+<th style="text-align: right;">Cash before funding</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>08:00</td>
-<td>A</td>
 <td>Opening</td>
-<td style="text-align: right;">—</td>
 <td style="text-align: right;">10</td>
-<td style="text-align: right;">0</td>
-</tr>
-<tr>
-<td>08:00</td>
-<td>B</td>
 <td>Opening</td>
-<td style="text-align: right;">—</td>
 <td style="text-align: right;">10</td>
-<td style="text-align: right;">0</td>
 </tr>
 <tr>
 <td>09:00</td>
-<td>A</td>
 <td>Repayment</td>
-<td style="text-align: right;">+8</td>
 <td style="text-align: right;">18</td>
-<td style="text-align: right;">0</td>
-</tr>
-<tr>
-<td>09:00</td>
-<td>B</td>
 <td>Withdrawal</td>
-<td style="text-align: right;">−15</td>
 <td style="text-align: right;">−5</td>
-<td style="text-align: right;">5</td>
 </tr>
 <tr>
 <td>12:00</td>
-<td>A</td>
 <td>Withdrawal</td>
-<td style="text-align: right;">−15</td>
 <td style="text-align: right;">3</td>
-<td style="text-align: right;">0</td>
-</tr>
-<tr>
-<td>12:00</td>
-<td>B</td>
 <td>New lending</td>
-<td style="text-align: right;">−5</td>
 <td style="text-align: right;">−10</td>
-<td style="text-align: right;">10</td>
 </tr>
 <tr>
 <td>15:00</td>
-<td>A</td>
 <td>New lending</td>
-<td style="text-align: right;">−5</td>
 <td style="text-align: right;">−2</td>
-<td style="text-align: right;">2</td>
-</tr>
-<tr>
-<td>15:00</td>
-<td>B</td>
 <td>Repayment</td>
-<td style="text-align: right;">+8</td>
 <td style="text-align: right;">−2</td>
-<td style="text-align: right;">2</td>
 </tr>
 </tbody>
 </table>
-<p>Cash flow is the event's effect on cash. Negative entries in <strong>Cash before funding</strong> show how much cash is missing before the line is used. <strong>Line outstanding</strong> is the cumulative amount borrowed net of repayments after any draw or repayment at that time. Suppose each bank can draw on a credit line whenever needed and uses incoming cash to repay it as soon as possible.</p>
+<p>Negative entries show how much cash is missing. Suppose each bank can draw on a credit line whenever needed and uses incoming cash to repay it as soon as possible.</p>
 <p>Bank A draws €2m at 15:00. Bank B draws €5m at 09:00 and another €5m at noon. The €8m received at 15:00 brings its borrowing back to €2m.</p>
 <p>Both banks close with €87m in mortgages and zero cash, financed by €65m in deposits, €2m in borrowing and €20m in equity. <strong>Bank B needed five times as much credit during the day. The closing balance sheets give no indication of this.</strong></p>
 <h2 id="2-how-large-a-credit-line-do-we-need">2. How large a credit line do we need?</h2>
