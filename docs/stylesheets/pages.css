@@ -3,6 +3,7 @@
   float: right;
   width: 240px;
   margin: 0 0 1rem 1.5rem;
+  border-radius: 50%;
 }
 
 /* On narrow screens, put the profile photo on its own centered row. */
