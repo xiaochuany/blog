@@ -1,0 +1,15 @@
+/* Standalone pages: let the profile photo float beside the bio on wide screens. */
+.xy-profile {
+  float: right;
+  width: 240px;
+  margin: 0 0 1rem 1.5rem;
+}
+
+/* On narrow screens, put the profile photo on its own centered row. */
+@media screen and (max-width: 44.98em) {
+  .xy-profile {
+    float: none;
+    display: block;
+    margin: 0 auto 1.5rem;
+  }
+}
