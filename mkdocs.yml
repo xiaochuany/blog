@@ -3,6 +3,12 @@ site_description: life is short
 site_url: https://xiaochuany.github.io/blog/
 use_directory_urls: true
 
+nav:
+  - Blog: index.md
+  - About: about.md
+  - Publications: publications.md
+  - Talks: https://xiaochuany.github.io/polytopes-slides/
+
 theme:
   variant: classic
   custom_dir: overrides
@@ -60,6 +66,9 @@ extra:
     - icon: fontawesome/brands/linkedin
       name: xiaochuan on LinkedIn
       link: https://www.linkedin.com/in/xiaochuan-yang-088975188/
+    - icon: fontawesome/brands/github
+      name: xiaochuan on GitHub
+      link: https://github.com/xiaochuany
     - icon: fontawesome/brands/youtube
       name: xiaochuan on Youtube
       link: https://www.youtube.com/@xiaochuanyang
@@ -104,6 +113,7 @@ markdown_extensions:
 
 extra_css:
   - stylesheets/post-list.css
+  - stylesheets/pages.css
 
 extra_javascript:
   - js/mathjax.js

@@ -45,6 +45,17 @@ excerpt. Supported categories are listed in `mkdocs.yml`. Authors are defined in
 The creation date and explicit slug determine the URL; filenames can have
 different dates. Choose a unique date-and-slug combination for each new post.
 
+## Site pages
+
+The standalone pages `docs/about.md` and `docs/publications.md` live alongside
+the blog and are linked from the navigation bar. The old personal site
+(`xiaochuany/omega`) redirects its `/omega/` and `/omega/publications.html`
+links to these pages.
+
+The publication list is maintained directly in `docs/publications.md`. Keep
+journal volume, issue, page, DOI and arXiv metadata in sync when a paper is
+published or a new preprint appears.
+
 ## Existing links
 
 The blog uses the `/blog/` base path, directory URLs, and the
