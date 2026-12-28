@@ -72,6 +72,9 @@ extra:
     - icon: fontawesome/brands/youtube
       name: xiaochuan on Youtube
       link: https://www.youtube.com/@xiaochuanyang
+    - icon: simple/bilibili
+      name: XY实验室 (XY Lab) on Bilibili
+      link: https://space.bilibili.com/1197924184
     - icon: fontawesome/brands/x-twitter
       name: xiaochuan on X
       link: https://x.com/xiaochuandev
