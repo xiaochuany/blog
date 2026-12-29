@@ -50,7 +50,10 @@ different dates. Choose a unique date-and-slug combination for each new post.
 The standalone pages `docs/about.md` and `docs/publications.md` live alongside
 the blog and are linked from the navigation bar. The old personal site
 (`xiaochuany/omega`) redirects its `/omega/` and `/omega/publications.html`
-links to these pages.
+links to these pages. The old blog (`xiaochuany/1principle`) redirects
+`/1principle/` and its legacy article URLs to this blog; its old
+`/1principle/index.xml` feed serves a migration notice pointing to
+`feed_rss_created.xml`.
 
 The publication list is maintained directly in `docs/publications.md`. Keep
 journal volume, issue, page, DOI and arXiv metadata in sync when a paper is
